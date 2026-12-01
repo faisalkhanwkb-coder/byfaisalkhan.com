@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Your Shoot Location · BY FAISAL KHAN</title>
+<meta name="description" content="Register a shoot location for the directory on byfaisalkhan.com.">
+<link rel="canonical" href="https://byfaisalkhan.com/register-location/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&family=Italiana&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F2ECE5; --paper:#FBF8F4; --ink:#2F2B27; --mid:#6A6058;
+  --brown:#4E4038; --line:rgba(47,43,39,.18); --gold:#A8742F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-weight:300}
+.wrap{max-width:680px;margin:0 auto;padding:40px 20px 96px}
+.brand{text-align:center;margin-bottom:28px}
+.brand .mark{font-family:Italiana,serif;font-size:42px;letter-spacing:.12em;color:var(--gold)}
+.brand .sub{font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;color:var(--mid)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px;line-height:1.15;margin:8px 0 10px;text-align:center}
+.lead{text-align:center;color:var(--mid);margin:0 auto 28px;max-width:42ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 18px;margin-bottom:16px}
+.card h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:24px;margin-bottom:6px}
+.card .hint{font-size:13px;color:var(--mid);margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mid);margin:0 0 6px}
+input,select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin-bottom:14px;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:640px){.row.two{grid-template-columns:1fr 1fr}}
+.consent{display:grid;gap:8px;margin-bottom:14px}
+.consent label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:0;font-weight:400;color:var(--ink);cursor:pointer}
+.consent input{width:auto;min-height:0;margin-top:3px}
+button[type="submit"]{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--brown);color:var(--cream);font-weight:500;font-size:15px;letter-spacing:.04em;cursor:pointer;margin-top:8px}
+button[type="submit"]:hover{opacity:.93}
+button[type="submit"]:disabled{opacity:.7;cursor:wait}
+.foot{margin-top:18px;font-size:12px;color:var(--mid);text-align:center}
+.file-hint{font-size:12px;color:var(--mid);margin:-8px 0 14px}
+.hidden{display:none!important}
+.error{display:none;background:#fff;border:1px solid #c4a4a0;color:#6b3a36;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">bfk.</div>
+      <div class="sub">By Faisal Khan</div>
+    </div>
+    <h1>Register Your Shoot Location · BY FAISAL KHAN</h1>
+    <p class="lead">We are building a shoot locations directory for byfaisalkhan.com. If you own or manage a space, register it here and we will be in touch.</p>
+
+    <div class="error" id="error" role="alert"></div>
+
+    <form id="location-form" name="register-location" method="POST" action="/register-location/thanks.html">
+      <input type="hidden" name="formType" value="location_registration">
+      <p style="display:none"><label>Don’t fill this <input name="bot-field"></label></p>
+
+      <div class="card">
+        <h2>The location</h2>
+        <p class="hint">Tell us where the shoot would be.</p>
+        <label for="location_name">Location name *</label>
+        <input id="location_name" name="location_name" required placeholder="e.g. The Garden House">
+        <div class="row two">
+          <div>
+            <label for="city">City *</label>
+            <select id="city" name="city" required>
+              <option value="">Select a city</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Rawalpindi">Rawalpindi</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="area">Area *</label>
+            <input id="area" name="area" required placeholder="e.g. DHA Phase 2">
+          </div>
+        </div>
+        <div id="city-other-wrap" class="hidden">
+          <label for="city_other">If other, which city? *</label>
+          <input id="city_other" name="city_other" placeholder="City name">
+        </div>
+        <label for="type">Type *</label>
+        <select id="type" name="type" required>
+          <option value="">Select a type</option>
+          <option value="Farmhouse">Farmhouse</option>
+          <option value="Garden">Garden</option>
+          <option value="Studio">Studio</option>
+          <option value="Venue">Venue</option>
+          <option value="Cafe">Cafe</option>
+          <option value="Outdoor / Heritage">Outdoor / Heritage</option>
+          <option value="Other">Other</option>
+        </select>
+        <div id="type-other-wrap" class="hidden">
+          <label for="type_other">If other, what type is it? *</label>
+          <input id="type_other" name="type_other" placeholder="e.g. rooftop, villa">
+        </div>
+        <label for="maps_link">Google Maps link</label>
+        <input id="maps_link" name="maps_link" type="url" placeholder="https://maps.google.com/...">
+        <label for="description">Short description</label>
+        <textarea id="description" name="description" placeholder="A few lines about the space, light, and what it suits."></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Charges</h2>
+        <p class="hint">Share your rate in Pakistani rupees.</p>
+        <div class="row two">
+          <div>
+            <label for="charges">Charges in PKR</label>
+            <input id="charges" name="charges" inputmode="numeric" placeholder="e.g. 25000">
+          </div>
+          <div>
+            <label for="charge_unit">Charged</label>
+            <select id="charge_unit" name="charge_unit">
+              <option value="">Select</option>
+              <option value="Per shoot">Per shoot</option>
+              <option value="Per hour">Per hour</option>
+            </select>
+          </div>
+        </div>
+        <label for="charge_notes">Notes on charges</label>
+        <input id="charge_notes" name="charge_notes" placeholder="e.g. weekday rate, overtime, minimum hours">
+      </div>
+
+      <div class="card">
+        <h2>Photos</h2>
+        <p class="hint">Upload photos here, or paste a Drive or Dropbox link. At least one is needed.</p>
+        <label for="photos">Upload photos</label>
+        <input id="photos" name="photos" type="file" accept="image/*" multiple>
+        <p class="file-hint">Up to 5 images. Large photos are resized before sending. For larger sets, use a link.</p>
+        <label for="photo_link">Or a Drive or Dropbox link</label>
+        <input id="photo_link" name="photo_link" type="url" placeholder="https://drive.google.com/...">
+      </div>
+
+      <div class="card">
+        <h2>Contact</h2>
+        <p class="hint">So we can reach you about the listing.</p>
+        <div class="row two">
+          <div>
+            <label for="contact_name">Contact name *</label>
+            <input id="contact_name" name="contact_name" required placeholder="Your name" autocomplete="name">
+          </div>
+          <div>
+            <label for="whatsapp">WhatsApp number *</label>
+            <input id="whatsapp" name="whatsapp" required placeholder="+92 3…">
+          </div>
+        </div>
+        <label for="instagram">Instagram handle (optional)</label>
+        <input id="instagram" name="instagram" placeholder="@yourstudio">
+        <div class="consent">
+          <label>
+            <input id="consent" name="consent" type="checkbox" value="yes" required>
+            <span>I own or manage this location and allow BFK to feature it and its photos.</span>
+          </label>
+        </div>
+        <button type="submit" id="submit-btn">Submit location</button>
+      </div>
+    </form>
+    <p class="foot">By Faisal Khan Photography, Islamabad</p>
+  </div>
+
+<script src="/register-location/config.js"></script>
+<script>
+(function(){
+  var form = document.getElementById('location-form');
+  if(!form) return;
+  var btn = document.getElementById('submit-btn');
+  var error = document.getElementById('error');
+  var city = document.getElementById('city');
+  var type = document.getElementById('type');
+  var cityOther = document.getElementById('city-other-wrap');
+  var typeOther = document.getElementById('type-other-wrap');
+  var MAX_PHOTOS = 5;
+  var MAX_BYTES = 7000000;
+
+  function toggleOther(){
+    cityOther.classList.toggle('hidden', city.value !== 'Other');
+    typeOther.classList.toggle('hidden', type.value !== 'Other');
+  }
+  city.addEventListener('change', toggleOther);
+  type.addEventListener('change', toggleOther);
+
+  function showError(msg){
+    error.textContent = msg;
+    error.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Submit location';
+    error.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function fileToPayload(file){
+    return new Promise(function(resolve, reject){
+      if(!file.type || file.type.indexOf('image/') !== 0){
+        reject(new Error('Please upload images only.'));
+        return;
+      }
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function(){
+        var max = 1920;
+        var w = img.width;
+        var h = img.height;
+        if(w > max || h > max){
+          var s = max / Math.max(w, h);
+          w = Math.round(w * s);
+          h = Math.round(h * s);
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        var base = (file.name || 'photo').replace(/\.[^.]+$/, '');
+        resolve({name: base + '.jpg', mime: 'image/jpeg', data: dataUrl.split(',')[1] || ''});
+      };
+      img.onerror = function(){
+        URL.revokeObjectURL(url);
+        reject(new Error('Could not read one of the photos. Try a Drive link instead.'));
+      };
+      img.src = url;
+    });
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    error.style.display = 'none';
+    if(city.value === 'Other' && !document.getElementById('city_other').value.trim()){
+      showError('Please tell us which city.');
+      return;
+    }
+    if(type.value === 'Other' && !document.getElementById('type_other').value.trim()){
+      showError('Please tell us the type of location.');
+      return;
+    }
+    var files = document.getElementById('photos').files;
+    var photoLink = document.getElementById('photo_link').value.trim();
+    if((!files || !files.length) && !photoLink){
+      showError('Please upload photos or paste a Drive or Dropbox link.');
+      return;
+    }
+    if(files && files.length > MAX_PHOTOS){
+      showError('Please upload at most 5 images, or share a Drive or Dropbox link instead.');
+      return;
+    }
+    var webhook = (window.BFK_SHEETS_WEBHOOK || '').trim();
+    if(!webhook){
+      showError('This form is not connected yet. Please try again shortly, or WhatsApp us the details.');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try{
+      var photos = [];
+      if(files && files.length){
+        for(var i = 0; i < files.length; i++){
+          photos.push(await fileToPayload(files[i]));
+        }
+      }
+      var fd = new FormData(form);
+      var data = {};
+      fd.forEach(function(v,k){
+        if(k === 'photos' || k === 'form-name' || k === 'bot-field') return;
+        if(data[k] !== undefined){
+          if(!Array.isArray(data[k])) data[k] = [data[k]];
+          data[k].push(v);
+        } else data[k] = v;
+      });
+      if(photos.length) data.photos_json = JSON.stringify(photos);
+      var params = new URLSearchParams();
+      var total = 0;
+      Object.keys(data).forEach(function(k){
+        var v = data[k];
+        var s = Array.isArray(v) ? v.join(', ') : String(v);
+        params.append(k, s);
+        total += s.length;
+      });
+      if(total > MAX_BYTES){
+        throw new Error('Those photos are too large to send here. Please use a Drive or Dropbox link instead.');
+      }
+      var res = await fetch(webhook, {
+        method: 'POST',
+        body: params,
+        redirect: 'follow'
+      });
+      var body = '';
+      try { body = (await res.text()).trim(); } catch (readErr) { body = ''; }
+      if(body === 'busy'){
+        throw new Error('The form is busy. Please try again in a moment.');
+      }
+      if(!res.ok || body !== 'ok'){
+        throw new Error('Could not save your location. Please try again.');
+      }
+      window.location.href = '/register-location/thanks.html';
+    } catch(err){
+      console.error(err);
+      showError((err && err.message) ? err.message : 'Could not save your location. Please try again.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
