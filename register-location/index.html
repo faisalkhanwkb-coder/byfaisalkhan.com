@@ -53,6 +53,11 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
 .file-hint{font-size:12px;color:var(--mid);margin:-8px 0 14px}
 .hidden{display:none!important}
 .done{text-align:center}
+.choices{display:grid;gap:8px;margin:0 0 14px}
+.choice{display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:0;font-weight:400;font-size:15px;color:var(--ink);cursor:pointer}
+.choice input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--brown);flex:none}
+.choice:has(input:checked){border-color:var(--brown);background:var(--cream)}
+.note{font-size:14px;color:var(--mid);padding:12px 14px;border:1px dashed var(--line);border-radius:12px;margin:0 0 14px;background:#fff}
 .wa-btn{display:inline-block;margin-top:8px;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:500;letter-spacing:.04em}
 .error{display:none;background:#fff;border:1px solid #c4a4a0;color:#6b3a36;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
 </style>
@@ -141,9 +146,23 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
 
       <div class="card">
         <h2>Photos</h2>
-        <p class="hint">Share a Google Drive, Dropbox or Instagram link to your photos.</p>
-        <label for="photo_link">Photo link *</label>
-        <input id="photo_link" name="photo_link" type="url" required placeholder="https://drive.google.com/...">
+        <p class="hint">Choose how you would like to share photos of the space.</p>
+        <div class="choices" role="radiogroup" aria-label="How to share photos">
+          <label class="choice"><input type="radio" name="photo_method" value="link" required><span>Share a link</span></label>
+          <label class="choice"><input type="radio" name="photo_method" value="instagram"><span>Instagram username</span></label>
+          <label class="choice"><input type="radio" name="photo_method" value="whatsapp"><span>I'll send photos on WhatsApp</span></label>
+        </div>
+        <div class="photo-opt hidden" data-opt="link">
+          <label for="photo_link">Photo link *</label>
+          <input id="photo_link" name="photo_link" type="url" placeholder="Drive, Dropbox or Instagram post link">
+        </div>
+        <div class="photo-opt hidden" data-opt="instagram">
+          <label for="photo_ig">Instagram username *</label>
+          <input id="photo_ig" name="photo_ig" placeholder="@yourlocation" autocapitalize="off" autocomplete="off">
+        </div>
+        <div class="photo-opt hidden" data-opt="whatsapp">
+          <p class="note">After you press send, share your photos in the same WhatsApp chat.</p>
+        </div>
       </div>
 
       <div class="card">
@@ -198,6 +217,22 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
     cityOther.classList.toggle('hidden', city.value !== 'Other');
     typeOther.classList.toggle('hidden', type.value !== 'Other');
   }
+  function igHandle(v){
+    var s = String(v || '').trim();
+    s = s.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[\/?#].*$/, '').replace(/^@+/, '').trim();
+    return s;
+  }
+  function method(){
+    var r = form.querySelector('input[name="photo_method"]:checked');
+    return r ? r.value : '';
+  }
+  function syncPhotos(){
+    var m = method();
+    form.querySelectorAll('.photo-opt').forEach(function(b){ b.classList.toggle('hidden', b.getAttribute('data-opt') !== m); });
+    document.getElementById('photo_link').required = m === 'link';
+    document.getElementById('photo_ig').required = m === 'instagram';
+  }
+  form.querySelectorAll('input[name="photo_method"]').forEach(function(r){ r.addEventListener('change', syncPhotos); });
   city.addEventListener('change', toggleOther);
   type.addEventListener('change', toggleOther);
 
@@ -212,6 +247,13 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
   }
   function cut(s, n){
     return s.length > n ? s.slice(0, n - 3).trim() + '...' : s;
+  }
+  function photosLine(){
+    var m = method();
+    if(m === 'link') return val('photo_link');
+    if(m === 'instagram'){ var h = igHandle(val('photo_ig')); return h ? 'Instagram @' + h : ''; }
+    if(m === 'whatsapp') return 'Will send on WhatsApp';
+    return '';
   }
   function buildMessage(limit){
     var cityVal = val('city') === 'Other' ? (val('city_other') || 'Other') : val('city');
@@ -230,7 +272,7 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
       ['Description', cut(val('description'), limit)],
       ['Pricing', pricing],
       ['Pricing notes', cut(val('charge_notes'), limit)],
-      ['Photos', val('photo_link')],
+      ['Photos', photosLine()],
       ['Contact', val('contact_name')],
       ['WhatsApp', val('whatsapp')],
       ['Instagram', ig],
@@ -263,7 +305,15 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
   form.addEventListener('submit', function(e){
     e.preventDefault();
     error.style.display = 'none';
+    syncPhotos();
     if(!form.reportValidity()) return;
+    if(method() === 'instagram'){
+      var h = igHandle(val('photo_ig'));
+      if(!h){ showError('Please enter an Instagram username.'); return; }
+      document.getElementById('photo_ig').value = '@' + h;
+      var c = document.getElementById('instagram');
+      if(c && !c.value.trim()) c.value = '@' + h;
+    }
     if(city.value === 'Other' && !val('city_other')){ showError('Please tell us which city.'); return; }
     if(type.value === 'Other' && !val('type_other')){ showError('Please tell us the type of location.'); return; }
     var bot = form.querySelector('[name="bot-field"]');
