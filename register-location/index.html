@@ -52,6 +52,8 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
 .foot{margin-top:18px;font-size:12px;color:var(--mid);text-align:center}
 .file-hint{font-size:12px;color:var(--mid);margin:-8px 0 14px}
 .hidden{display:none!important}
+.done{text-align:center}
+.wa-btn{display:inline-block;margin-top:8px;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:500;letter-spacing:.04em}
 .error{display:none;background:#fff;border:1px solid #c4a4a0;color:#6b3a36;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
 </style>
 </head>
@@ -139,12 +141,9 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
 
       <div class="card">
         <h2>Photos</h2>
-        <p class="hint">Upload photos here, or paste a Drive or Dropbox link. At least one is needed.</p>
-        <label for="photos">Upload photos</label>
-        <input id="photos" name="photos" type="file" accept="image/*" multiple>
-        <p class="file-hint">Up to 5 images. Large photos are resized before sending. For larger sets, use a link.</p>
-        <label for="photo_link">Or a Drive or Dropbox link</label>
-        <input id="photo_link" name="photo_link" type="url" placeholder="https://drive.google.com/...">
+        <p class="hint">Share a Google Drive, Dropbox or Instagram link to your photos.</p>
+        <label for="photo_link">Photo link *</label>
+        <input id="photo_link" name="photo_link" type="url" required placeholder="https://drive.google.com/...">
       </div>
 
       <div class="card">
@@ -165,12 +164,17 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
         <div class="consent">
           <label>
             <input id="consent" name="consent" type="checkbox" value="yes" required>
-            <span>I own or manage this location and allow BFK to feature it and its photos.</span>
+            <span>I own or manage this location and allow byfaisalkhan to feature it and its photos.</span>
           </label>
         </div>
         <button type="submit" id="submit-btn">Submit location</button>
       </div>
     </form>
+    <div class="card done hidden" id="done" role="status">
+      <h2>Almost done</h2>
+      <p class="hint">Press send in WhatsApp to share your location with us.</p>
+      <a class="wa-btn" id="wa-btn" href="https://wa.me/923308918913" target="_blank" rel="noopener">Open WhatsApp again</a>
+    </div>
     <p class="foot">By Faisal Khan Photography, Islamabad</p>
   </div>
 
@@ -179,14 +183,16 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
 (function(){
   var form = document.getElementById('location-form');
   if(!form) return;
+  var WA_NUMBER = '923308918913';
+  var MAX_URL = 1950;
   var btn = document.getElementById('submit-btn');
   var error = document.getElementById('error');
   var city = document.getElementById('city');
   var type = document.getElementById('type');
   var cityOther = document.getElementById('city-other-wrap');
   var typeOther = document.getElementById('type-other-wrap');
-  var MAX_PHOTOS = 5;
-  var MAX_BYTES = 7000000;
+  var done = document.getElementById('done');
+  var waBtn = document.getElementById('wa-btn');
 
   function toggleOther(){
     cityOther.classList.toggle('hidden', city.value !== 'Other');
@@ -198,118 +204,82 @@ button[type="submit"]:disabled{opacity:.7;cursor:wait}
   function showError(msg){
     error.textContent = msg;
     error.style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = 'Submit location';
     error.scrollIntoView({behavior:'smooth', block:'center'});
   }
-
-  function fileToPayload(file){
-    return new Promise(function(resolve, reject){
-      if(!file.type || file.type.indexOf('image/') !== 0){
-        reject(new Error('Please upload images only.'));
-        return;
-      }
-      var img = new Image();
-      var url = URL.createObjectURL(file);
-      img.onload = function(){
-        var max = 1920;
-        var w = img.width;
-        var h = img.height;
-        if(w > max || h > max){
-          var s = max / Math.max(w, h);
-          w = Math.round(w * s);
-          h = Math.round(h * s);
-        }
-        var canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-        var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-        var base = (file.name || 'photo').replace(/\.[^.]+$/, '');
-        resolve({name: base + '.jpg', mime: 'image/jpeg', data: dataUrl.split(',')[1] || ''});
-      };
-      img.onerror = function(){
-        URL.revokeObjectURL(url);
-        reject(new Error('Could not read one of the photos. Try a Drive link instead.'));
-      };
-      img.src = url;
-    });
+  function val(id){
+    var el = document.getElementById(id);
+    return el ? String(el.value || '').replace(/\s+/g, ' ').trim() : '';
   }
+  function cut(s, n){
+    return s.length > n ? s.slice(0, n - 3).trim() + '...' : s;
+  }
+  function buildMessage(limit){
+    var cityVal = val('city') === 'Other' ? (val('city_other') || 'Other') : val('city');
+    var typeVal = val('type') === 'Other' ? (val('type_other') || 'Other') : val('type');
+    var charges = val('charges');
+    if(charges && /^[\d,]+$/.test(charges)) charges = 'PKR ' + Number(charges.replace(/,/g, '')).toLocaleString('en-US');
+    var pricing = [charges, val('charge_unit').toLowerCase()].filter(Boolean).join(' ');
+    var ig = val('instagram');
+    if(ig && ig.charAt(0) !== '@' && !/^https?:/i.test(ig)) ig = '@' + ig;
+    var rows = [
+      ['Location', val('location_name')],
+      ['Type', typeVal],
+      ['City', cityVal],
+      ['Area', val('area')],
+      ['Google Maps', val('maps_link')],
+      ['Description', cut(val('description'), limit)],
+      ['Pricing', pricing],
+      ['Pricing notes', cut(val('charge_notes'), limit)],
+      ['Photos', val('photo_link')],
+      ['Contact', val('contact_name')],
+      ['WhatsApp', val('whatsapp')],
+      ['Instagram', ig],
+      ['Permission', document.getElementById('consent').checked ? 'Owner or manager, allows byfaisalkhan to feature it and its photos' : '']
+    ];
+    var lines = ['New shoot location registration - byfaisalkhan', ''];
+    rows.forEach(function(r){ if(r[1]) lines.push(r[0] + ': ' + r[1]); });
+    return lines.join('\n');
+  }
+  function waUrl(){
+    var limits = [600, 350, 200, 100, 40];
+    var url = '';
+    for(var i = 0; i < limits.length; i++){
+      url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage(limits[i]));
+      if(url.length <= MAX_URL) break;
+    }
+    return url;
+  }
+  function postToSheet(){
+    var webhook = (window.BFK_SHEETS_WEBHOOK || '').trim();
+    if(!webhook || /AKfycbzjjxX_Zru75Th2rHVzqddw7iWrEq3c2xo2imp5YmKlG6zaPlnCcovSwkQ0NHY1OZFI/.test(webhook)) return;
+    try{
+      var params = new URLSearchParams();
+      new FormData(form).forEach(function(v, k){ if(k !== 'bot-field') params.append(k, v); });
+      fetch(webhook, {method:'POST', body:params, mode:'no-cors', keepalive:true}).catch(function(){});
+    } catch(e){}
+  }
+  window.bfkBuildWhatsAppUrl = waUrl;
 
-  form.addEventListener('submit', async function(e){
+  form.addEventListener('submit', function(e){
     e.preventDefault();
     error.style.display = 'none';
-    if(city.value === 'Other' && !document.getElementById('city_other').value.trim()){
-      showError('Please tell us which city.');
-      return;
-    }
-    if(type.value === 'Other' && !document.getElementById('type_other').value.trim()){
-      showError('Please tell us the type of location.');
-      return;
-    }
-    var files = document.getElementById('photos').files;
-    var photoLink = document.getElementById('photo_link').value.trim();
-    if((!files || !files.length) && !photoLink){
-      showError('Please upload photos or paste a Drive or Dropbox link.');
-      return;
-    }
-    if(files && files.length > MAX_PHOTOS){
-      showError('Please upload at most 5 images, or share a Drive or Dropbox link instead.');
-      return;
-    }
-    var webhook = (window.BFK_SHEETS_WEBHOOK || '').trim();
-    if(!webhook){
-      showError('This form is not connected yet. Please try again shortly, or WhatsApp us the details.');
-      return;
-    }
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    try{
-      var photos = [];
-      if(files && files.length){
-        for(var i = 0; i < files.length; i++){
-          photos.push(await fileToPayload(files[i]));
-        }
-      }
-      var fd = new FormData(form);
-      var data = {};
-      fd.forEach(function(v,k){
-        if(k === 'photos' || k === 'form-name' || k === 'bot-field') return;
-        if(data[k] !== undefined){
-          if(!Array.isArray(data[k])) data[k] = [data[k]];
-          data[k].push(v);
-        } else data[k] = v;
-      });
-      if(photos.length) data.photos_json = JSON.stringify(photos);
-      var params = new URLSearchParams();
-      var total = 0;
-      Object.keys(data).forEach(function(k){
-        var v = data[k];
-        var s = Array.isArray(v) ? v.join(', ') : String(v);
-        params.append(k, s);
-        total += s.length;
-      });
-      if(total > MAX_BYTES){
-        throw new Error('Those photos are too large to send here. Please use a Drive or Dropbox link instead.');
-      }
-      var res = await fetch(webhook, {
-        method: 'POST',
-        body: params,
-        redirect: 'follow'
-      });
-      var body = '';
-      try { body = (await res.text()).trim(); } catch (readErr) { body = ''; }
-      if(body === 'busy'){
-        throw new Error('The form is busy. Please try again in a moment.');
-      }
-      if(!res.ok || body !== 'ok'){
-        throw new Error('Could not save your location. Please try again.');
-      }
-      window.location.href = '/register-location/thanks.html';
-    } catch(err){
-      console.error(err);
-      showError((err && err.message) ? err.message : 'Could not save your location. Please try again.');
+    if(!form.reportValidity()) return;
+    if(city.value === 'Other' && !val('city_other')){ showError('Please tell us which city.'); return; }
+    if(type.value === 'Other' && !val('type_other')){ showError('Please tell us the type of location.'); return; }
+    var bot = form.querySelector('[name="bot-field"]');
+    if(bot && bot.value) return;
+    var url = waUrl();
+    waBtn.href = url;
+    postToSheet();
+    form.classList.add('hidden');
+    done.classList.remove('hidden');
+    window.scrollTo(0, 0);
+    var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if(mobile){
+      window.location.href = url;
+    } else {
+      var w = window.open(url, '_blank', 'noopener');
+      if(!w) window.location.href = url;
     }
   });
 })();
