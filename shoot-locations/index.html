@@ -37,12 +37,20 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
 .lead{text-align:center;color:var(--mid);margin:0 auto 36px;max-width:42ch}
 .list{display:grid;gap:22px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.photo{position:relative;background:linear-gradient(165deg,#efe7dc 0%,#e4d8c8 55%,#d7c7b3 100%);aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo .soon{position:relative;z-index:1;text-align:center;padding:24px}
+.photo{position:relative;background:linear-gradient(165deg,#efe7dc 0%,#e4d8c8 55%,#d7c7b3 100%);overflow:hidden}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.slide img,.photo .soon{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;vertical-align:middle}
+.photo .soon{display:grid;place-items:center;text-align:center;padding:24px}
 .photo .soon em{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:28px;color:var(--brown);letter-spacing:.02em}
 .photo .soon span{display:block;margin-top:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid)}
 .photo .soon svg{width:72px;height:72px;margin:0 auto 14px;stroke:var(--gold);fill:none;stroke-width:1.1;opacity:.85}
+.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;z-index:2}
+.dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(251,248,244,.5);box-shadow:0 0 0 1px rgba(47,43,39,.15);cursor:pointer}
+.dot.is-on{background:var(--paper)}
+.credit{font-size:13px;color:var(--mid);margin:0 0 16px}
+.credit a{color:var(--brown);text-underline-offset:3px}
 .body{padding:22px 20px 24px}
 .body h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 4px}
 .meta{font-size:14px;color:var(--mid);margin-bottom:14px}
@@ -116,16 +124,32 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       var label = String(v.website).replace(/^https?:\/\//i, '').replace(/\/$/, '');
       links.push('<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>');
     }
-    var photos = (v.photos || []).filter(Boolean);
+    var photos = (v.photos || []).map(function(p){
+      return typeof p === 'string' ? {src:p, alt:v.name} : p;
+    }).filter(function(p){ return p && p.src; });
     var media;
     if(photos.length){
-      media = '<img src="' + esc(photos[0]) + '" alt="' + esc(v.name) + '">';
+      var slides = photos.map(function(p, i){
+        var load = i === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+        return '<div class="slide"><img src="' + esc(p.src) + '" alt="' + esc(p.alt || v.name) + '" ' + load + '></div>';
+      }).join('');
+      var dots = photos.length > 1
+        ? '<div class="dots" role="tablist">' + photos.map(function(_, i){
+            return '<button type="button" class="dot' + (i ? '' : ' is-on') + '" aria-label="Photo ' + (i + 1) + ' of ' + photos.length + '"></button>';
+          }).join('') + '</div>'
+        : '';
+      media = '<div class="gallery" data-gallery><div class="slides">' + slides + '</div>' + dots + '</div>';
     } else {
       media = '<div class="soon">' +
         '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="3"/><path d="M8 42l12-13 9 8 8-11 19 16"/><circle cx="22" cy="26" r="3"/></svg>' +
         '<em>' + esc(v.name) + '</em>' +
         '<span>' + esc(v.photosNote || 'Photos coming soon') + '</span>' +
       '</div>';
+    }
+    var credit = '';
+    var cred = (v.photoCredit || '').replace(/^@+/, '');
+    if(photos.length && cred){
+      credit = '<p class="credit">Photos: <a href="https://instagram.com/' + encodeURIComponent(cred) + '" target="_blank" rel="noopener">@' + esc(cred) + '</a></p>';
     }
     var msg = v.bookMessage || ("I'd like to book " + (v.name || 'this location') + " for a shoot");
     var book = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
@@ -136,11 +160,27 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
         '<h2>' + esc(v.name) + '</h2>' +
         (where ? '<p class="meta">' + esc(where) + '</p>' : '') +
         (v.summary ? '<p class="summary">' + esc(v.summary) + '</p>' : '') +
+        credit +
         (rates ? '<div class="rates">' + rates + '</div>' : '') +
         (links.length ? '<div class="links">' + links.join('') + '</div>' : '') +
         '<a class="book" href="' + esc(book) + '" target="_blank" rel="noopener">Book this location</a>' +
       '</div></article>';
   }).join('');
+
+  list.querySelectorAll('[data-gallery]').forEach(function(g){
+    var scroller = g.querySelector('.slides');
+    var dots = Array.prototype.slice.call(g.querySelectorAll('.dot'));
+    function setOn(){
+      var i = Math.round(scroller.scrollLeft / Math.max(scroller.clientWidth, 1));
+      dots.forEach(function(d, j){ d.classList.toggle('is-on', j === i); });
+    }
+    scroller.addEventListener('scroll', setOn, {passive:true});
+    dots.forEach(function(d, j){
+      d.addEventListener('click', function(){
+        scroller.scrollTo({left: j * scroller.clientWidth, behavior:'smooth'});
+      });
+    });
+  });
 })();
 </script>
 </body>
