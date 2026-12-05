@@ -55,10 +55,17 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
 .body h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 4px}
 .meta{font-size:14px;color:var(--mid);margin-bottom:14px}
 .summary{margin:0 0 18px;color:var(--ink)}
+.rate-hint{font-size:13px;color:var(--mid);margin:0 0 8px}
 .rates{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
-.rate{min-width:120px;flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.rate strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.02em}
+.rate{position:relative;display:block;min-width:120px;flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.rate input{position:absolute;opacity:0;width:1px;height:1px;clip:rect(0,0,0,0)}
+.rate strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.02em;padding-right:18px}
 .rate span{font-size:13px;color:var(--mid)}
+.rate::after{content:"";position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);background:#fff;box-sizing:border-box}
+.rate:has(input:checked),.rate.is-on{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.rate:has(input:checked) span,.rate.is-on span{color:rgba(242,236,229,.8)}
+.rate:has(input:checked)::after,.rate.is-on::after{border-color:var(--cream);background-color:var(--cream);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%234E4038' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-6'/></svg>");background-repeat:no-repeat;background-position:center;background-size:12px 12px}
+.rate:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
 .links{display:flex;flex-wrap:wrap;gap:14px 18px;margin:0 0 20px;font-size:14px}
 .links a{color:var(--brown);text-underline-offset:3px}
 .book{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.04em}
@@ -94,7 +101,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       <a href="/register-location/">Register your location</a>
     </div>
   </div>
-<script src="locations.js"></script>
+<script src="locations.js?v=2"></script>
 <script>
 (function(){
   var list = document.getElementById('list');
@@ -112,10 +119,31 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
   function handle(v){
     return String(v || '').replace(/^@+/, '').trim();
   }
+  function bookHref(venue, rate){
+    var name = venue.name || 'this location';
+    var msg;
+    if(rate && rate.label && rate.price){
+      msg = "I'd like to book " + name + " for " + rate.label + " (" + rate.price + ") for a shoot";
+    } else {
+      msg = venue.bookMessage || ("I'd like to book " + name + " for a shoot");
+    }
+    return 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+  }
   list.innerHTML = venues.map(function(v){
-    var rates = (v.rates || []).map(function(r){
-      return '<div class="rate"><strong>' + esc(r.price) + '</strong><span>' + esc(r.label) + '</span></div>';
-    }).join('');
+    var rateList = v.rates || [];
+    var rateId = 'rates-' + (v.id || 'loc');
+    var rates = rateList.length ? (
+      '<p class="rate-hint" id="' + esc(rateId) + '-hint">Choose duration</p>' +
+      '<div class="rates" role="radiogroup" aria-labelledby="' + esc(rateId) + '-hint">' +
+      rateList.map(function(r, i){
+        var on = i === 0;
+        return '<label class="rate' + (on ? ' is-on' : '') + '">' +
+          '<input type="radio" name="' + esc(rateId) + '" value="' + i + '"' + (on ? ' checked' : '') + '>' +
+          '<strong>' + esc(r.price) + '</strong><span>' + esc(r.label) + '</span>' +
+        '</label>';
+      }).join('') +
+      '</div>'
+    ) : '';
     var links = [];
     var ig = handle(v.instagram);
     if(ig) links.push('<a href="https://instagram.com/' + encodeURIComponent(ig) + '" target="_blank" rel="noopener">Instagram @' + esc(ig) + '</a>');
@@ -151,8 +179,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
     if(photos.length && cred){
       credit = '<p class="credit">Photos: <a href="https://instagram.com/' + encodeURIComponent(cred) + '" target="_blank" rel="noopener">@' + esc(cred) + '</a></p>';
     }
-    var msg = v.bookMessage || ("I'd like to book " + (v.name || 'this location') + " for a shoot");
-    var book = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+    var book = bookHref(v, rateList[0]);
     var where = [v.type, [v.area, v.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
     return '<article class="card" id="' + esc(v.id || '') + '">' +
       '<div class="photo">' + media + '</div>' +
@@ -161,7 +188,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
         (where ? '<p class="meta">' + esc(where) + '</p>' : '') +
         (v.summary ? '<p class="summary">' + esc(v.summary) + '</p>' : '') +
         credit +
-        (rates ? '<div class="rates">' + rates + '</div>' : '') +
+        (rates ? rates : '') +
         (links.length ? '<div class="links">' + links.join('') + '</div>' : '') +
         '<a class="book" href="' + esc(book) + '" target="_blank" rel="noopener">Book this location</a>' +
       '</div></article>';
@@ -180,6 +207,25 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
         scroller.scrollTo({left: j * scroller.clientWidth, behavior:'smooth'});
       });
     });
+  });
+
+  list.querySelectorAll('.card').forEach(function(card){
+    var venue = venues.filter(function(v){ return v.id && v.id === card.id; })[0];
+    if(!venue) return;
+    var radios = card.querySelectorAll('.rates input[type="radio"]');
+    function apply(){
+      var picked = card.querySelector('.rates input[type="radio"]:checked');
+      var i = picked ? Number(picked.value) : 0;
+      var rate = (venue.rates || [])[i] || (venue.rates || [])[0];
+      radios.forEach(function(inp){
+        var lab = inp.closest('.rate');
+        if(lab) lab.classList.toggle('is-on', inp.checked);
+      });
+      var a = card.querySelector('.book');
+      if(a) a.href = bookHref(venue, rate);
+    }
+    radios.forEach(function(inp){ inp.addEventListener('change', apply); });
+    apply();
   });
 })();
 </script>
