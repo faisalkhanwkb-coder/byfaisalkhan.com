@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoot Locations · byfaisalkhan</title>
+<meta name="description" content="A directory of shoot locations with byfaisalkhan. Book a space through us.">
+<link rel="canonical" href="https://byfaisalkhan.com/shoot-locations/">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://byfaisalkhan.com/shoot-locations/">
+<meta property="og:title" content="Shoot Locations · byfaisalkhan">
+<meta property="og:description" content="A directory of shoot locations with byfaisalkhan. Book a space through us.">
+<meta property="og:image" content="https://byfaisalkhan.com/og.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&family=Italiana&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F2ECE5; --paper:#FBF8F4; --ink:#2F2B27; --mid:#6A6058;
+  --brown:#4E4038; --line:rgba(47,43,39,.18); --gold:#A8742F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-weight:300;min-height:100vh}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.top a{font-size:13px;color:var(--mid);text-decoration:none;letter-spacing:.04em}
+.top a:hover{color:var(--ink)}
+.brand{text-align:center;margin-bottom:8px}
+.brand .mark{font-family:Italiana,serif;font-size:42px;letter-spacing:.12em;color:var(--gold)}
+.brand .sub{font-size:12px;letter-spacing:.18em;margin-top:6px;color:var(--mid)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px;line-height:1.15;margin:18px 0 10px;text-align:center}
+.lead{text-align:center;color:var(--mid);margin:0 auto 36px;max-width:42ch}
+.list{display:grid;gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.photo{position:relative;background:linear-gradient(165deg,#efe7dc 0%,#e4d8c8 55%,#d7c7b3 100%);aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .soon{position:relative;z-index:1;text-align:center;padding:24px}
+.photo .soon em{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:28px;color:var(--brown);letter-spacing:.02em}
+.photo .soon span{display:block;margin-top:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid)}
+.photo .soon svg{width:72px;height:72px;margin:0 auto 14px;stroke:var(--gold);fill:none;stroke-width:1.1;opacity:.85}
+.body{padding:22px 20px 24px}
+.body h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;margin:0 0 4px}
+.meta{font-size:14px;color:var(--mid);margin-bottom:14px}
+.summary{margin:0 0 18px;color:var(--ink)}
+.rates{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.rate{min-width:120px;flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.rate strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.02em}
+.rate span{font-size:13px;color:var(--mid)}
+.links{display:flex;flex-wrap:wrap;gap:14px 18px;margin:0 0 20px;font-size:14px}
+.links a{color:var(--brown);text-underline-offset:3px}
+.book{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--brown);color:var(--cream);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.04em}
+.book:hover{opacity:.93}
+.foot{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);text-align:center}
+.foot p{color:var(--mid);margin-bottom:12px}
+.foot a{color:var(--brown);font-weight:500;text-underline-offset:3px}
+.empty{text-align:center;color:var(--mid);padding:40px 0}
+@media(min-width:800px){
+  .wrap{padding:40px 28px 120px}
+  h1{font-size:44px}
+  .card{display:grid;grid-template-columns:1.05fr 1fr}
+  .photo{aspect-ratio:auto;min-height:100%}
+  .body{padding:32px 32px 32px 28px;display:flex;flex-direction:column;justify-content:center}
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="/">Home</a>
+      <a href="/register-location/">Register a location</a>
+    </div>
+    <div class="brand">
+      <div class="mark">bfk.</div>
+      <div class="sub">byfaisalkhan</div>
+    </div>
+    <h1>Shoot Locations</h1>
+    <p class="lead">A directory of spaces we shoot in. Book a location through byfaisalkhan, and we will take care of the rest.</p>
+    <div class="list" id="list"></div>
+    <div class="foot">
+      <p>Own a space?</p>
+      <a href="/register-location/">Register your location</a>
+    </div>
+  </div>
+<script src="locations.js"></script>
+<script>
+(function(){
+  var list = document.getElementById('list');
+  var venues = window.BFK_LOCATIONS || [];
+  var wa = window.BFK_BOOK_WHATSAPP || '923308918913';
+  if(!venues.length){
+    list.innerHTML = '<p class="empty">Locations will appear here soon.</p>';
+    return;
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);
+    });
+  }
+  function handle(v){
+    return String(v || '').replace(/^@+/, '').trim();
+  }
+  list.innerHTML = venues.map(function(v){
+    var rates = (v.rates || []).map(function(r){
+      return '<div class="rate"><strong>' + esc(r.price) + '</strong><span>' + esc(r.label) + '</span></div>';
+    }).join('');
+    var links = [];
+    var ig = handle(v.instagram);
+    if(ig) links.push('<a href="https://instagram.com/' + encodeURIComponent(ig) + '" target="_blank" rel="noopener">Instagram @' + esc(ig) + '</a>');
+    if(v.website){
+      var href = /^https?:/i.test(v.website) ? v.website : 'https://' + v.website;
+      var label = String(v.website).replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      links.push('<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>');
+    }
+    var photos = (v.photos || []).filter(Boolean);
+    var media;
+    if(photos.length){
+      media = '<img src="' + esc(photos[0]) + '" alt="' + esc(v.name) + '">';
+    } else {
+      media = '<div class="soon">' +
+        '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="3"/><path d="M8 42l12-13 9 8 8-11 19 16"/><circle cx="22" cy="26" r="3"/></svg>' +
+        '<em>' + esc(v.name) + '</em>' +
+        '<span>' + esc(v.photosNote || 'Photos coming soon') + '</span>' +
+      '</div>';
+    }
+    var msg = v.bookMessage || ("I'd like to book " + (v.name || 'this location') + " for a shoot");
+    var book = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+    var where = [v.type, [v.area, v.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+    return '<article class="card" id="' + esc(v.id || '') + '">' +
+      '<div class="photo">' + media + '</div>' +
+      '<div class="body">' +
+        '<h2>' + esc(v.name) + '</h2>' +
+        (where ? '<p class="meta">' + esc(where) + '</p>' : '') +
+        (v.summary ? '<p class="summary">' + esc(v.summary) + '</p>' : '') +
+        (rates ? '<div class="rates">' + rates + '</div>' : '') +
+        (links.length ? '<div class="links">' + links.join('') + '</div>' : '') +
+        '<a class="book" href="' + esc(book) + '" target="_blank" rel="noopener">Book this location</a>' +
+      '</div></article>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
