@@ -37,6 +37,20 @@ window.BFK_LOCATIONS = [
       }
     ],
     bookMessage: "I'd like to book Palmhouse for a shoot"
+  },
+  {
+    id: "kashan-e-syed",
+    name: "Kashan e Syed",
+    type: "Farmhouse",
+    area: "DHA 1",
+    city: "Rawalpindi",
+    hours: "7am to 11pm",
+    maps: "https://www.google.com/maps/place/Kashan+e+Syed+House/@33.540121,73.086974,17z",
+    rates: [
+      { price: "20k", label: "per shoot" }
+    ],
+    photos: [],
+    bookMessage: "I'd like to book Kashan e Syed for a shoot (20k)"
   }
 ];
 

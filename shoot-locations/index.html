@@ -73,6 +73,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
 .foot{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);text-align:center}
 .foot p{color:var(--mid);margin-bottom:12px}
 .foot a{color:var(--brown);font-weight:500;text-underline-offset:3px}
+.hours{font-size:14px;color:var(--mid);margin:-6px 0 14px}
 .empty{text-align:center;color:var(--mid);padding:40px 0}
 @media(min-width:800px){
   .wrap{padding:40px 28px 120px}
@@ -80,6 +81,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
   .card{display:grid;grid-template-columns:1.05fr 1fr}
   .photo{aspect-ratio:auto;min-height:100%}
   .body{padding:32px 32px 32px 28px;display:flex;flex-direction:column;justify-content:center}
+  .card.no-photo{display:block}
 }
 </style>
 </head>
@@ -101,7 +103,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       <a href="/register-location/">Register your location</a>
     </div>
   </div>
-<script src="locations.js?v=2"></script>
+<script src="locations.js?v=3"></script>
 <script>
 (function(){
   var list = document.getElementById('list');
@@ -122,8 +124,15 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
   function bookHref(venue, rate){
     var name = venue.name || 'this location';
     var msg;
-    if(rate && rate.label && rate.price){
-      msg = "I'd like to book " + name + " for " + rate.label + " (" + rate.price + ") for a shoot";
+    if(rate && rate.price){
+      var label = String(rate.label || '');
+      if(/hour/i.test(label)){
+        msg = "I'd like to book " + name + " for " + label + " (" + rate.price + ") for a shoot";
+      } else if(/shoot/i.test(label) || !label){
+        msg = "I'd like to book " + name + " for a shoot (" + rate.price + ")";
+      } else {
+        msg = "I'd like to book " + name + " for " + label + " (" + rate.price + ")";
+      }
     } else {
       msg = venue.bookMessage || ("I'd like to book " + name + " for a shoot");
     }
@@ -133,7 +142,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
     var rateList = v.rates || [];
     var rateId = 'rates-' + (v.id || 'loc');
     var rates = rateList.length ? (
-      '<p class="rate-hint" id="' + esc(rateId) + '-hint">Choose duration</p>' +
+      '<p class="rate-hint" id="' + esc(rateId) + '-hint">' + (rateList.some(function(r){ return /hour/i.test(r.label || ''); }) ? 'Choose duration' : 'Choose a rate') + '</p>' +
       '<div class="rates" role="radiogroup" aria-labelledby="' + esc(rateId) + '-hint">' +
       rateList.map(function(r, i){
         var on = i === 0;
@@ -152,6 +161,9 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       var label = String(v.website).replace(/^https?:\/\//i, '').replace(/\/$/, '');
       links.push('<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>');
     }
+    if(v.maps){
+      links.push('<a href="' + esc(v.maps) + '" target="_blank" rel="noopener">Google Maps</a>');
+    }
     var photos = (v.photos || []).map(function(p){
       return typeof p === 'string' ? {src:p, alt:v.name} : p;
     }).filter(function(p){ return p && p.src; });
@@ -168,11 +180,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
         : '';
       media = '<div class="gallery" data-gallery><div class="slides">' + slides + '</div>' + dots + '</div>';
     } else {
-      media = '<div class="soon">' +
-        '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="3"/><path d="M8 42l12-13 9 8 8-11 19 16"/><circle cx="22" cy="26" r="3"/></svg>' +
-        '<em>' + esc(v.name) + '</em>' +
-        '<span>' + esc(v.photosNote || 'Photos coming soon') + '</span>' +
-      '</div>';
+      media = '';
     }
     var credit = '';
     var cred = (v.photoCredit || '').replace(/^@+/, '');
@@ -181,11 +189,13 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
     }
     var book = bookHref(v, rateList[0]);
     var where = [v.type, [v.area, v.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
-    return '<article class="card" id="' + esc(v.id || '') + '">' +
-      '<div class="photo">' + media + '</div>' +
+    var hours = v.hours ? '<p class="hours">Open ' + esc(v.hours) + '</p>' : '';
+    return '<article class="card' + (photos.length ? '' : ' no-photo') + '" id="' + esc(v.id || '') + '">' +
+      (photos.length ? '<div class="photo">' + media + '</div>' : '') +
       '<div class="body">' +
         '<h2>' + esc(v.name) + '</h2>' +
         (where ? '<p class="meta">' + esc(where) + '</p>' : '') +
+        hours +
         (v.summary ? '<p class="summary">' + esc(v.summary) + '</p>' : '') +
         credit +
         (rates ? rates : '') +
