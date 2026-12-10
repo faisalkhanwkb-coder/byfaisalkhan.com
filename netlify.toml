@@ -1,0 +1,35 @@
+# byfaisalkhan — Netlify config (client delivery galleries)
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Never serve the couples registry (may hold PINs) as a static file
+[[redirects]]
+  from = "/deliver/couples.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/api/deliver"
+  to = "/.netlify/functions/deliver"
+  status = 200
+
+[[redirects]]
+  from = "/api/submit-review"
+  to = "/.netlify/functions/submit-review"
+  status = 200
+
+[[redirects]]
+  from = "/deliver/*"
+  to = "/deliver/index.html"
+  status = 200
+
+[[headers]]
+  for = "/deliver/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
