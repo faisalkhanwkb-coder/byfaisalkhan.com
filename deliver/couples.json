@@ -6,7 +6,33 @@
     "event_type": "Baraat",
     "city": "Islamabad",
     "drive_folder_id": "1h6Xw1P9nPT3mMrox8Eau8BBfCBoyNJK6",
-    "hero_file_id": "1Ojv1wkME3sfUdpPKZs796J21uIY8Jfd4",
-    "pin": ""
+    "hero_file_id": "1SFpYUX5jgJ5uVsEkBLEHU_7LQhwcanUj",
+    "hero_position": "center 56%",
+    "hero_position_mobile": "center 50%",
+    "highlight_file_ids": [
+      "1gGtg7UJ7hFPHtnVvmolIuWwEAcBtwML4",
+      "1yZ4SOJ-qBI7oIsbB9dfsENUNIwJVB5SG",
+      "1sNIzxXSMtlYq1C-3afFMsDeV_970TO-a",
+      "17JjaYUY8a39muVDy2jeOqDhwmy08uyI3",
+      "1vYn3B_Jrt2nCbq7C4XMzVo_sOp6Lwg50",
+      "17pGWRU30yAesY_g-a-zFnaCT9cJFVKwB",
+      "1r2TnDxkKEcvNUb7eLs7ntTuN_gYbH9Kg",
+      "14qQn3PFgPgqVwvnnXvP2s8XXz04pa1uH",
+      "1TDq3POTruW360AgUNa760l7ocEJ63cxw",
+      "1kERqoToVEr7L1rZVG6ZqshX9grYKZk9n"
+    ],
+    "pin": "",
+    "highlight_focus": {
+      "1gGtg7UJ7hFPHtnVvmolIuWwEAcBtwML4": "center 24%",
+      "1yZ4SOJ-qBI7oIsbB9dfsENUNIwJVB5SG": "center 38%",
+      "1sNIzxXSMtlYq1C-3afFMsDeV_970TO-a": "center 62%",
+      "17JjaYUY8a39muVDy2jeOqDhwmy08uyI3": "center 86%",
+      "1vYn3B_Jrt2nCbq7C4XMzVo_sOp6Lwg50": "center 66%",
+      "17pGWRU30yAesY_g-a-zFnaCT9cJFVKwB": "center 40%",
+      "1r2TnDxkKEcvNUb7eLs7ntTuN_gYbH9Kg": "center 56%",
+      "14qQn3PFgPgqVwvnnXvP2s8XXz04pa1uH": "center 52%",
+      "1TDq3POTruW360AgUNa760l7ocEJ63cxw": "center 30%",
+      "1kERqoToVEr7L1rZVG6ZqshX9grYKZk9n": "center 84%"
+    }
   }
 ]

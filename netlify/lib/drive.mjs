@@ -210,5 +210,23 @@ export function publicCouple(c, heroFallbackId) {
     slug: c.slug, couple_name: c.couple_name, event_date: c.event_date || "",
     event_type: c.event_type || "", city: c.city || "",
     hero_url: heroId ? urls.hero(heroId) : "",
+    hero_position: c.hero_position || "",
+    hero_position_mobile: c.hero_position_mobile || "",
+    highlight_focus: c.highlight_focus && typeof c.highlight_focus === "object" ? c.highlight_focus : {},
   };
+}
+
+// Highlights: explicit ids (array, or comma/space separated string from a Sheet), else ~10 evenly spaced
+// photos from the first section. Only ids that exist in the gallery are kept.
+export function pickHighlights(c, photoSections, max = 12) {
+  const all = new Set(photoSections.flatMap((s) => s.items.map((i) => i.id)));
+  let ids = c.highlight_file_ids;
+  if (typeof ids === "string") ids = ids.split(/[\s,;]+/);
+  ids = (Array.isArray(ids) ? ids : []).map((x) => String(x).trim()).filter((x) => all.has(x));
+  ids = [...new Set(ids)].slice(0, max);
+  if (ids.length) return ids;
+  const first = photoSections[0]?.items || [];
+  if (!first.length) return [];
+  const n = Math.min(10, first.length);
+  return Array.from({ length: n }, (_, k) => first[Math.floor((k * first.length) / n)].id);
 }

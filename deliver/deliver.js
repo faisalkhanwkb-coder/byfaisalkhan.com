@@ -16,6 +16,10 @@
   const ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const ICON_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
   const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const ICON_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2.1 7.5 2.1c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6L12 20.5z"/></svg>';
+  const WA_NUMBER = "923308918913";
+  const WA_MAX_URL = 1800;
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BATCH = 60;
   const AUTO_LIMIT = 240; // infinite-scroll up to this many, then "Load More" so the review stays reachable
 
@@ -27,7 +31,7 @@
   })();
   const slug = (qs.get("slug") || pathSlug || "").trim().toLowerCase();
 
-  const state = { data: null, preview: false, filter: "all", list: [], rendered: 0, cols: 0, blocks: [], lbIndex: 0, films: [], filmIdx: 0, rating: 0, config: {} };
+  const state = { data: null, preview: false, filter: "all", list: [], rendered: 0, cols: 0, blocks: [], lbIndex: 0, films: [], filmIdx: 0, rating: 0, config: {}, favs: new Set(), byId: new Map(), order: new Map(), lbList: [] };
 
   // ---------- data ----------
   const isJson = (r) => (r.headers.get("content-type") || "").includes("application/json");
@@ -57,6 +61,14 @@
     d.films = (d.films || []).map((f) => ({ ...f, title: f.title || f.name, thumb: f.thumb || U.filmThumb(f.id), embedUrl: f.embedUrl || U.embed(f.id), download: f.download || U.download(f.id) }));
     d.totalPhotos = d.photoSections.reduce((n, s) => n + s.count, 0);
     d.totalFilms = d.films.length;
+    state.byId = new Map(); state.order = new Map();
+    d.photoSections.flatMap((s) => s.items).forEach((it, i) => { if (!state.byId.has(it.id)) { state.byId.set(it.id, it); state.order.set(it.id, i); } });
+    let hid = Array.isArray(d.highlight_ids) ? d.highlight_ids : [];
+    if (!hid.length) { // fallback: ~10 evenly spaced from the first section
+      const first = d.photoSections[0]?.items || [], n = Math.min(10, first.length);
+      hid = Array.from({ length: n }, (_, k) => first[Math.floor((k * first.length) / n)].id);
+    }
+    d.highlights = hid.map((id) => state.byId.get(id)).filter(Boolean).slice(0, 12);
     return d;
   }
 
@@ -70,9 +82,115 @@
     $("#coupleNames").innerHTML = nameHtml(c.couple_name);
     $("#metaEvent").textContent = [c.event_date, c.event_type].filter(Boolean).join(" · ");
     $("#metaCity").textContent = c.city || "";
+    const hs = document.documentElement.style;
+    if (c.hero_position) hs.setProperty("--hero-pos", c.hero_position);
+    if (c.hero_position_mobile) hs.setProperty("--hero-pos-m", c.hero_position_mobile);
     const img = $("#heroImg");
     const src = heroUrl || c.hero_url;
     if (src) { img.onload = () => img.classList.add("is-ready"); img.src = src; img.alt = c.couple_name; }
+  }
+
+  // ---------- favorites (album picks) ----------
+  const favKey = () => `bfk_album_picks_${slug}`;
+  function loadFavs() { try { const a = JSON.parse(localStorage.getItem(favKey()) || "[]"); state.favs = new Set(Array.isArray(a) ? a.filter((id) => state.byId.has(id)) : []); } catch { state.favs = new Set(); } }
+  function saveFavs() { try { localStorage.setItem(favKey(), JSON.stringify([...state.favs])); } catch {} }
+  const favItems = () => [...state.favs].map((id) => state.byId.get(id)).filter(Boolean).sort((a, b) => state.order.get(a.id) - state.order.get(b.id));
+  function heartBtn(item, cls = "") {
+    const b = el("button", `heart ${cls}`.trim(), ICON_HEART);
+    b.type = "button"; b.dataset.id = item.id;
+    syncHeart(b);
+    b.onclick = (e) => { e.stopPropagation(); e.preventDefault(); toggleFav(item.id, b); };
+    return b;
+  }
+  function syncHeart(b) {
+    const on = state.favs.has(b.dataset.id);
+    b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Remove from album" : "Add to album");
+  }
+  function toggleFav(id, srcBtn) {
+    if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+    saveFavs();
+    document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(syncHeart);
+    syncHeart($("#lbHeart"));
+    if (srcBtn && state.favs.has(id) && !REDUCED) { srcBtn.classList.remove("pop"); void srcBtn.offsetWidth; srcBtn.classList.add("pop"); }
+    updateBar(); updateFavPill();
+  }
+  function albumText(items, long) {
+    const c = state.data.couple, ev = [c.event_date, c.event_type].filter(Boolean).join(" · ");
+    const counts = {}; items.forEach((i) => (counts[i.name] = (counts[i.name] || 0) + 1));
+    const lines = items.map((i, k) => `${k + 1}. ${i.name}${counts[i.name] > 1 ? ` (${i.section})` : ""}`);
+    if (long) return `Hi byfaisalkhan, we've picked ${items.length} album favorites for ${c.couple_name} (${ev}). The full list is copied — pasting it below:`;
+    return `Hi byfaisalkhan, here are our ${items.length} album favorites for ${c.couple_name} (${ev}):\n\n${lines.join("\n")}`;
+  }
+  function waLink(items) {
+    let url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(albumText(items, false))}`;
+    if (url.length <= WA_MAX_URL) return { url, long: false };
+    return { url: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(albumText(items, true))}`, long: true };
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch { try { const t = el("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } catch { return false; } }
+  }
+  let toastT;
+  function toast(msg, undo) {
+    const t = $("#toast"); t.innerHTML = ""; t.append(el("span", "", esc(msg)));
+    if (undo) { const b = el("button", "", "Undo"); b.onclick = () => { undo(); t.hidden = true; }; t.append(b); }
+    t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), undo ? 6000 : 3600);
+  }
+  function updateBar() {
+    const items = favItems(), n = items.length, bar = $("#albumBar");
+    bar.hidden = n === 0; document.body.classList.toggle("has-bar", n > 0);
+    if (!n) return;
+    $("#abCount").textContent = n;
+    const { url } = waLink(items);
+    $("#abSend").href = url;
+  }
+  function updateFavPill() {
+    const n = state.favs.size;
+    if (state.filter === "fav" && n === 0) { state.filter = "all"; renderPills(); resetGrid(); return; }
+    const had = !!$(".pill--fav"), want = n > 0;
+    if (had !== want) { const sl = $("#pills").scrollLeft; renderPills(); $("#pills").scrollLeft = sl; }
+    else if (had) { const p = $(".pill--fav span"); p.textContent = n.toLocaleString(); }
+  }
+  $("#abView").onclick = () => { state.filter = "fav"; renderPills(); resetGrid(); const nav = $("#gallery"); scrollTo({ top: nav.offsetTop - 0, behavior: REDUCED ? "auto" : "smooth" }); };
+  $("#abClear").onclick = () => {
+    const prev = [...state.favs]; if (!prev.length) return;
+    state.favs.clear(); saveFavs();
+    document.querySelectorAll(".heart").forEach(syncHeart);
+    updateBar(); updateFavPill();
+    toast("Album selection cleared", () => { state.favs = new Set(prev); saveFavs(); document.querySelectorAll(".heart").forEach(syncHeart); updateBar(); updateFavPill(); });
+  };
+  $("#abCopy").onclick = async () => {
+    const items = favItems(); if (!items.length) return;
+    const ok = await copyText(albumText(items, false).replace(/^Hi byfaisalkhan, here are our/, "Our"));
+    toast(ok ? `List of ${items.length} photos copied to clipboard` : "Couldn't copy — please try again");
+  };
+  $("#abSend").onclick = async () => {
+    const items = favItems(), { long } = waLink(items);
+    if (long) { const ok = await copyText(albumText(items, false).replace(/^Hi byfaisalkhan, here are our/, "Our")); toast(ok ? "Full list copied — paste it into the WhatsApp chat" : "Couldn't copy the list — use Copy list"); }
+  };
+
+  // ---------- reveal ----------
+  const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  function reveal(node, delay = 0) { if (delay) node.style.setProperty("--d", `${delay}s`); node.classList.add("reveal"); if (REDUCED) node.classList.add("is-in"); else rio.observe(node); }
+
+  // ---------- highlights ----------
+  function renderHighlights() {
+    const d = state.data, sec = $("#highlights"), wrap = $("#bento");
+    wrap.innerHTML = "";
+    if (d.highlights.length < 3) { sec.hidden = true; return; }
+    d.highlights.forEach((item, i) => {
+      const t = el("div", "bi");
+      const img = new Image(); img.alt = item.name; img.decoding = "async";
+      img.src = `https://lh3.googleusercontent.com/d/${item.id}=w${i === 0 ? 1400 : 1000}`;
+      img.style.objectPosition = (d.couple.highlight_focus || {})[item.id] || "center 30%";
+      img.onload = () => t.classList.add("is-loaded");
+      img.onerror = () => { if (!img.dataset.r) { img.dataset.r = 1; img.src = item.thumb; } };
+      t.append(img, el("span", "bi__num", String(i + 1).padStart(2, "0")), heartBtn(item));
+      t.onclick = () => openLightbox(i, d.highlights);
+      wrap.append(t);
+      reveal(t, Math.min(i, 5) * 0.08);
+    });
+    sec.hidden = state.filter !== "all";
   }
 
   // ---------- photos ----------
@@ -87,10 +205,17 @@
     };
     mk("all", "All", d.totalPhotos);
     d.photoSections.forEach((s, i) => mk(String(i), s.name, s.count));
+    if (state.favs.size) {
+      const b = el("button", "pill pill--fav" + (state.filter === "fav" ? " is-active" : ""), `${ICON_HEART}Favorites<span>${state.favs.size.toLocaleString()}</span>`);
+      b.onclick = () => { state.filter = "fav"; renderPills(); resetGrid(); };
+      wrap.append(b);
+    }
   }
   function resetGrid() {
     const d = state.data;
-    state.list = state.filter === "all" ? d.photoSections.flatMap((s) => s.items) : d.photoSections[+state.filter].items;
+    state.list = state.filter === "all" ? d.photoSections.flatMap((s) => s.items)
+      : state.filter === "fav" ? favItems() : d.photoSections[+state.filter].items;
+    const hs = $("#highlights"); if (hs && d.highlights.length >= 3) hs.hidden = state.filter !== "all";
     state.rendered = 0; state.blocks = []; state.cols = colCount(); state.autoUntil = AUTO_LIMIT;
     $("#masonry").innerHTML = "";
     renderMore();
@@ -116,7 +241,7 @@
     const dl = el("a", "tile__dl", ICON_DL);
     dl.href = item.download; dl.target = "_blank"; dl.rel = "noopener"; dl.title = "Download"; dl.setAttribute("aria-label", `Download ${item.name}`);
     dl.onclick = (e) => e.stopPropagation();
-    t.append(img, dl);
+    t.append(img, heartBtn(item), dl);
     t.onclick = () => openLightbox(index);
     return t;
   }
@@ -126,8 +251,8 @@
     for (let i = state.rendered; i < end; i++) {
       const item = state.list[i];
       let b = state.blocks[state.blocks.length - 1];
-      const title = state.filter === "all" ? item.section : null;
-      if (!b || (state.filter === "all" && b.section !== item.section)) b = newBlock(title, counts[item.section] || 0);
+      const title = state.filter === "all" ? item.section : state.filter === "fav" ? "Your Album Picks" : null;
+      if (!b || (state.filter === "all" && b.section !== item.section)) b = newBlock(title, state.filter === "fav" ? state.list.length : counts[item.section] || 0);
       let best = b.cols[0];
       for (const c of b.cols) if (c.offsetHeight < best.offsetHeight - 1) best = c;
       best.append(tile(item, i));
@@ -153,9 +278,10 @@
   // ---------- lightbox ----------
   const lb = $("#lightbox"), lbImg = $("#lbImg"), stage = $(".lb__stage");
   function showLb(i) {
-    const n = state.list.length; if (!n) return;
+    const L = state.lbList, n = L.length; if (!n) return;
     state.lbIndex = (i + n) % n;
-    const it = state.list[state.lbIndex];
+    const it = L[state.lbIndex];
+    $("#lbHeart").dataset.id = it.id; syncHeart($("#lbHeart"));
     stage.classList.add("loading"); lbImg.classList.add("is-loading");
     lbImg.onload = () => { stage.classList.remove("loading"); lbImg.classList.remove("is-loading"); };
     lbImg.src = it.full; lbImg.alt = it.name;
@@ -163,13 +289,15 @@
     $("#lbName").textContent = it.name;
     $("#lbSection").textContent = it.section;
     $("#lbDownload").href = it.download;
-    [1, -1].forEach((k) => { const p = state.list[(state.lbIndex + k + n) % n]; if (p) new Image().src = p.full; });
+    [1, -1].forEach((k) => { const p = L[(state.lbIndex + k + n) % n]; if (p) new Image().src = p.full; });
   }
-  function openLightbox(i) { lb.hidden = false; document.body.style.overflow = "hidden"; showLb(i); }
+  function openLightbox(i, list) { state.lbList = list || state.list; lb.hidden = false; document.body.style.overflow = "hidden"; showLb(i); }
   function closeLightbox() { lb.hidden = true; document.body.style.overflow = ""; lbImg.removeAttribute("src"); }
   $("#lbPrev").onclick = () => showLb(state.lbIndex - 1);
   $("#lbNext").onclick = () => showLb(state.lbIndex + 1);
   $("#lbClose").onclick = closeLightbox;
+  $("#lbHeart").innerHTML = ICON_HEART;
+  $("#lbHeart").onclick = () => { const id = $("#lbHeart").dataset.id; if (id) toggleFav(id, $("#lbHeart")); };
   stage.onclick = (e) => { if (e.target === stage) closeLightbox(); };
   let tx = 0, ty = 0;
   lb.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
@@ -183,6 +311,7 @@
       if (e.key === "ArrowRight") showLb(state.lbIndex + 1);
       else if (e.key === "ArrowLeft") showLb(state.lbIndex - 1);
       else if (e.key === "Escape") closeLightbox();
+      else if (e.key === "f" || e.key === "F") $("#lbHeart").click();
     } else if (e.key === "Escape") document.querySelectorAll(".modal:not([hidden])").forEach(closeModal);
   });
 
@@ -328,7 +457,9 @@
     renderHero(d.couple, d.hero_url);
     $("#countPhotos").textContent = d.totalPhotos.toLocaleString();
     $("#countFilms").textContent = d.totalFilms;
-    renderPills(); resetGrid(); renderFilms(); setupReview(d.couple);
+    loadFavs(); updateBar();
+    renderPills(); resetGrid(); renderHighlights(); renderFilms(); setupReview(d.couple);
+    reveal($("#fullHead")); reveal($(".hl__head")); reveal($("#reviewCard"));
     io.observe($("#sentinel"));
     $("#loadMore").onclick = () => { state.autoUntil = state.rendered + AUTO_LIMIT; renderMore(); };
     document.body.classList.remove("is-loading");

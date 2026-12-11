@@ -1,6 +1,6 @@
 // GET /api/deliver?slug=<slug>[&pin=<pin>]  (PIN may also be sent as x-delivery-pin)
 import couples from "../../deliver/couples.json" with { type: "json" };
-import { listDelivery, findCouple, publicCouple, urls } from "../lib/drive.mjs";
+import { listDelivery, findCouple, publicCouple, pickHighlights, urls } from "../lib/drive.mjs";
 
 const CACHE = new Map(); // warm-instance cache: folderId -> { at, data }
 const TTL = 5 * 60 * 1000;
@@ -39,6 +39,7 @@ export async function buildDelivery({ slug, pin = "", env = process.env, localCo
       source: d.source,
       totalPhotos: d.totalPhotos,
       totalFilms: d.totalFilms,
+      highlight_ids: pickHighlights(c, d.photoSections),
       photoSections: d.photoSections,
       films: d.films,
       generated_at: new Date(data.at).toISOString(),

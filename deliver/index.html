@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#070707">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Your Gallery · byfaisalkhan</title>
@@ -26,8 +26,9 @@
   <div class="hero__shade"></div>
   <div class="wordmark hero__brand">byfaisalkhan</div>
   <div class="hero__content">
-    <p class="eyebrow">Your wedding gallery</p>
+    <p class="eyebrow"><span>Your wedding gallery</span></p>
     <h1 class="names" id="coupleNames">&nbsp;</h1>
+    <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
     <div class="meta">
       <div class="meta__block"><span class="meta__label">Event</span><span class="meta__value" id="metaEvent">&nbsp;</span></div>
       <div class="meta__rule"></div>
@@ -50,6 +51,15 @@
 
 <main>
   <section class="panel" id="panel-photos" role="tabpanel">
+    <section class="hl" id="highlights" hidden aria-label="Signature Highlights">
+      <div class="hl__head reveal">
+        <p class="kicker">Signature Collection</p>
+        <h2 class="hl__title">Signature Highlights</h2>
+        <p class="hl__sub">A curated edit of your day. Tap a frame to view it full screen, and tap the heart to add it to your album.</p>
+      </div>
+      <div class="bento" id="bento"></div>
+    </section>
+    <div class="fullhead reveal" id="fullHead"><span class="rule"></span><p class="kicker">The Full Gallery</p><span class="rule"></span></div>
     <div class="pills" id="pills"></div>
     <div class="masonry" id="masonry"></div>
     <div class="loadmore"><button class="btn btn--ghost" id="loadMore" hidden>Load More</button><div id="sentinel"></div></div>
@@ -67,7 +77,7 @@
   <section class="review" id="review">
     <div class="review__card" id="reviewCard">
       <div id="reviewHead">
-        <p class="label">Share Your Experience</p>
+        <p class="kicker">Share Your Experience</p>
         <h2 class="review__title">How did we do?</h2>
         <p class="review__for"><span id="reviewCouple"></span><br><span class="muted" id="reviewEvent"></span></p>
       </div>
@@ -79,7 +89,7 @@
         <button class="btn btn--white btn--block" type="submit" id="reviewSubmit">Submit Review</button>
       </form>
       <div class="thanks" id="reviewThanks" hidden>
-        <p class="label">Share Your Experience</p>
+        <p class="kicker">Share Your Experience</p>
         <div class="thanks__stars" id="thanksStars"></div>
         <h2 class="review__title">Thank you<span id="thanksName"></span>.</h2>
         <p class="muted">It was an honour to be part of your day. Your words mean the world to us.</p>
@@ -101,6 +111,7 @@
   <div class="lb__top">
     <span class="lb__count" id="lbCount"></span>
     <div class="lb__actions">
+      <button class="heart heart--lb" id="lbHeart" aria-label="Add to album" aria-pressed="false"></button>
       <a class="btn btn--white btn--sm" id="lbDownload" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
       <button class="icon-btn" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
@@ -144,6 +155,21 @@
     <button class="btn btn--white btn--block" type="submit">View Gallery</button>
   </form>
 </div>
+
+<!-- Album selection bar -->
+<div class="albumbar" id="albumBar" hidden role="region" aria-label="Album selection">
+  <div class="albumbar__inner">
+    <div class="albumbar__info">
+      <span class="albumbar__count"><b id="abCount">0</b> selected for album</span>
+      <span class="albumbar__links"><button id="abView">View</button><i></i><button id="abClear">Clear</button></span>
+    </div>
+    <div class="albumbar__actions">
+      <button class="btn btn--ghost btn--sm" id="abCopy">Copy list</button>
+      <a class="btn btn--gold btn--sm" id="abSend" target="_blank" rel="noopener">Send to byfaisalkhan</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <div class="state" id="stateMsg" hidden></div>
 
