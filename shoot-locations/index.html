@@ -103,7 +103,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       <a href="/register-location/">Register your location</a>
     </div>
   </div>
-<script src="locations.js?v=3"></script>
+<script src="locations.js?v=4"></script>
 <script>
 (function(){
   var list = document.getElementById('list');
@@ -204,6 +204,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       '</div></article>';
   }).join('');
 
+  if (location.hash) { var target = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   list.querySelectorAll('[data-gallery]').forEach(function(g){
     var scroller = g.querySelector('.slides');
     var dots = Array.prototype.slice.call(g.querySelectorAll('.dot'));
