@@ -261,8 +261,13 @@ window.BFK_LOCATIONS = [
     "area": "F-10/3",
     "city": "Islamabad",
     "category": "venue",
-    "summary": "Indoor and outdoor shoot location for couple, bridal and model shoots.",
-    "priceNote": "Inquire on WhatsApp",
+    "summary": "Indoor and outdoor shoot location for couple, bridal and model shoots. Charge: 45,000.",
+    "rates": [
+      {
+        "price": "45k",
+        "label": "per shoot"
+      }
+    ],
     "instagram": "masknisb",
     "photoCredit": [
       "@byfaisalkhan",
@@ -350,7 +355,7 @@ window.BFK_LOCATIONS = [
         "alt": "A couple seated in a white glass room at Maskn"
       }
     ],
-    "bookMessage": "I'd like to book Maskn for a shoot"
+    "bookMessage": "I'd like to book Maskn for a shoot (45k)"
   },
   {
     "id": "shutter-studio-9",
