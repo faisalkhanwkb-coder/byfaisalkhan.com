@@ -128,6 +128,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px
           <button type="button" data-v="all" aria-pressed="true">All</button>
           <button type="button" data-v="islamabad" aria-pressed="false">Islamabad</button>
           <button type="button" data-v="rawalpindi" aria-pressed="false">Rawalpindi</button>
+          <button type="button" data-v="murree" aria-pressed="false">Murree</button>
         </div>
         <div class="seg" id="seg-type" role="group" aria-label="Type">
           <button type="button" data-v="all" aria-pressed="true">All</button>
@@ -147,7 +148,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px
       <a href="/register-location/">Register your location</a>
     </div>
   </div>
-<script src="locations.js?v=14"></script>
+<script src="locations.js?v=15"></script>
 <script>
 (function(){
   var list = document.getElementById('list');
@@ -156,7 +157,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px
   var bar = document.getElementById('bar');
   var countEl = document.getElementById('count');
   var emptyEl = document.getElementById('empty');
-  var CITIES = ['all','islamabad','rawalpindi'];
+  var CITIES = ['all','islamabad','rawalpindi','murree'];
   var TYPES = ['all','venue','outdoor'];
   var state = {city:'all', type:'all'};
   function esc(s){
