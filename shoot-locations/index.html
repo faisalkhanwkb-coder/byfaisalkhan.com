@@ -103,7 +103,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       <a href="/register-location/">Register your location</a>
     </div>
   </div>
-<script src="locations.js?v=4"></script>
+<script src="locations.js?v=5"></script>
 <script>
 (function(){
   var list = document.getElementById('list');
@@ -183,9 +183,11 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
       media = '';
     }
     var credit = '';
-    var cred = (v.photoCredit || '').replace(/^@+/, '');
-    if(photos.length && cred){
-      credit = '<p class="credit">Photos: <a href="https://instagram.com/' + encodeURIComponent(cred) + '" target="_blank" rel="noopener">@' + esc(cred) + '</a></p>';
+    var creds = [].concat(v.photoCredit || []).map(handle).filter(Boolean);
+    if(photos.length && creds.length){
+      credit = '<p class="credit">Photos: ' + creds.map(function(c){
+        return '<a href="https://instagram.com/' + encodeURIComponent(c) + '" target="_blank" rel="noopener">@' + esc(c) + '</a>';
+      }).join(', ') + '</p>';
     }
     var book = bookHref(v, rateList[0]);
     var where = [v.type, [v.area, v.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
@@ -197,6 +199,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:36px
         (where ? '<p class="meta">' + esc(where) + '</p>' : '') +
         hours +
         (v.summary ? '<p class="summary">' + esc(v.summary) + '</p>' : '') +
+        (v.priceNote ? '<p class="rate-hint">' + esc(v.priceNote) + '</p>' : '') +
         credit +
         (rates ? rates : '') +
         (links.length ? '<div class="links">' + links.join('') + '</div>' : '') +
