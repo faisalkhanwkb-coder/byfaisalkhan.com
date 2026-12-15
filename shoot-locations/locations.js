@@ -421,6 +421,25 @@ window.BFK_LOCATIONS = [
     bookMessage: "I'd like to book Serena Hotel for a shoot"
   },
   {
+    id: "nirvana-chamber",
+    name: "Nirvana Chamber",
+    type: "Boutique shoot space",
+    area: "Bahria Town Phase 8",
+    city: "Rawalpindi",
+    category: "venue",
+    summary: "Nirvana Chamber, an aesthetic boutique space with styled interiors and views, built for shoots. Charge: 25,000.",
+    rates: [
+      { price: "25k", label: "per shoot" }
+    ],
+    photoCredit: ["@byfaisalkhan", "Nirvana Chamber"],
+    photos: [
+      { src: "img/nirvana-chamber/zoya-ibrahim-01.jpg", alt: "A groom and bride on a stone staircase beneath a balustraded terrace at Nirvana Chamber" },
+      { src: "img/nirvana-chamber/zoya-ibrahim-02.jpg", alt: "A bride twirling in a wood-beamed interior with a billiards table at Nirvana Chamber" },
+      { src: "img/nirvana-chamber/zoya-ibrahim-03.jpg", alt: "A bride and groom in a garden beneath an iron pergola at Nirvana Chamber" }
+    ],
+    bookMessage: "I'd like to book Nirvana Chamber for a shoot (25k)"
+  },
+  {
     id: "rawal-lake",
     name: "Rawal Lake",
     type: "Public spot",

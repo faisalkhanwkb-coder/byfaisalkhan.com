@@ -147,7 +147,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px
       <a href="/register-location/">Register your location</a>
     </div>
   </div>
-<script src="locations.js?v=9"></script>
+<script src="locations.js?v=10"></script>
 <script>
 (function(){
   var list = document.getElementById('list');
@@ -234,10 +234,12 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px
       media = '<div class="soon">' + PLACE + '<span>Photos coming soon</span></div>';
     }
     var credit = '';
-    var creds = [].concat(v.photoCredit || []).map(handle).filter(Boolean);
+    var creds = [].concat(v.photoCredit || []).map(function(c){ return String(c || '').trim(); }).filter(Boolean);
     if(photos.length && creds.length){
       credit = '<p class="credit">Photos: ' + creds.map(function(c){
-        return '<a href="https://instagram.com/' + encodeURIComponent(c) + '" target="_blank" rel="noopener">@' + esc(c) + '</a>';
+        if(c.charAt(0) !== '@') return esc(c);
+        var h = handle(c);
+        return '<a href="https://instagram.com/' + encodeURIComponent(h) + '" target="_blank" rel="noopener">@' + esc(h) + '</a>';
       }).join(', ') + '</p>';
     }
     var book = bookHref(v, rateList[0]);
