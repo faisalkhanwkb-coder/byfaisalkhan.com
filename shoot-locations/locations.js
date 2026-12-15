@@ -90,7 +90,15 @@ window.BFK_LOCATIONS = [
     photoCredit: "@greendale73",
     photos: [
       { src: "img/greendale/01-wooden-staircase.jpg", alt: "The wooden staircase with wrought-iron railing, chandelier and tapestry at Greendale" },
-      { src: "img/greendale/02-grand-hall.jpg", alt: "The staircase and wood-panelled hall with framed art and hanging greenery at Greendale" }
+      { src: "img/greendale/02-grand-hall.jpg", alt: "The staircase and wood-panelled hall with framed art and hanging greenery at Greendale" },
+      { src: "img/greendale/03-lobby-bench.jpg", alt: "A bench and a rearing horse statue in the entrance lobby at Greendale, with rugs on the marble floor" },
+      { src: "img/greendale/04-console-table.jpg", alt: "A carved console table under a framed horse artwork on a stone wall at Greendale" },
+      { src: "img/greendale/05-lounge-armchairs.jpg", alt: "Two armchairs beside a carved fireplace and a grandfather clock in a lounge at Greendale" },
+      { src: "img/greendale/06-rocking-chair.jpg", alt: "A rocking chair in front of a large tapestry beside arched glass doors at Greendale" },
+      { src: "img/greendale/07-lounge-chandelier.jpg", alt: "A lounge at Greendale with a chandelier, a white horse statue and rugs" },
+      { src: "img/greendale/08-tapestry-fireplace.jpg", alt: "A lounge at Greendale with a tapestry on a stone wall and a marble fireplace" },
+      { src: "img/greendale/09-dining-room.jpg", alt: "The dining room at Greendale, with a long table, upholstered chairs and a crystal chandelier" },
+      { src: "img/greendale/10-mirrored-fireplace.jpg", alt: "A fireplace topped with an ornate gilt mirror, vases and figurines at Greendale" }
     ],
     bookMessage: "I'd like to book Greendale for a shoot"
   },
