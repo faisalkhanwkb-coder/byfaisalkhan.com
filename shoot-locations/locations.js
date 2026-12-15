@@ -67,82 +67,6 @@ window.BFK_LOCATIONS = [
       {
         "src": "img/kashan-e-syed/candle-charm-01.jpg",
         "alt": "A bride in a red lehenga seated among lit candles in a warmly decorated room at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/candle-charm-02.jpg",
-        "alt": "A bride in a red veil beside a lit candle and flowers at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-01.jpg",
-        "alt": "A bride in a deep plum lehenga standing in front of framed paintings at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-02.jpg",
-        "alt": "A couple walking beneath arches in a candlelit room at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-03.jpg",
-        "alt": "A groom sitting beside his bride in front of a tiled fireplace at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-04.jpg",
-        "alt": "A couple seated in front of a mirror and carved wall lamps at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-05.jpg",
-        "alt": "A bride seated on a plum embroidered skirt in front of a tiled fireplace at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-06.jpg",
-        "alt": "A bride twirling her plum dupatta against deep red velvet curtains at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-01.jpg",
-        "alt": "A couple embracing in front of a tiled garden wall at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-02.jpg",
-        "alt": "A black and white portrait of a bride seated in front of a wall of framed portraits at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-03.jpg",
-        "alt": "A bride in an orange lehenga standing among potted plants in the courtyard at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-04.jpg",
-        "alt": "A groom adjusting his bride's dupatta on stone steps at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-05.jpg",
-        "alt": "A bride seated on a rug in a room with framed paintings and a table lamp at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-06.jpg",
-        "alt": "A couple standing in front of an ornate blue wooden door at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-07.jpg",
-        "alt": "A bride in a plum lehenga standing in an arched doorway at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-08.jpg",
-        "alt": "A bride seated against deep red curtains at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hassan-ariba-09.jpg",
-        "alt": "A bride seated in front of red curtains at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-07.jpg",
-        "alt": "A bride seated by a tall window with curtains at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-08.jpg",
-        "alt": "A bride in an orange outfit in the garden at Kashan e Syed"
-      },
-      {
-        "src": "img/kashan-e-syed/hooria-haider-09.jpg",
-        "alt": "A couple among hanging plants in the garden at Kashan e Syed"
       }
     ],
     "bookMessage": "I'd like to book Kashan e Syed for a shoot (20k)"
@@ -363,29 +287,46 @@ window.BFK_LOCATIONS = [
     "type": "Shoot location",
     "city": "Islamabad",
     "category": "venue",
-    "summary": "Premium shoot locations.",
-    "priceNote": "Inquire on WhatsApp",
+    "summary": "Premium shoot locations. Charge: 30,000.",
+    "rates": [
+      {
+        "price": "30k",
+        "label": "per shoot"
+      }
+    ],
     "instagram": "shutterstudio9",
-    "photoCredit": "@shutterstudio9",
+    "photoCredit": "@byfaisalkhan",
     "photos": [
       {
-        "src": "img/shutter-studio-9/01-chandelier-balcony.jpg",
-        "alt": "A couple on a balcony beside a large chandelier at Shutter Studio 9"
+        "src": "img/shutter-studio-9/bfk-03.jpg",
+        "alt": "A couple standing in a hallway with a staircase and framed artwork at Shutter Studio 9"
       },
       {
-        "src": "img/shutter-studio-9/02-mirror-room.jpg",
-        "alt": "A bride in a room with a gilt mirror and curtains at Shutter Studio 9"
+        "src": "img/shutter-studio-9/bfk-04.jpg",
+        "alt": "A couple beside a curved staircase wall at Shutter Studio 9"
       },
       {
-        "src": "img/shutter-studio-9/03-staircase.jpg",
+        "src": "img/shutter-studio-9/bfk-05.jpg",
+        "alt": "A couple on a staircase with an ornate railing at Shutter Studio 9"
+      },
+      {
+        "src": "img/shutter-studio-9/bfk-08.jpg",
+        "alt": "A couple in a bright room with a staircase and tall windows at Shutter Studio 9"
+      },
+      {
+        "src": "img/shutter-studio-9/bfk-11.jpg",
         "alt": "A couple on a curved staircase with a wrought-iron railing at Shutter Studio 9"
       },
       {
-        "src": "img/shutter-studio-9/04-arches.jpg",
-        "alt": "A couple on a balcony between white arches and a chandelier at Shutter Studio 9"
+        "src": "img/shutter-studio-9/bfk-12.jpg",
+        "alt": "A couple beside a large framed painting and staircase at Shutter Studio 9"
+      },
+      {
+        "src": "img/shutter-studio-9/bfk-14.jpg",
+        "alt": "A couple in a room with tall mirrors and a staircase at Shutter Studio 9"
       }
     ],
-    "bookMessage": "I'd like to book Shutter Studio 9 for a shoot"
+    "bookMessage": "I'd like to book Shutter Studio 9 for a shoot (30k)"
   },
   {
     "id": "maqam-e-mansoor",
@@ -393,8 +334,13 @@ window.BFK_LOCATIONS = [
     "type": "Shoot and event location",
     "city": "Islamabad",
     "category": "venue",
-    "summary": "Premium shoot and event location.",
-    "priceNote": "Inquire on WhatsApp",
+    "summary": "Premium shoot and event location. Charge: 35,000.",
+    "rates": [
+      {
+        "price": "35k",
+        "label": "per shoot"
+      }
+    ],
     "instagram": "maqamemansoor",
     "website": "https://maqamemansoor.com",
     "photoCredit": [
@@ -483,7 +429,7 @@ window.BFK_LOCATIONS = [
         "alt": "A water channel with floating flowers under a canopy of lights at Maqam e Mansoor"
       }
     ],
-    "bookMessage": "I'd like to book Maqam e Mansoor for a shoot"
+    "bookMessage": "I'd like to book Maqam e Mansoor for a shoot (35k)"
   },
   {
     "id": "marsam-the-studio-space",
@@ -671,7 +617,6 @@ window.BFK_LOCATIONS = [
     "type": "Photoshoot venue",
     "city": "Rawalpindi",
     "category": "venue",
-    "priceNote": "Inquire on WhatsApp",
     "instagram": "theoneoneeightofficial",
     "photoCredit": "@theoneoneeightofficial",
     "photos": [
@@ -684,7 +629,14 @@ window.BFK_LOCATIONS = [
         "alt": "A couple in a courtyard with arched windows and potted plants at The 118"
       }
     ],
-    "bookMessage": "I'd like to book The 118 for a shoot"
+    "bookMessage": "I'd like to book The 118 for a shoot (35k)",
+    "summary": "Charge: 35,000.",
+    "rates": [
+      {
+        "price": "35k",
+        "label": "per shoot"
+      }
+    ]
   },
   {
     "id": "laa-caasa",
