@@ -1534,22 +1534,6 @@ window.BFK_LOCATIONS = [
         "alt": "A bride on the steps of an arched brick doorway at Poonch House"
       },
       {
-        "src": "img/poonch-house/haris-laraib-08.jpg",
-        "alt": "A couple at the arched brick buildings and grounds of Poonch House"
-      },
-      {
-        "src": "img/poonch-house/haris-laraib-09.jpg",
-        "alt": "A couple at the arched brick buildings and grounds of Poonch House"
-      },
-      {
-        "src": "img/poonch-house/haris-laraib-10.jpg",
-        "alt": "A couple at the arched brick buildings and grounds of Poonch House"
-      },
-      {
-        "src": "img/poonch-house/haris-laraib-11.jpg",
-        "alt": "A couple at the arched brick buildings and grounds of Poonch House"
-      },
-      {
         "src": "img/poonch-house/haris-laraib-12.jpg",
         "alt": "A bride in a doorway of the weathered brick walls of Poonch House"
       },
@@ -1566,8 +1550,24 @@ window.BFK_LOCATIONS = [
         "alt": "A bride beside a lattice screen at Poonch House"
       },
       {
-        "src": "img/poonch-house/haris-laraib-16.jpg",
-        "alt": "A couple at the arched brick buildings and grounds of Poonch House"
+        "src": "img/poonch-house/zainab-hamad-01.jpg",
+        "alt": "A bride and groom in front of the weathered brick walls of Poonch House"
+      },
+      {
+        "src": "img/poonch-house/zainab-hamad-02.jpg",
+        "alt": "A bride twirling in front of tall arched windows inside Poonch House"
+      },
+      {
+        "src": "img/poonch-house/zainab-hamad-03.jpg",
+        "alt": "A couple walking through an arched corridor with lattice screens at Poonch House"
+      },
+      {
+        "src": "img/poonch-house/zainab-hamad-06.jpg",
+        "alt": "A couple in front of the old brick facade of Poonch House"
+      },
+      {
+        "src": "img/poonch-house/zainab-hamad-11.jpg",
+        "alt": "A bride standing in the ornate brick arched gateway of Poonch House"
       },
       {
         "src": "img/poonch-house/01-arched-facade.jpg",
