@@ -282,8 +282,11 @@ window.BFK_LOCATIONS = [
     category: "venue",
     priceNote: "Inquire on WhatsApp",
     instagram: "qazifarmhouse",
-    photoCredit: "@qazifarmhouse",
+    photoCredit: ["@byfaisalkhan", "@qazifarmhouse"],
     photos: [
+      { src: "img/qazi-farm-house/zoma-waleed-01.jpg", alt: "A couple on a sandy path between orange trees at Qazi Farm House" },
+      { src: "img/qazi-farm-house/zoma-waleed-02.jpg", alt: "A bride and groom walking through an orchard with hills behind at Qazi Farm House" },
+      { src: "img/qazi-farm-house/zoma-waleed-03.jpg", alt: "A bride in a pale lehenga standing among the trees at Qazi Farm House" },
       { src: "img/qazi-farm-house/01-doorway.jpg", alt: "A couple seated in a doorway with string lights at Qazi Farm House" },
       { src: "img/qazi-farm-house/02-mehndi-stage.jpg", alt: "A couple at a pink floral mehndi stage at Qazi Farm House" },
       { src: "img/qazi-farm-house/03-mehndi-lawn.jpg", alt: "A lawn mehndi set-up with floor cushions and hanging marigolds at Qazi Farm House" }
@@ -326,6 +329,9 @@ window.BFK_LOCATIONS = [
       { src: "img/laa-caasa/lyba-adil-07.jpg", alt: "A bride on a white terrace with the groom in the foreground at Laa Caasa" },
       { src: "img/laa-caasa/lyba-adil-08.jpg", alt: "A couple walking down a warmly lit corridor at Laa Caasa" },
       { src: "img/laa-caasa/lyba-adil-09.jpg", alt: "A couple walking out of a stone entrance with an arched iron window at Laa Caasa" },
+      { src: "img/laa-caasa/lyba-adil-2-01.jpg", alt: "A black and white view of a bride beside a gramophone in a panelled room at Laa Caasa" },
+      { src: "img/laa-caasa/lyba-adil-2-02.jpg", alt: "A bride reclining on a sofa beside a tall curtained window at Laa Caasa" },
+      { src: "img/laa-caasa/lyba-adil-2-03.jpg", alt: "A bride standing in a double-height hall with a staircase and warm lighting at Laa Caasa" },
       { src: "img/laa-caasa/01-ornate-room.jpg", alt: "A bride seated in a room with a large carved and gilded wall panel at Laa Caasa" },
       { src: "img/laa-caasa/02-garden.jpg", alt: "A couple walking through the villa garden at Laa Caasa" },
       { src: "img/laa-caasa/03-double-height.jpg", alt: "A couple seen from above in a double-height hall with a chandelier at Laa Caasa" },
@@ -446,8 +452,11 @@ window.BFK_LOCATIONS = [
     city: "Islamabad",
     category: "outdoor",
     priceNote: "Public spot. No booking charge.",
-    photoCredit: ["@abad905", "@usmanmiski"],
+    photoCredit: ["@byfaisalkhan", "@abad905", "@usmanmiski"],
     photos: [
+      { src: "img/rawal-lake/talha-laiba-01.jpg", alt: "A bride and groom in a red rowing boat moored at the shore of Rawal Lake" },
+      { src: "img/rawal-lake/talha-laiba-02.jpg", alt: "A couple standing on a red boat at the edge of Rawal Lake with hills across the water" },
+      { src: "img/rawal-lake/talha-laiba-03.jpg", alt: "A couple on the rocky shoreline of Rawal Lake under a soft sky" },
       { src: "img/rawal-lake/01-city-lights.jpg", alt: "The city lights across Rawal Lake at dusk, with a tree on the shore" },
       { src: "img/rawal-lake/02-sunset.jpg", alt: "A red and orange sunset reflected on Rawal Lake" }
     ],
@@ -494,14 +503,20 @@ window.BFK_LOCATIONS = [
     area: "Saddar",
     city: "Rawalpindi",
     category: "outdoor",
-    priceNote: "Public spot. No booking charge.",
-    photoCredit: ["@roadsignsandpixels", "@rawalpindians", "@malikkjunaid"],
+    summary: "Charge: 15,000.",
+    rates: [
+      { price: "15k", label: "per shoot" }
+    ],
+    photoCredit: ["@byfaisalkhan", "@roadsignsandpixels", "@rawalpindians", "@malikkjunaid"],
     photos: [
+      { src: "img/poonch-house/haris-laraib-01.jpg", alt: "A bride seated on the lawn in front of the arched brick facade of Poonch House" },
+      { src: "img/poonch-house/haris-laraib-02.jpg", alt: "The weathered brick facade and balcony of Poonch House with a bride on the steps" },
+      { src: "img/poonch-house/haris-laraib-03.jpg", alt: "A groom beside a bride on the steps of an arched brick doorway at Poonch House" },
       { src: "img/poonch-house/01-arched-facade.jpg", alt: "A bride in front of the arched brick facade of Poonch House" },
       { src: "img/poonch-house/02-grounds.jpg", alt: "Poonch House seen across its lawn under tall trees" },
       { src: "img/poonch-house/03-brick-arches.jpg", alt: "A couple in front of weathered brick arches at Poonch House" }
     ],
-    bookMessage: "I'd like to plan a shoot at Poonch House"
+    bookMessage: "I'd like to book Poonch House for a shoot (15k)"
   }
 ];
 
