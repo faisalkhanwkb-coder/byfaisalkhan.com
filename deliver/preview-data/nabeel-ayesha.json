@@ -1,0 +1,35 @@
+{
+  "couple": {
+    "serial": null,
+    "slug": "nabeel-ayesha",
+    "couple_name": "Nabeel & Ayesha",
+    "event_date": "1 Jan 2027",
+    "event_type": "Nikkah",
+    "city": "Islamabad",
+    "drive_folder_id": "",
+    "hero_file_id": "",
+    "pin": "",
+    "package": "Signature",
+    "albums": 2,
+    "selectionLimit": 160,
+    "album_limit": 160,
+    "album_needs_confirm": false,
+    "album_note": "Signature includes two albums (packages page). Limit = 2 x 80 photos."
+  },
+  "drive_folder_url": "",
+  "hero_url": "",
+  "highlight_ids": [],
+  "photoSections": [],
+  "collections": {
+    "edited": {
+      "total": 0,
+      "photoSections": []
+    },
+    "layouts": {
+      "total": 0,
+      "photoSections": []
+    }
+  },
+  "films": [],
+  "generated_at": "2026-12-17T23:30:11.637Z"
+}

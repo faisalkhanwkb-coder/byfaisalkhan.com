@@ -1,0 +1,35 @@
+{
+  "couple": {
+    "serial": null,
+    "slug": "hareem-sabeeh",
+    "couple_name": "Hareem & Sabeeh",
+    "event_date": "24–25 Dec 2026",
+    "event_type": "Mehndi & Barat",
+    "city": "Islamabad",
+    "drive_folder_id": "",
+    "hero_file_id": "",
+    "pin": "",
+    "package": "Basic & Intact (Mehndi) + Signature (Barat)",
+    "albums": 3,
+    "selectionLimit": 240,
+    "album_limit": 240,
+    "album_needs_confirm": true,
+    "album_note": "Multi-day sum from sheet packages (1 + 2 = 3 albums); package prices are 0 on sheet. Confirm with BFK."
+  },
+  "drive_folder_url": "",
+  "hero_url": "",
+  "highlight_ids": [],
+  "photoSections": [],
+  "collections": {
+    "edited": {
+      "total": 0,
+      "photoSections": []
+    },
+    "layouts": {
+      "total": 0,
+      "photoSections": []
+    }
+  },
+  "films": [],
+  "generated_at": "2026-12-17T23:30:11.637Z"
+}

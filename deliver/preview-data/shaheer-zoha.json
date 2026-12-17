@@ -1,0 +1,35 @@
+{
+  "couple": {
+    "serial": null,
+    "slug": "shaheer-zoha",
+    "couple_name": "Shaheer & Zoha",
+    "event_date": "17–18 Dec 2026",
+    "event_type": "Mehndi & Baraat",
+    "city": "Islamabad",
+    "drive_folder_id": "",
+    "hero_file_id": "",
+    "pin": "",
+    "package": "Intimate (all 3 events, 110k total)",
+    "albums": 0,
+    "selectionLimit": 0,
+    "album_limit": 0,
+    "album_needs_confirm": true,
+    "album_note": "Intimate includes no album on packages page. Confirm with BFK whether an album add-on was agreed."
+  },
+  "drive_folder_url": "",
+  "hero_url": "",
+  "highlight_ids": [],
+  "photoSections": [],
+  "collections": {
+    "edited": {
+      "total": 0,
+      "photoSections": []
+    },
+    "layouts": {
+      "total": 0,
+      "photoSections": []
+    }
+  },
+  "films": [],
+  "generated_at": "2026-12-17T23:30:11.637Z"
+}

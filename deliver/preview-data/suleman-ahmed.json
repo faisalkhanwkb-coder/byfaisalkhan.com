@@ -1,0 +1,35 @@
+{
+  "couple": {
+    "serial": null,
+    "slug": "suleman-ahmed",
+    "couple_name": "Suleman Ahmed",
+    "event_date": "20–21 Dec 2026",
+    "event_type": "Mehndi & Barat",
+    "city": "Islamabad",
+    "drive_folder_id": "",
+    "hero_file_id": "",
+    "pin": "",
+    "package": "Intimate (Mehndi) + Signature + Drone (Barat)",
+    "albums": 2,
+    "selectionLimit": 160,
+    "album_limit": 160,
+    "album_needs_confirm": true,
+    "album_note": "0 + 2 = 2 albums from packages, but Barat pricing is still blank on BFK_Events. Confirm with BFK."
+  },
+  "drive_folder_url": "",
+  "hero_url": "",
+  "highlight_ids": [],
+  "photoSections": [],
+  "collections": {
+    "edited": {
+      "total": 0,
+      "photoSections": []
+    },
+    "layouts": {
+      "total": 0,
+      "photoSections": []
+    }
+  },
+  "films": [],
+  "generated_at": "2026-12-17T23:30:11.637Z"
+}

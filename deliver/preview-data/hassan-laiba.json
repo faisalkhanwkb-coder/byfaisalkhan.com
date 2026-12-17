@@ -1,0 +1,35 @@
+{
+  "couple": {
+    "serial": null,
+    "slug": "hassan-laiba",
+    "couple_name": "Hassan & Laiba",
+    "event_date": "18–23 Dec 2026",
+    "event_type": "Mehndi, Barat & Walima",
+    "city": "Islamabad",
+    "drive_folder_id": "",
+    "hero_file_id": "",
+    "pin": "",
+    "package": "Intimate (Mehndi) + Signature + Drone (Barat) + Signature (Walima)",
+    "albums": 4,
+    "selectionLimit": 320,
+    "album_limit": 320,
+    "album_needs_confirm": true,
+    "album_note": "Multi-day sum from sheet packages (0 + 2 + 2 = 4 albums). Confirm combined album count with BFK."
+  },
+  "drive_folder_url": "",
+  "hero_url": "",
+  "highlight_ids": [],
+  "photoSections": [],
+  "collections": {
+    "edited": {
+      "total": 0,
+      "photoSections": []
+    },
+    "layouts": {
+      "total": 0,
+      "photoSections": []
+    }
+  },
+  "films": [],
+  "generated_at": "2026-12-17T23:30:11.637Z"
+}

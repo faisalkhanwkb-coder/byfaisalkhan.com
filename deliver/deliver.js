@@ -59,10 +59,18 @@
     }));
     d.photoSections.forEach((s) => (s.count = s.items.length));
     d.films = (d.films || []).map((f) => ({ ...f, title: f.title || f.name, thumb: f.thumb || U.filmThumb(f.id), embedUrl: f.embedUrl || U.embed(f.id), download: f.download || U.download(f.id) }));
+    const coll = (k) => {
+      const c = (d.collections && d.collections[k]) || {};
+      const secs = (c.photoSections || []).map((s) => ({ ...s, items: s.items.map((i) => ({ id: i.id, name: i.name, thumb: i.thumb || U.thumb(i.id), full: i.full || U.full(i.id), download: i.download || U.download(i.id), section: s.name, pdf: /\.pdf$/i.test(i.name) })) }));
+      secs.forEach((s) => (s.count = s.items.length));
+      return { photoSections: secs, total: secs.reduce((n, s) => n + s.count, 0) };
+    };
+    d.edited = coll("edited"); d.layouts = coll("layouts");
     d.totalPhotos = d.photoSections.reduce((n, s) => n + s.count, 0);
     d.totalFilms = d.films.length;
     state.byId = new Map(); state.order = new Map();
     d.photoSections.flatMap((s) => s.items).forEach((it, i) => { if (!state.byId.has(it.id)) { state.byId.set(it.id, it); state.order.set(it.id, i); } });
+    d.edited.photoSections.flatMap((s) => s.items).forEach((it, i) => { if (!state.byId.has(it.id)) { state.byId.set(it.id, it); state.order.set(it.id, 100000 + i); } });
     let hid = Array.isArray(d.highlight_ids) ? d.highlight_ids : [];
     if (!hid.length) { // fallback: ~10 evenly spaced from the first section
       const first = d.photoSections[0]?.items || [], n = Math.min(10, first.length);
@@ -87,7 +95,7 @@
     if (c.hero_position_mobile) hs.setProperty("--hero-pos-m", c.hero_position_mobile);
     const img = $("#heroImg");
     const src = heroUrl || c.hero_url;
-    if (src) { img.onload = () => img.classList.add("is-ready"); img.src = src; img.alt = c.couple_name; }
+    const heroEl = $(".hero"); if (src) { heroEl.classList.remove("hero--empty"); img.onload = () => img.classList.add("is-ready"); img.onerror = () => heroEl.classList.add("hero--empty"); img.src = src; img.alt = c.couple_name; } else { heroEl.classList.add("hero--empty"); }
   }
 
   // ---------- favorites (album picks) ----------
@@ -106,8 +114,17 @@
     const on = state.favs.has(b.dataset.id);
     b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Remove from album" : "Add to album");
   }
+  const albumLimit = () => { const c = state.data && state.data.couple; const n = Number(c && (c.selectionLimit ?? c.album_limit)); return n > 0 ? n : 0; };
+  const albumCount = () => { const n = Number(state.data && state.data.couple && state.data.couple.albums); return n > 0 ? n : 0; };
+  const limitText = () => { const lim = albumLimit(), a = albumCount(); return a ? `Your package includes ${a} album${a > 1 ? "s" : ""}, so you can select up to ${lim} photos. Unselect a photo to choose a different one.` : `You can select up to ${lim} photos for your album. Unselect a photo to choose a different one.`; };
   function toggleFav(id, srcBtn) {
-    if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+    if (!state.byId.has(id)) return;
+    if (state.favs.has(id)) state.favs.delete(id);
+    else {
+      const lim = albumLimit();
+      if (lim && state.favs.size >= lim) { toast(limitText()); if (srcBtn) { srcBtn.classList.remove("shake"); void srcBtn.offsetWidth; srcBtn.classList.add("shake"); } return; }
+      state.favs.add(id);
+    }
     saveFavs();
     document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(syncHeart);
     syncHeart($("#lbHeart"));
@@ -118,8 +135,10 @@
     const c = state.data.couple, ev = [c.event_date, c.event_type].filter(Boolean).join(" · ");
     const counts = {}; items.forEach((i) => (counts[i.name] = (counts[i.name] || 0) + 1));
     const lines = items.map((i, k) => `${k + 1}. ${i.name}${counts[i.name] > 1 ? ` (${i.section})` : ""}`);
-    if (long) return `Hi byfaisalkhan, we've picked ${items.length} album favorites for ${c.couple_name} (${ev}). The full list is copied — pasting it below:`;
-    return `Hi byfaisalkhan, here are our ${items.length} album favorites for ${c.couple_name} (${ev}):\n\n${lines.join("\n")}`;
+    const lim = albumLimit();
+    const head = `${items.length}${lim ? ` of ${lim}` : ""}`;
+    if (long) return `Hi byfaisalkhan, we've picked ${head} photos for our album: ${c.couple_name} (${ev}). The full list is copied, and we'll paste it below.`;
+    return `Hi byfaisalkhan, here is our album selection for ${c.couple_name} (${ev}), ${head} photos:\n\n${lines.join("\n")}`;
   }
   function waLink(items) {
     let url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(albumText(items, false))}`;
@@ -137,12 +156,48 @@
     t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), undo ? 6000 : 3600);
   }
   function updateBar() {
-    const items = favItems(), n = items.length, bar = $("#albumBar");
+    const items = favItems(), n = items.length, bar = $("#albumBar"), lim = albumLimit(), a = albumCount();
+    const hint = $("#selectionHint");
+    if (hint && state.data) {
+      const showHint = state.data.totalPhotos > 0 && lim > 0;
+      hint.hidden = !showHint;
+      if (showHint) {
+        $("#selHintText").textContent = a ? `Album selection · ${a} album${a > 1 ? "s" : ""} included (up to ${lim} photos)` : `Album selection · up to ${lim} photos`;
+        $("#selHintCount").textContent = `${n} / ${lim}`;
+        hint.classList.toggle("is-full", n >= lim);
+      }
+    }
     bar.hidden = n === 0; document.body.classList.toggle("has-bar", n > 0);
     if (!n) return;
-    $("#abCount").textContent = n;
-    const { url } = waLink(items);
-    $("#abSend").href = url;
+    $("#abCount").textContent = lim ? `${n} / ${lim}` : String(n);
+    $("#abLimit").textContent = "";
+    const meter = $("#abMeter"); meter.hidden = !lim;
+    if (lim) $("#abFill").style.width = `${Math.min(100, (n / lim) * 100)}%`;
+    $("#albumBar").classList.toggle("is-full", !!lim && n >= lim);
+  }
+
+  // ---------- send selection (static: WhatsApp + copy fallback) ----------
+  function plainList(items) {
+    const c = state.data.couple, ev = [c.event_date, c.event_type].filter(Boolean).join(" · "), lim = albumLimit();
+    const counts = {}; items.forEach((i) => (counts[i.name] = (counts[i.name] || 0) + 1));
+    return `Album selection for ${c.couple_name} (${ev}), ${items.length}${lim ? ` of ${lim}` : ""} photos:\n` + items.map((i, k) => `${k + 1}. ${i.name}${counts[i.name] > 1 ? ` (${i.section})` : ""}`).join("\n");
+  }
+  function openSend() {
+    const items = favItems(); if (!items.length) return;
+    const lim = albumLimit(), { url, long } = waLink(items);
+    $("#sendCount").textContent = lim ? `${items.length} / ${lim}` : String(items.length);
+    $("#sendLimit").textContent = "";
+    $("#sendIntro").textContent = long
+      ? "Tap Send on WhatsApp to open a chat with byfaisalkhan. The list is long, so it is copied automatically and you can paste it into the chat."
+      : "Tap Send on WhatsApp to open a chat with byfaisalkhan with your list ready to send. You can also copy the list and share it another way.";
+    const ol = $("#sendList"); ol.innerHTML = "";
+    items.forEach((i) => ol.append(el("li", "", esc(i.name) + (i.section ? ` <span>${esc(i.section)}</span>` : ""))));
+    const wa = $("#sendWa"); wa.href = url;
+    wa.onclick = async () => { if (long) { const ok = await copyText(plainList(items)); $("#sendNote").textContent = ok ? "Full list copied. Paste it into the WhatsApp chat." : "Please use Copy list, then paste it into the WhatsApp chat."; } };
+    $("#sendCopy").onclick = async () => { const ok = await copyText(plainList(items)); $("#sendNote").textContent = ok ? "List copied to clipboard." : "Couldn't copy. Please try again."; };
+    $("#sendNote").textContent = "";
+    $("#toast").hidden = true; clearTimeout(toastT);
+    openModal($("#sendModal"));
   }
   function updateFavPill() {
     const n = state.favs.size;
@@ -161,13 +216,10 @@
   };
   $("#abCopy").onclick = async () => {
     const items = favItems(); if (!items.length) return;
-    const ok = await copyText(albumText(items, false).replace(/^Hi byfaisalkhan, here are our/, "Our"));
-    toast(ok ? `List of ${items.length} photos copied to clipboard` : "Couldn't copy — please try again");
+    const ok = await copyText(plainList(items));
+    toast(ok ? `List of ${items.length} photos copied to clipboard` : "Couldn't copy. Please try again.");
   };
-  $("#abSend").onclick = async () => {
-    const items = favItems(), { long } = waLink(items);
-    if (long) { const ok = await copyText(albumText(items, false).replace(/^Hi byfaisalkhan, here are our/, "Our")); toast(ok ? "Full list copied — paste it into the WhatsApp chat" : "Couldn't copy the list — use Copy list"); }
-  };
+  $("#abSend").onclick = () => openSend();
 
   // ---------- reveal ----------
   const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
@@ -190,11 +242,12 @@
       wrap.append(t);
       reveal(t, Math.min(i, 5) * 0.08);
     });
-    sec.hidden = state.filter !== "all";
+    sec.hidden = state.filter !== "all" || state.tab !== "photos";
   }
 
   // ---------- photos ----------
   const colCount = () => (innerWidth < 768 ? 2 : innerWidth < 1200 ? 3 : 4);
+  state.tab = "photos"; state.editedFilter = "all";
   function renderPills() {
     const d = state.data, wrap = $("#pills");
     wrap.innerHTML = "";
@@ -211,11 +264,75 @@
       wrap.append(b);
     }
   }
+  function renderEditedPills() {
+    const secs = state.data.edited.photoSections, wrap = $("#editedPills");
+    wrap.innerHTML = ""; wrap.hidden = secs.length < 2;
+    if (secs.length < 2) return;
+    const mk = (key, label, count) => { const b = el("button", "pill" + (state.editedFilter === key ? " is-active" : ""), `${esc(label)}<span>${count.toLocaleString()}</span>`); b.onclick = () => { state.editedFilter = key; renderEditedPills(); renderEdited(); }; wrap.append(b); };
+    mk("all", "All", state.data.edited.total);
+    secs.forEach((s, i) => mk(String(i), s.name, s.count));
+  }
+  function fillMasonry(host, sections, withHearts) {
+    host.innerHTML = ""; host.style.display = "block";
+    const cols = colCount();
+    sections.forEach((sec) => {
+      const block = el("div", "block");
+      if (sections.length > 1 || sec.name !== "Gallery") block.append(el("div", "section-title", `<h3>${esc(sec.name)}</h3><span class="label">${sec.count.toLocaleString()} photos</span>`));
+      const grid = el("div", "masonry");
+      const cs = Array.from({ length: cols }, () => grid.appendChild(el("div", "col")));
+      block.append(grid); host.append(block);
+      sec.items.forEach((item) => {
+        const t = el("div", "tile");
+        const img = new Image(); img.loading = "lazy"; img.decoding = "async"; img.alt = item.name;
+        img.onload = () => t.classList.add("is-loaded");
+        img.onerror = () => { if (!img.dataset.retry) { img.dataset.retry = 1; img.src = U.filmThumb(item.id).replace("w1200", "w800"); } else { t.classList.add("is-error"); t.dataset.name = item.name; } };
+        img.src = item.thumb;
+        const dl = el("a", "tile__dl", ICON_DL); dl.href = item.download; dl.target = "_blank"; dl.rel = "noopener"; dl.title = "Download"; dl.onclick = (e) => e.stopPropagation();
+        t.append(img); if (withHearts) t.append(heartBtn(item)); t.append(dl);
+        t.onclick = () => openLightbox(sec.items.indexOf(item), sec.items);
+        let best = cs[0]; for (const c of cs) if (c.offsetHeight < best.offsetHeight - 1) best = c;
+        best.append(t);
+      });
+    });
+  }
+  function renderEdited() {
+    const e = state.data.edited, host = $("#editedGrid");
+    $("#editedEmpty").hidden = e.total > 0; $("#editedHead").hidden = e.total === 0;
+    if (!e.total) { host.innerHTML = ""; $("#editedPills").hidden = true; return; }
+    const secs = state.editedFilter === "all" ? e.photoSections : [e.photoSections[+state.editedFilter]];
+    fillMasonry(host, secs, true);
+  }
+  function renderLayouts() {
+    const L = state.data.layouts, host = $("#layoutsGrid");
+    host.innerHTML = "";
+    $("#layoutsEmpty").hidden = L.total > 0; $("#layoutsHead").hidden = L.total === 0;
+    const flat = L.photoSections.flatMap((s) => s.items);
+    L.photoSections.forEach((sec) => {
+      if (L.photoSections.length > 1) host.append(el("div", "section-title", `<h3>${esc(sec.name)}</h3><span class="label">${sec.count.toLocaleString()} ${sec.count === 1 ? "page" : "pages"}</span>`));
+      const grid = el("div", "layouts__grid");
+      sec.items.forEach((item) => {
+        const f = el("figure", "spread");
+        if (item.pdf) {
+          const a = el("a", "spread__pdf", `<span class="label">PDF</span><b>${esc(item.name)}</b><span class="muted">Open layout</span>`);
+          a.href = `https://drive.google.com/file/d/${item.id}/view`; a.target = "_blank"; a.rel = "noopener"; f.append(a);
+        } else {
+          const img = new Image(); img.loading = "lazy"; img.decoding = "async"; img.alt = item.name;
+          img.onload = () => f.classList.add("is-loaded"); img.src = `https://lh3.googleusercontent.com/d/${item.id}=w1800`;
+          f.append(img); f.tabIndex = 0; f.setAttribute("role", "button");
+          f.onclick = () => openLightbox(flat.indexOf(item), flat);
+        }
+        f.append(el("figcaption", "", esc(item.name.replace(/\.[^.]+$/, ""))));
+        grid.append(f);
+      });
+      host.append(grid);
+    });
+  }
+
   function resetGrid() {
     const d = state.data;
     state.list = state.filter === "all" ? d.photoSections.flatMap((s) => s.items)
       : state.filter === "fav" ? favItems() : d.photoSections[+state.filter].items;
-    const hs = $("#highlights"); if (hs && d.highlights.length >= 3) hs.hidden = state.filter !== "all";
+    const hs = $("#highlights"); if (hs && d.highlights.length >= 3) hs.hidden = state.filter !== "all" || state.tab !== "photos";
     state.rendered = 0; state.blocks = []; state.cols = colCount(); state.autoUntil = AUTO_LIMIT;
     $("#masonry").innerHTML = "";
     renderMore();
@@ -269,7 +386,9 @@
   addEventListener("resize", () => {
     clearTimeout(rT);
     rT = setTimeout(() => {
-      if (!state.data || colCount() === state.cols) return;
+      if (!state.data) return;
+      if (colCount() !== state.cols) renderEdited();
+      if (colCount() === state.cols) return;
       const keep = state.rendered; state.cols = colCount(); state.rendered = 0; state.blocks = []; $("#masonry").innerHTML = "";
       while (state.rendered < keep) renderMore();
     }, 200);
@@ -366,8 +485,12 @@
   // ---------- tabs ----------
   function switchTab(name) {
     document.querySelectorAll(".tab").forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on); });
+    state.tab = name;
     $("#panel-photos").hidden = name !== "photos";
+    $("#panel-edited").hidden = name !== "edited";
+    $("#panel-layouts").hidden = name !== "layouts";
     $("#panel-films").hidden = name !== "films";
+    const hs = $("#highlights"); if (hs && state.data && state.data.highlights.length >= 3) hs.hidden = state.filter !== "all" || name !== "photos";
     const nav = $("#gallery");
     if (nav.getBoundingClientRect().top < 0) scrollTo({ top: nav.offsetTop, behavior: "smooth" });
   }
@@ -455,10 +578,17 @@
     const d = normalise(raw);
     state.data = d; state.preview = d.source === "preview_snapshot";
     renderHero(d.couple, d.hero_url);
-    $("#countPhotos").textContent = d.totalPhotos.toLocaleString();
+    $("#countPhotos").textContent = d.totalPhotos ? d.totalPhotos.toLocaleString() : "";
+    const noPhotos = d.totalPhotos === 0;
+    $("#photosEmpty").hidden = !noPhotos;
+    $("#fullHead").hidden = noPhotos;
+    $("#pills").hidden = noPhotos;
+    $("#downloadAll").hidden = noPhotos && d.totalFilms === 0;
     $("#countFilms").textContent = d.totalFilms;
+    $("#countEdited").textContent = d.edited.total ? d.edited.total.toLocaleString() : "";
+    $("#countLayouts").textContent = d.layouts.total ? d.layouts.total.toLocaleString() : "";
     loadFavs(); updateBar();
-    renderPills(); resetGrid(); renderHighlights(); renderFilms(); setupReview(d.couple);
+    renderPills(); resetGrid(); renderHighlights(); renderEditedPills(); renderEdited(); renderLayouts(); renderFilms(); setupReview(d.couple);
     reveal($("#fullHead")); reveal($(".hl__head")); reveal($("#reviewCard"));
     io.observe($("#sentinel"));
     $("#loadMore").onclick = () => { state.autoUntil = state.rendered + AUTO_LIMIT; renderMore(); };

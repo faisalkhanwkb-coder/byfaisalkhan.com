@@ -1,0 +1,35 @@
+{
+  "couple": {
+    "serial": null,
+    "slug": "zoha-irtaza",
+    "couple_name": "Zoha & Irtaza",
+    "event_date": "1–2 Jan 2027",
+    "event_type": "Mehndi & Shalima",
+    "city": "Islamabad",
+    "drive_folder_id": "",
+    "hero_file_id": "",
+    "pin": "",
+    "package": "Basic & Intact (Mehndi) + Signature (Shalima)",
+    "albums": 3,
+    "selectionLimit": 240,
+    "album_limit": 240,
+    "album_needs_confirm": true,
+    "album_note": "Multi-day sum from sheet packages (1 + 2 = 3 albums). Confirm combined album count with BFK."
+  },
+  "drive_folder_url": "",
+  "hero_url": "",
+  "highlight_ids": [],
+  "photoSections": [],
+  "collections": {
+    "edited": {
+      "total": 0,
+      "photoSections": []
+    },
+    "layouts": {
+      "total": 0,
+      "photoSections": []
+    }
+  },
+  "films": [],
+  "generated_at": "2026-12-17T23:30:11.637Z"
+}
