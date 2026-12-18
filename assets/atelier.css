@@ -187,7 +187,9 @@ header.atelier-glass {
 #about img {
   border-radius: 20px !important;
   object-fit: cover !important;
-  object-position: 50% 20% !important;
+  object-position: var(--bfk-about-x, 50%) var(--bfk-about-y, 20%) !important;
+  transform: scale(var(--bfk-about-zoom, 1));
+  transform-origin: var(--bfk-about-x, 50%) var(--bfk-about-y, 20%);
   box-shadow: 0 24px 60px -24px rgba(14, 14, 16, 0.25) !important;
 }
 #contact {

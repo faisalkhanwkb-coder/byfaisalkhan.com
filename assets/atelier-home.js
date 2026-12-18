@@ -80,7 +80,28 @@
     47: [1.40, '50% 26%'],
     49: [1.38, '50% 50%']
   };
-  function isLand(card) { return !!LAND[+card.getAttribute('data-n')]; }
+  /* ---------------------------------------------------------------- FRAMING
+   * Per-photo / hero / about framing produced by the private /studio-frame/ tool.
+   * work entries: { frame: 'wide' | 'tall', pos: 'X% Y%', zoom: 1..2 }.
+   * Empty work = exactly the live defaults below (LAND + tall 50% 25%). */
+  var FRAMING = {
+    hero: {
+      desktop: { pos: '58% 28%', zoom: 1 },
+      mobile:  { pos: '54% 24%', zoom: 1 }
+    },
+    about: { pos: '50% 20%', zoom: 1 },
+    work: {
+    }
+  };
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function frameOf(n) { return FRAMING.work[n] || FRAMING.work[pad2(n)] || null; }
+  function posParts(s) { var m = String(s || '').match(/([\d.]+)%\s+([\d.]+)%/); return m ? [m[1] + '%', m[2] + '%'] : null; }
+
+  function isLand(card) {
+    var f = frameOf(+card.getAttribute('data-n'));
+    if (f && f.frame) return f.frame === 'wide';
+    return !!LAND[+card.getAttribute('data-n')];
+  }
 
   var CATS = [
     { key: 'all', label: 'All Work' },
@@ -201,8 +222,15 @@
   }
 
   function aspectOf(card) {
-    var L = LAND[+card.getAttribute('data-n')];
+    var n0 = +card.getAttribute('data-n');
+    var L = LAND[n0];
+    if (!isLand(card)) {
+      var w0 = +card.getAttribute('data-w') || 900;
+      var h0 = +card.getAttribute('data-h') || 1200;
+      return w0 / h0;
+    }
     if (L) return L[0];
+    if (!LAND[n0] && frameOf(n0)) return 1.38;
     var w = +card.getAttribute('data-w') || 900;
     var h = +card.getAttribute('data-h') || 1200;
     return w / h;
@@ -318,8 +346,17 @@
         card.style.width = pct.toFixed(4) + '%';
         card.style.height = '100%';
         var img = card.querySelector('img');
-        var L = LAND[+card.getAttribute('data-n')];
-        if (img) img.style.objectPosition = L ? L[1] : '50% 25%';
+        var nn = +card.getAttribute('data-n');
+        var L = LAND[nn];
+        var F = frameOf(nn);
+        if (img) {
+          var pos = (F && F.pos) ? F.pos : (isLand(card) ? (L ? L[1] : '50% 25%') : '50% 25%');
+          img.style.objectPosition = pos;
+          var pp = posParts(pos);
+          if (pp) { img.style.setProperty('--bfk-ox', pp[0]); img.style.setProperty('--bfk-oy', pp[1]); }
+          if (F && F.zoom && +F.zoom !== 1) img.style.setProperty('--bfk-scale', String(+F.zoom));
+          else img.style.removeProperty('--bfk-scale');
+        }
         rowEl.appendChild(card);
       });
       frag.appendChild(rowEl);
@@ -612,6 +649,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
+
+  /* Apply hero / about framing from FRAMING (studio-frame tool) */
+  function applyFramingVars() {
+    var root = document.documentElement.style;
+    var hd = posParts(FRAMING.hero.desktop.pos), hm = posParts(FRAMING.hero.mobile.pos), ab = posParts(FRAMING.about.pos);
+    if (hd) { root.setProperty('--bfk-hero-x', hd[0]); root.setProperty('--bfk-hero-y', hd[1]); }
+    if (hm) { root.setProperty('--bfk-hero-mx', hm[0]); root.setProperty('--bfk-hero-my', hm[1]); }
+    root.setProperty('--bfk-hero-zoom', String(FRAMING.hero.desktop.zoom || 1));
+    root.setProperty('--bfk-hero-mzoom', String(FRAMING.hero.mobile.zoom || 1));
+    if (ab) { root.setProperty('--bfk-about-x', ab[0]); root.setProperty('--bfk-about-y', ab[1]); }
+    root.setProperty('--bfk-about-zoom', String(FRAMING.about.zoom || 1));
+  }
+  applyFramingVars();
+
   /* Replace #about portrait with BFK's portrait photo */
   function patchAboutPhoto() {
     var sec = document.getElementById('about');
@@ -623,7 +674,6 @@
     img.src = '/assets/about-faisal.webp?v=2';
     img.onerror = function() { img.onerror = null; img.src = '/assets/about-faisal.jpg?v=2'; };
     img.alt = 'Faisal Khan — Founder & Lead Photographer, byfaisalkhan';
-    img.style.objectPosition = '50% 28%';
     return true;
   }
   if (!patchAboutPhoto()) {
