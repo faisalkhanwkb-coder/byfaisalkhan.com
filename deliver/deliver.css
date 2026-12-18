@@ -713,3 +713,6 @@ body:not(.has-bar) .toast{bottom:calc(32px + env(safe-area-inset-bottom))}
 .lb__stage img.is-loading { opacity: 1; }
 /* Hero meta: crisp, stable date rendering (no font swap shimmer) */
 .hero .meta__value { font-size: 13px; font-weight: 600; letter-spacing: .18em; font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; }
+
+/* BFK 18 Dec 2026: full-screen tap overlays disabled */
+.bfk-deliver-splash { display: none !important; }

@@ -40,6 +40,9 @@
   }
 
   function splash(x, y, opts, applyFn) {
+    /* BFK 18 Dec 2026: no full-screen blink/flash/paint-splash on taps — apply instantly, no overlay. */
+    if (typeof applyFn === 'function') applyFn();
+    return;
     opts = opts || {};
     var mode = opts.mode || 'paint'; // 'paint' | 'logo'
     var tint = opts.tint || (mode === 'logo' ? '#161411' : '#C9A24B');

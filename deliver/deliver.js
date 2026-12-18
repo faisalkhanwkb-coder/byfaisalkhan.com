@@ -527,6 +527,9 @@
   let deliverSplashTimers = [];
   let deliverSplashHost = null;
   function deliverSplash(ev, elRef, tint, applyFn) {
+    /* BFK 18 Dec 2026: no full-screen blink/flash/paint-splash on taps — switch instantly, no overlay. */
+    if (applyFn) applyFn();
+    return;
     if (REDUCED) { if (applyFn) applyFn(); return; }
     while (deliverSplashTimers.length) clearTimeout(deliverSplashTimers.pop());
     if (deliverSplashHost && deliverSplashHost.parentNode) deliverSplashHost.parentNode.removeChild(deliverSplashHost);

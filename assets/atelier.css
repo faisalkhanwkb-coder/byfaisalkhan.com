@@ -367,7 +367,7 @@ body {
 /* Staggered card re-entry after Paint Splash */
 @keyframes bfkSplashStagger {
   from {
-    opacity: 0;
+    opacity: 1;
     transform: translate3d(0, 18px, 0) scale(0.965);
   }
   to {
@@ -522,3 +522,7 @@ a.book:active {
   }
   .bfk-splash-overlay { display: none !important; }
 }
+
+/* BFK 18 Dec 2026: full-screen tap overlays disabled */
+.bfk-splash-overlay { display: none !important; }
+.bfk-stagger-in { opacity: 1 !important; }
