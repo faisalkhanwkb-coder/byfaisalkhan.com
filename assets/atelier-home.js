@@ -86,11 +86,52 @@
    * Empty work = exactly the live defaults below (LAND + tall 50% 25%). */
   var FRAMING = {
     hero: {
-      desktop: { pos: '58% 28%', zoom: 1 },
-      mobile:  { pos: '54% 24%', zoom: 1 }
+      desktop: { pos: '0% 66.9%', zoom: 1.17 },
+      mobile:  { pos: '38.4% 100%', zoom: 1.48 }
     },
     about: { pos: '50% 20%', zoom: 1 },
     work: {
+      '10': { frame: 'wide', pos: '50% 62.9%', zoom: 1 },
+      '11': { frame: 'tall', pos: '60.1% 80.6%', zoom: 1.29 },
+      '12': { frame: 'tall', pos: '28.9% 25%', zoom: 1 },
+      '14': { frame: 'wide', pos: '50% 51.9%', zoom: 1 },
+      '15': { frame: 'tall', pos: '100% 25%', zoom: 1 },
+      '16': { frame: 'tall', pos: '19.5% 100%', zoom: 1.16 },
+      '17': { frame: 'wide', pos: '68.6% 84.5%', zoom: 1.41 },
+      '18': { frame: 'tall', pos: '100% 25%', zoom: 1 },
+      '20': { frame: 'tall', pos: '100% 25%', zoom: 1 },
+      '21': { frame: 'wide', pos: '50% 68.2%', zoom: 1 },
+      '22': { frame: 'tall', pos: '0% 100%', zoom: 1.05 },
+      '24': { frame: 'wide', pos: '50% 61.4%', zoom: 1 },
+      '25': { frame: 'tall', pos: '22.3% 71.2%', zoom: 1.25 },
+      '26': { frame: 'wide', pos: '50% 40.6%', zoom: 1 },
+      '27': { frame: 'wide', pos: '50% 46.8%', zoom: 1 },
+      '28': { frame: 'tall', pos: '0% 25%', zoom: 1 },
+      '29': { frame: 'tall', pos: '100% 25%', zoom: 1 },
+      '31': { frame: 'tall', pos: '100% 25%', zoom: 1 },
+      '33': { frame: 'wide', pos: '50% 80.2%', zoom: 1 },
+      '34': { frame: 'wide', pos: '50% 100%', zoom: 1 },
+      '35': { frame: 'wide', pos: '50% 73.4%', zoom: 1 },
+      '36': { frame: 'tall', pos: '0% 25%', zoom: 1 },
+      '38': { frame: 'wide', pos: '50% 44.5%', zoom: 1 },
+      '39': { frame: 'tall', pos: '0% 25%', zoom: 1 },
+      '40': { frame: 'wide', pos: '50% 55.6%', zoom: 1 },
+      '41': { frame: 'wide', pos: '50% 34%', zoom: 1 },
+      '44': { frame: 'wide', pos: '50% 40.6%', zoom: 1 },
+      '45': { frame: 'tall', pos: '50% 33.7%', zoom: 1 },
+      '46': { frame: 'wide', pos: '50% 59.3%', zoom: 1 },
+      '47': { frame: 'tall', pos: '50% 50.9%', zoom: 1 },
+      '48': { frame: 'wide', pos: '50% 25%', zoom: 1 },
+      '49': { frame: 'wide', pos: '50% 77.4%', zoom: 1 },
+      '50': { frame: 'wide', pos: '49.8% 54%', zoom: 1.53 },
+      '01': { frame: 'tall', pos: '19.4% 100%', zoom: 1.06 },
+      '02': { frame: 'wide', pos: '50% 65.4%', zoom: 1 },
+      '03': { frame: 'tall', pos: '27.9% 25%', zoom: 1 },
+      '04': { frame: 'wide', pos: '50% 64.8%', zoom: 1 },
+      '05': { frame: 'wide', pos: '50% 42.7%', zoom: 1 },
+      '07': { frame: 'tall', pos: '1% 25%', zoom: 1 },
+      '08': { frame: 'wide', pos: '50% 57.2%', zoom: 1 },
+      '09': { frame: 'tall', pos: '50% 100%', zoom: 1 }
     }
   };
   function pad2(n) { return String(n).padStart(2, '0'); }
