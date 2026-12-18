@@ -101,8 +101,8 @@
     hero.className = 'bfk-hero';
     hero.innerHTML =
       '<div class="bfk-hero__media">' +
-        '<picture><source srcset="/assets/work/hero-main.webp" type="image/webp">' +
-        '<img src="/assets/work/hero-main.jpg" alt="Bride and groom portrait by byfaisalkhan" width="1440" height="1800" fetchpriority="high" decoding="async"></picture>' +
+        '<picture><source srcset="/assets/work/hero-main.webp?v=2" type="image/webp">' +
+        '<img src="/assets/work/hero-main.jpg?v=2" alt="Bride and groom portrait by byfaisalkhan" width="1440" height="1800" fetchpriority="high" decoding="async"></picture>' +
       '</div>' +
       '<div class="bfk-hero__shade" aria-hidden="true"></div>' +
       '<div class="bfk-hero__inner">' +
@@ -611,4 +611,25 @@
   window.addEventListener('resize', queueDock, { passive: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+
+  /* Replace #about portrait with BFK's portrait photo */
+  function patchAboutPhoto() {
+    var sec = document.getElementById('about');
+    if (!sec) return false;
+    var img = sec.querySelector('img');
+    if (!img) return false;
+    if (img.dataset.bfkAboutPatched) return true;
+    img.dataset.bfkAboutPatched = '1';
+    img.src = '/assets/about-faisal.webp?v=2';
+    img.onerror = function() { img.onerror = null; img.src = '/assets/about-faisal.jpg?v=2'; };
+    img.alt = 'Faisal Khan — Founder & Lead Photographer, byfaisalkhan';
+    img.style.objectPosition = '50% 28%';
+    return true;
+  }
+  if (!patchAboutPhoto()) {
+    var obs = new MutationObserver(function() { if (patchAboutPhoto()) obs.disconnect(); });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function() { patchAboutPhoto(); obs.disconnect(); }, 6000);
+  }
+
 })();
