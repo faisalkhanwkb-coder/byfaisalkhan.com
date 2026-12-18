@@ -42,10 +42,6 @@
             '<a class="bfk-hero__cta bfk-hero__cta--ghost" href="#weddings">View Selected Work</a>' +
           '</div>' +
         '</div>' +
-        '<div class="bfk-hero__plates" aria-hidden="true">' +
-          '<figure class="bfk-plate bfk-plate--a"><div class="bfk-plate__img"><picture><source srcset="/assets/work/hero-frame-a.webp" type="image/webp"><img src="/assets/work/hero-frame-a.jpg" alt="" width="825" height="1100" decoding="async"></picture></div><figcaption><span>Plate 04</span><span>Editorial</span></figcaption></figure>' +
-          '<figure class="bfk-plate bfk-plate--b"><div class="bfk-plate__img"><picture><source srcset="/assets/work/hero-frame-b.webp" type="image/webp"><img src="/assets/work/hero-frame-b.jpg" alt="" width="825" height="1098" decoding="async"></picture></div><figcaption><span>Plate 42</span><span>Portraits</span></figcaption></figure>' +
-        '</div>' +
       '</div>' +
       '<div class="bfk-hero__proof">' +
         '<div class="bfk-hero__proof-in">' +
@@ -59,15 +55,6 @@
       '</div>';
     home.appendChild(hero);
 
-    if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      var plates = hero.querySelector('.bfk-hero__plates');
-      hero.addEventListener('pointermove', function (e) {
-        var dx = (e.clientX / window.innerWidth - 0.5) * -14;
-        var dy = (e.clientY / window.innerHeight - 0.5) * -10;
-        plates.style.setProperty('--px', dx.toFixed(2) + 'px');
-        plates.style.setProperty('--py', dy.toFixed(2) + 'px');
-      }, { passive: true });
-    }
   }
 
   /* ---------------------------------------------------------------- WORK */
@@ -88,7 +75,7 @@
 
     var cards = WORK.map(function (w, i) {
       var n = w[0];
-      return '<figure class="bfk-card" data-cat="' + w[1] + '" data-n="' + n + '" style="--i:' + (i % 8) + '">' +
+      return '<figure class="bfk-card" data-cat="' + w[1] + '" data-n="' + n + '" data-w="' + w[2] + '" data-h="' + w[3] + '" style="--i:' + (i % 8) + '">' +
         '<button type="button" class="bfk-card__btn" aria-label="Open photograph ' + pad(n) + ', ' + CAT_LABEL[w[1]] + '">' +
           '<span class="bfk-card__img" style="aspect-ratio:' + w[2] + ' / ' + w[3] + '">' +
             '<picture><source srcset="' + base(n) + '.webp" type="image/webp">' +
@@ -141,47 +128,99 @@
     });
   }
 
-  /* Borderless mixed-size editorial wall (BFK 18 Dec 2026):
-     CSS Grid, gap 0, grid-auto-flow dense, varied spans (big featured, tall, wide, small).
-     Spans are chosen per *visible* position and tuned per breakpoint so every filter packs with no holes. */
-  var SPAN_DESKTOP = {
-    all: [[2,3],[1,3],[3,3],[2,4],[2,4],[1,3],[2,3],[3,4],[2,3],[3,4],[1,2],[2,2],[2,3],[1,1],[2,2],[2,3],[2,4],[1,3],[2,4],[2,3],[2,4],[3,4],[3,4],[2,2],[2,4],[1,2],[1,1],[3,3],[2,4],[1,1],[3,3],[1,2],[1,1],[2,4],[1,1],[1,2],[3,4],[1,1],[3,4],[1,2],[2,2],[3,4],[1,1],[2,3],[1,2],[2,4],[1,3],[1,3],[2,4],[3,3],[1,3],[2,2],[1,1]],
-    portraits: [[2,3],[3,3],[2,4],[3,3],[2,3],[3,4],[3,3],[1,2],[1,1],[2,3],[3,4],[1,1],[2,2],[2,3],[1,2],[1,3]],
-    mehndi: [[2,3],[1,2],[3,3],[1,1],[3,4],[1,1],[2,4],[1,3]],
-    barat: [[2,3],[3,4],[2,2],[1,2],[2,4],[3,4],[2,4],[1,1],[3,4],[3,3],[1,1],[2,3],[1,3],[2,3]],
-    nikkah: [[2,4],[3,3],[1,2],[2,4],[2,3],[1,1],[3,4],[2,4],[2,3],[1,3],[3,4],[2,2],[3,4],[1,2],[3,3]]
-  };
-  var SPAN_TABLET = {
-    all: [[2,4],[3,3],[3,3],[2,2],[1,1],[2,3],[3,3],[2,3],[1,1],[3,4],[1,2],[2,4],[1,1],[1,3],[2,3],[2,2],[1,1],[2,2],[1,3],[2,3],[3,4],[2,4],[1,2],[2,4],[3,4],[1,2],[1,3],[3,3],[3,3],[1,3],[1,2],[2,4],[2,3],[2,4],[1,2],[2,3],[1,3],[1,2],[2,4],[2,3],[1,1],[1,2],[2,3],[1,2],[3,3],[2,4],[1,2],[2,2],[2,3],[2,4],[1,1],[1,3],[2,3]],
-    portraits: [[2,3],[2,2],[3,4],[1,3],[1,1],[3,4],[1,3],[2,4],[2,3],[2,2],[2,4],[3,3],[1,3],[2,3],[1,1],[1,2]],
-    mehndi: [[3,4],[3,3],[1,2],[1,3],[2,4],[1,3],[1,1],[2,3]],
-    barat: [[3,3],[1,2],[3,4],[2,3],[2,2],[2,3],[1,3],[2,4],[2,3],[1,2],[1,1],[2,3],[1,1],[2,3]],
-    nikkah: [[1,2],[3,3],[2,4],[2,2],[2,3],[2,4],[3,3],[2,3],[1,1],[1,3],[3,4],[2,4],[1,3],[2,4],[1,1]]
-  };
-  var SPAN_MOBILE = {
-    all: [[3,4],[1,2],[2,4],[3,4],[3,3],[1,3],[2,3],[2,4],[2,2],[3,4],[1,1],[2,2],[3,3],[1,1],[1,3],[3,4],[1,1],[2,3],[1,3],[2,4],[3,3],[1,1],[1,1],[3,4],[2,2],[3,3],[3,4],[3,4],[3,4],[1,2],[1,3],[2,3],[1,2],[3,3],[2,3],[3,3],[2,2],[2,3],[3,4],[1,2],[1,3],[3,3],[1,1],[3,4],[1,1],[2,3],[1,3],[1,1],[1,3],[3,3],[2,3],[1,1],[1,3]],
-    portraits: [[2,3],[1,1],[1,3],[2,4],[2,2],[3,3],[1,1],[3,4],[1,1],[1,2],[2,3],[3,4],[1,1],[3,3],[1,3],[3,3]],
-    mehndi: [[2,4],[1,3],[3,4],[1,1],[3,3],[1,2],[2,3],[1,1]],
-    barat: [[2,2],[2,3],[3,3],[1,3],[3,3],[1,1],[3,4],[1,2],[2,4],[1,1],[3,4],[3,3],[1,2],[3,4]],
-    nikkah: [[2,4],[2,2],[3,4],[1,1],[3,4],[1,3],[1,1],[2,3],[3,4],[3,3],[1,1],[1,2],[3,3],[1,1],[3,4]]
-  };
+  /* Zero-crop justified rows (BFK 18 Dec 2026):
+     Every photo keeps its exact natural aspect ratio (w / h from WORK), rows run edge to edge with gap 0.
+     Mobile <640: 2 per row · Tablet 640-1023: 3 per row (2 when few) · Desktop >=1024: alternating 4 / 3 per row
+     so some photos read bigger and some smaller. Last rows are rebalanced so no single photo is left alone. */
+  function aspectOf(card) {
+    var img = card.querySelector('img');
+    var w = +(card.getAttribute('data-w') || (img && img.getAttribute('width')) || 3);
+    var h = +(card.getAttribute('data-h') || (img && img.getAttribute('height')) || 4);
+    if (img && img.naturalWidth && img.naturalHeight) { w = img.naturalWidth; h = img.naturalHeight; }
+    return w / h;
+  }
+
+  function rowPattern(n, W) {
+    var counts = [];
+    if (n <= 0) return counts;
+    if (W < 640) {
+      if (n === 1) return [1];
+      for (var i = 0; i < n; i += 2) counts.push(2);
+      if (n % 2 === 1) { counts.pop(); counts.pop(); counts.push(3); } /* odd: last row gets 3 instead of an orphan */
+      return counts;
+    }
+    if (W < 1024) {
+      var per = n <= 4 ? 2 : 3;
+      while (n > 0) {
+        if (n === per + 1 && per === 3) { counts.push(2); counts.push(2); n = 0; break; }
+        if (n <= per) { counts.push(n); n = 0; break; }
+        counts.push(per); n -= per;
+      }
+      if (counts.length > 1 && counts[counts.length - 1] === 1) {
+        var last = counts.pop(), prev = counts.pop();
+        counts.push(2); counts.push(prev + last - 2);
+      }
+      return counts;
+    }
+    /* desktop: rows of 3 or 4 only, alternating 4 / 3 where possible, never dropping a photo */
+    if (n <= 4) return [n];
+    if (n === 5) return [3, 2];
+    var rows = Math.ceil(n / 4);
+    var fours = n - 3 * rows, threes = rows - fours;
+    /* spread the 3-photo rows evenly through the wall, starting with a 4-photo row */
+    var arr = [], acc = 0;
+    for (var i = 0; i < rows; i++) {
+      acc += threes;
+      if (threes > 0 && acc >= rows && arr[arr.length - 1] !== 3) { arr.push(3); acc -= rows; }
+      else arr.push(4);
+    }
+    while (arr.filter(function (x) { return x === 3; }).length < threes) {
+      var k = arr.lastIndexOf(4); if (k < 0) break; arr[k] = 3;
+    }
+    return arr;
+    return counts;
+  }
+
   function layoutMasonry(arch) {
     var m = arch.querySelector('.bfk-masonry');
     if (!m) return;
-    var W = m.clientWidth || window.innerWidth;
-    var table = W >= 1100 ? SPAN_DESKTOP : W >= 700 ? SPAN_TABLET : SPAN_MOBILE;
-    var pressed = arch.querySelector('.bfk-pill[aria-pressed="true"]');
-    var cat = pressed ? pressed.getAttribute('data-cat') : 'all';
-    var spans = table[cat] || table.all;
-    var all = arch.querySelectorAll('.bfk-card');
-    Array.prototype.forEach.call(all, function (c) {
+    /* unwrap previous rows, restore original order */
+    var all = Array.prototype.slice.call(m.querySelectorAll('.bfk-card'));
+    all.sort(function (a, b) { return (+a.getAttribute('data-n')) - (+b.getAttribute('data-n')); });
+    all.forEach(function (c) {
       c.style.width = ''; c.style.transform = ''; c.style.gridColumn = ''; c.style.gridRow = '';
+      c.style.flexGrow = ''; c.style.flexBasis = '';
+      m.appendChild(c);
     });
-    visibleCards(arch).forEach(function (c, i) {
-      var sp = spans[i % spans.length];
-      c.style.gridColumn = 'span ' + sp[0];
-      c.style.gridRow = 'span ' + sp[1];
+    Array.prototype.forEach.call(m.querySelectorAll('.bfk-jrow'), function (r) { r.remove(); });
+
+    var W = m.clientWidth || window.innerWidth;
+    var vis = visibleCards(arch);
+    var counts = rowPattern(vis.length, W);
+    var idx = 0;
+    counts.forEach(function (cnt, ri) {
+      var row = vis.slice(idx, idx + cnt);
+      idx += cnt;
+      /* place the widest frame on alternating sides so rows vary left/right */
+      if (row.length > 1) {
+        var wi = 0;
+        row.forEach(function (c, i) { if (aspectOf(c) > aspectOf(row[wi])) wi = i; });
+        var wide = row.splice(wi, 1)[0];
+        if (ri % 2 === 0) row.unshift(wide); else row.push(wide);
+      }
+      var el = document.createElement('div');
+      el.className = 'bfk-jrow';
+      row.forEach(function (c) {
+        var ar = aspectOf(c);
+        c.style.flexGrow = String(ar);
+        c.style.flexBasis = '0px';
+        c.style.aspectRatio = String(ar);
+        el.appendChild(c);
+      });
+      m.appendChild(el);
     });
+    /* hidden cards stay in the container, display:none */
+    all.forEach(function (c) { if (c.classList.contains('is-hidden')) m.appendChild(c); });
     m.style.height = '';
     m.classList.add('is-laid');
   }

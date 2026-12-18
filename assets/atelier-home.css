@@ -360,9 +360,11 @@ html.bfk-darkroom-open, html.bfk-darkroom-open body { overflow: hidden !importan
 #weddings:not(.bfk-archive-host) > * { visibility: hidden !important; }
 
 /* ======================================================================
-   v3 — BFK (18 Dec 2026): keep the a0e2ef0 animated atelier homepage; Work wall
-   becomes a borderless, mixed-size editorial grid (some photos bigger, some small).
+   v4 — BFK (18 Dec 2026): Work wall = zero-crop justified rows. Every photo is
+   shown at its exact natural aspect ratio; rows run edge to edge with gap 0,
+   no white borders, no caption strips. Hero print plates removed.
    ====================================================================== */
+.bfk-hero__plates { display: none !important; }
 .bfk-archive .bfk-archive__wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .bfk-archive__head, .bfk-archive__bar, .bfk-archive__foot {
   max-width: 1440px; margin-left: auto; margin-right: auto;
@@ -372,38 +374,45 @@ html.bfk-darkroom-open, html.bfk-darkroom-open body { overflow: hidden !importan
 .bfk-archive__head { padding-bottom: 36px; }
 .bfk-archive .bfk-masonry,
 .bfk-archive .bfk-masonry:not(.is-laid) {
-  display: grid !important;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-auto-rows: calc(100vw / 6);
-  grid-auto-flow: dense;
+  display: flex !important;
+  flex-direction: column;
   gap: 0 !important;
-  column-gap: 0 !important;
-  row-gap: 0 !important;
   position: relative;
   width: 100%;
   height: auto !important;
   background: #161411;
   columns: auto;
 }
+.bfk-archive .bfk-jrow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
 .bfk-archive .bfk-card {
   position: relative !important;
   top: auto !important; left: auto !important;
   transform: none !important;
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
   width: auto !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: #161411 !important;
+  background: transparent !important;
   box-shadow: none !important;
   overflow: hidden;
-  min-width: 0; min-height: 0;
 }
 .bfk-archive .bfk-card.is-hidden { display: none !important; }
-.bfk-archive .bfk-card__btn { display: block; width: 100%; height: 100%; }
-.bfk-archive .bfk-card__img { display: block; width: 100%; height: 100%; aspect-ratio: auto !important; background: #161411; }
+.bfk-archive .bfk-card__btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; }
+.bfk-archive .bfk-card__img { display: block; width: 100%; height: 100%; background: #E9E1D6; }
 .bfk-archive .bfk-card__img picture { display: block; width: 100%; height: 100%; }
-.bfk-archive .bfk-card__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.bfk-archive .bfk-card__img img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 /* Caption strip becomes a subtle dark hover/tap overlay (no white strip) */
 .bfk-archive .bfk-card__cap {
   position: absolute; inset: 0; height: auto !important; padding: 0 14px 12px !important;
@@ -420,11 +429,7 @@ html.bfk-darkroom-open, html.bfk-darkroom-open body { overflow: hidden !importan
 @media (hover: none) {
   .bfk-archive .bfk-card:active .bfk-card__cap { opacity: 1; }
 }
-@media (max-width: 1099px) {
-  .bfk-archive .bfk-masonry, .bfk-archive .bfk-masonry:not(.is-laid) { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc(100vw / 4); }
-}
 @media (max-width: 699px) {
-  .bfk-archive .bfk-masonry, .bfk-archive .bfk-masonry:not(.is-laid) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc(100vw / 3); }
   .bfk-archive .bfk-card__cap { padding: 0 8px 7px !important; font-size: 7.5px; }
 }
 
