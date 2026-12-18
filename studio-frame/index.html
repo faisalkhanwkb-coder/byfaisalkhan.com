@@ -171,6 +171,19 @@
       .bar .actions { display: none; }
       .bottom { border-radius: 24px; }
     }
+
+    /* Mobile: the desktop hero preview is only ~340px wide, so scale its overlay with the frame, not the viewport */
+    @media (max-width: 900px) {
+      .hf--desk .hf__mark { font-size: 40px; }
+      .hf--desk .hf__line { font-size: 17px; }
+      .hf--desk .hf__eyebrow, .hf--desk .hf__sub, .hf--desk .hf__rail, .hf--desk .hf__hdr { font-size: 7px; }
+      .hf--desk .hf__cta { font-size: 7px; padding: 6px 10px; }
+      .hf--desk .hf__hdr b { font-size: 15px; }
+      .hf--desk .hf__hdr, .hf--desk .hf__rail { display: none; }
+      .hf--desk .hf__ctas { margin-top: 10px; }
+      .hf--mob .hf__rail { display: none; }
+      .bottom { gap: 8px; }
+    }
   </style>
 </head>
 <body>
