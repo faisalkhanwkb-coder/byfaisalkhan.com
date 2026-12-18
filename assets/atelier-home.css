@@ -413,6 +413,9 @@ html.bfk-darkroom-open, html.bfk-darkroom-open body { overflow: hidden !importan
 .bfk-archive .bfk-card__img { display: block; width: 100%; height: 100%; background: #E9E1D6; }
 .bfk-archive .bfk-card__img picture { display: block; width: 100%; height: 100%; }
 .bfk-archive .bfk-card__img img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.bfk-archive .bfk-card__img { background: #161411; }
+/* Intentional horizontal frames: cover-crop with tuned object-position (lightbox still shows the full original) */
+.bfk-archive .bfk-card.is-land .bfk-card__img img { object-fit: cover; }
 /* Caption strip becomes a subtle dark hover/tap overlay (no white strip) */
 .bfk-archive .bfk-card__cap {
   position: absolute; inset: 0; height: auto !important; padding: 0 14px 12px !important;

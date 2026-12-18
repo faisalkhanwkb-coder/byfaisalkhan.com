@@ -9,6 +9,34 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var WORK = [[1,"portraits",900,1125],[2,"mehndi",900,1200],[3,"barat",900,1125],[4,"nikkah",900,1200],[5,"portraits",900,1200],[6,"mehndi",900,1200],[7,"barat",900,1125],[8,"nikkah",900,1200],[9,"portraits",900,1350],[10,"mehndi",900,1125],[11,"barat",900,1200],[12,"nikkah",900,1124],[13,"portraits",900,1200],[14,"mehndi",900,1123],[15,"barat",900,1124],[16,"nikkah",900,1200],[17,"portraits",900,1200],[18,"mehndi",900,1124],[19,"barat",900,1199],[20,"nikkah",900,1126],[21,"portraits",900,1200],[22,"mehndi",900,1125],[23,"barat",900,1200],[24,"nikkah",900,1125],[25,"portraits",900,1200],[26,"mehndi",900,1124],[27,"barat",900,1124],[28,"nikkah",900,1125],[29,"portraits",900,1125],[30,"mehndi",900,1200],[31,"barat",900,1124],[32,"nikkah",900,1198],[33,"portraits",900,1125],[34,"barat",900,1125],[35,"nikkah",900,1198],[36,"portraits",900,1124],[37,"barat",900,1200],[38,"nikkah",900,1200],[39,"portraits",900,1125],[40,"barat",900,1200],[41,"nikkah",900,1198],[42,"portraits",900,1198],[43,"barat",900,1200],[44,"nikkah",900,1200],[45,"portraits",900,1200],[46,"barat",900,1200],[47,"nikkah",900,1200],[48,"portraits",900,1199],[49,"barat",900,1200],[50,"nikkah",900,1199],[51,"portraits",900,1200],[52,"nikkah",900,1200],[53,"portraits",900,1200]];
+  /* Intentional horizontal framing (BFK 18 Dec 2026): selected wide-composed frames shown as
+     landscape ~1.38-1.40 cinema stills with a tuned vertical object-position so every face stays in frame.
+     All other photos keep their exact natural portrait ratio. The lightbox always shows the full original. */
+  var LAND = {
+    2:  [1.38, '50% 22%'],
+    4:  [1.40, '50% 18%'],
+    5:  [1.38, '50% 22%'],
+    8:  [1.40, '50% 12%'],
+    10: [1.38, '50% 16%'],
+    14: [1.38, '50% 12%'],
+    21: [1.38, '50% 16%'],
+    24: [1.40, '50% 12%'],
+    26: [1.38, '50% 12%'],
+    27: [1.38, '50% 10%'],
+    33: [1.38, '50% 20%'],
+    34: [1.40, '50% 72%'],
+    35: [1.40, '50% 22%'],
+    38: [1.38, '50% 10%'],
+    40: [1.38, '50% 16%'],
+    41: [1.38, '50% 16%'],
+    44: [1.38, '50% 0%'],
+    45: [1.38, '50% 10%'],
+    46: [1.38, '50% 12%'],
+    47: [1.40, '50% 26%'],
+    49: [1.38, '50% 50%']
+  };
+  function isLand(card) { return !!LAND[+card.getAttribute('data-n')]; }
+
   var CATS = [
     { key: 'all', label: 'All Work' },
     { key: 'portraits', label: 'Portraits' },
@@ -133,6 +161,8 @@
      Mobile <640: 2 per row · Tablet 640-1023: 3 per row (2 when few) · Desktop >=1024: alternating 4 / 3 per row
      so some photos read bigger and some smaller. Last rows are rebalanced so no single photo is left alone. */
   function aspectOf(card) {
+    var L = LAND[+card.getAttribute('data-n')];
+    if (L) return L[0];
     var img = card.querySelector('img');
     var w = +(card.getAttribute('data-w') || (img && img.getAttribute('width')) || 3);
     var h = +(card.getAttribute('data-h') || (img && img.getAttribute('height')) || 4);
@@ -181,6 +211,64 @@
     return counts;
   }
 
+  /* Row composition: horizontal frames paired with portrait frames.
+     Mobile (<640): rows of 2 alternate [wide | tall] and [tall | wide].
+     Tablet / desktop: wide frames spread proportionally, placed left / right / middle in turn. */
+  function composeRows(vis, counts, W) {
+    var wide = [], tall = [];
+    vis.forEach(function (c) { (isLand(c) ? wide : tall).push(c); });
+    var rows = [];
+    var total = vis.length;
+    if (W < 640) {
+      var flip = false;
+      counts.forEach(function (cnt) {
+        var row = [];
+        if (cnt === 2) {
+          var firstWide = !flip;
+          for (var k = 0; k < 2; k++) {
+            var wantWide = k === 0 ? firstWide : !firstWide;
+            if (wantWide && !wide.length) wantWide = false;
+            if (!wantWide && !tall.length) wantWide = true;
+            row.push(wantWide ? wide.shift() : tall.shift());
+          }
+          flip = !flip;
+        } else {
+          for (var k2 = 0; k2 < cnt; k2++) {
+            var pw = wide.length && (k2 === 1 || !tall.length);
+            row.push(pw ? wide.shift() : (tall.length ? tall.shift() : wide.shift()));
+          }
+        }
+        rows.push(row);
+      });
+      return rows;
+    }
+    var placedW = 0, pos = 0, nWide = wide.length;
+    counts.forEach(function (cnt, ri) {
+      var row = [];
+      for (var k = 0; k < cnt; k++) {
+        var idealW = Math.round((pos + 1) * nWide / total);
+        var useWide = wide.length > 0 && (idealW > placedW || tall.length === 0);
+        if (useWide) { row.push(wide.shift()); placedW++; }
+        else if (tall.length) { row.push(tall.shift()); }
+        else { row.push(wide.shift()); placedW++; }
+        pos++;
+      }
+      var wIdx = [];
+      row.forEach(function (c, i) { if (isLand(c)) wIdx.push(i); });
+      if (wIdx.length === 1 && row.length > 1) {
+        var target = [0, row.length - 1, Math.floor((row.length - 1) / 2)][ri % 3];
+        if (row.length === 2) target = ri % 2 === 0 ? 0 : 1;
+        var from = wIdx[0];
+        if (from !== target) { var tmp = row[target]; row[target] = row[from]; row[from] = tmp; }
+      } else if (wIdx.length >= 2 && row.length >= 3 && wIdx[1] === wIdx[0] + 1) {
+        var end = row.length - 1;
+        if (wIdx[0] === 0 && !isLand(row[end])) { var t1 = row[end]; row[end] = row[wIdx[1]]; row[wIdx[1]] = t1; }
+      }
+      rows.push(row);
+    });
+    return rows;
+  }
+
   function layoutMasonry(arch) {
     var m = arch.querySelector('.bfk-masonry');
     if (!m) return;
@@ -197,24 +285,19 @@
     var W = m.clientWidth || window.innerWidth;
     var vis = visibleCards(arch);
     var counts = rowPattern(vis.length, W);
-    var idx = 0;
-    counts.forEach(function (cnt, ri) {
-      var row = vis.slice(idx, idx + cnt);
-      idx += cnt;
-      /* place the widest frame on alternating sides so rows vary left/right */
-      if (row.length > 1) {
-        var wi = 0;
-        row.forEach(function (c, i) { if (aspectOf(c) > aspectOf(row[wi])) wi = i; });
-        var wide = row.splice(wi, 1)[0];
-        if (ri % 2 === 0) row.unshift(wide); else row.push(wide);
-      }
+    var rows = composeRows(vis, counts, W);
+    rows.forEach(function (row) {
       var el = document.createElement('div');
       el.className = 'bfk-jrow';
       row.forEach(function (c) {
         var ar = aspectOf(c);
+        var L = LAND[+c.getAttribute('data-n')];
         c.style.flexGrow = String(ar);
         c.style.flexBasis = '0px';
         c.style.aspectRatio = String(ar);
+        c.classList.toggle('is-land', !!L);
+        var img = c.querySelector('img');
+        if (img) img.style.objectPosition = L ? L[1] : '';
         el.appendChild(c);
       });
       m.appendChild(el);
