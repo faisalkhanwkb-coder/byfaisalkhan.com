@@ -375,7 +375,8 @@
     wrap.className = 'bfk-cinema';
     var items = REELS.map(function (r, idx) {
       return '<article class="bfk-reel" data-reel-idx="' + idx + '">' +
-        '<video src="' + r.src + '" poster="' + r.poster + '" muted loop playsinline preload="metadata" aria-label="' + r.title + ' wedding film by byfaisalkhan"></video>' +
+        '<img class="bfk-reel__poster" src="' + r.poster + '" alt="' + r.title + ' wedding film poster by byfaisalkhan" loading="eager" decoding="async">' +
+        '<video src="' + r.src + '" poster="' + r.poster + '" muted loop playsinline preload="auto" aria-label="' + r.title + ' wedding film by byfaisalkhan"></video>' +
         '<div class="bfk-reel__scrim" aria-hidden="true"></div>' +
         '<div class="bfk-reel__bar">' +
           '<div class="bfk-reel__meta">' +
@@ -403,6 +404,12 @@
     sec.appendChild(wrap);
 
     var vids = Array.prototype.slice.call(wrap.querySelectorAll('video'));
+    vids.forEach(function (v) {
+      var markReady = function () { v.classList.add('is-ready'); };
+      v.addEventListener('playing', markReady);
+      v.addEventListener('loadeddata', markReady);
+      if (v.readyState >= 2) markReady();
+    });
     if (!reduced && 'IntersectionObserver' in window) {
       var vio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
