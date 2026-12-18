@@ -60,21 +60,47 @@
     "album_note": "Two Basic & Intact days (1 album per day = 2 albums -> 160 photos). Confirm if combined or 1 album total."
   },
   {
-    "serial": null,
+    "serial": 151,
     "slug": "bakhtawar-jarar",
     "couple_name": "Bakhtawar & Jarar",
     "event_date": "15–19 Dec 2026",
     "event_type": "Mehndi, Barat & Walima",
     "city": "Islamabad",
-    "drive_folder_id": "",
-    "hero_file_id": "",
+    "drive_folder_id": "1hTdnnXNRz43srAiN6EVPP__WSyXeXOBO",
+    "hero_file_id": "19d-m8AcE96GLj-3YO0CQAmTF-Kbpa87n",
     "pin": "",
     "package": "Basic & Intact (Mehndi) + Signature (Barat) + Basic & Intact (Walima)",
     "albums": 4,
     "selectionLimit": 320,
     "album_limit": 320,
     "album_needs_confirm": true,
-    "album_note": "Multi-day sum from sheet packages (1 + 2 + 1 = 4 albums). Confirm combined album count with BFK."
+    "album_note": "Multi-day sum from sheet packages (1 + 2 + 1 = 4 albums). Confirm combined album count with BFK.",
+    "hero_position": "center 74%",
+    "hero_position_mobile": "center 72%",
+    "highlight_file_ids": [
+      "19d-m8AcE96GLj-3YO0CQAmTF-Kbpa87n",
+      "1BuTOZU7s74WTJPyfFywTPTxXu8nlcgbo",
+      "1W2nwjFFTqkX5q5MumLLKRopY2TCnX8P-",
+      "1Tbn-GQTBhVejBLUpwVwKvaqXTTx53GjR",
+      "1jNNp9O3qHh6gzVD8V0VKS8gpWf6KKaPX",
+      "1oYg0tIZIFgSSzH8HdYphmUbF5fcWW8p8",
+      "1zYiLkJq8u_eo2HnYsCS0QG50-TOenE13",
+      "1Uw9rkrQDMtYtRSuzdpfoy_ItU_-57CXT",
+      "1hwK8JRwQehIetcnRCOD9UEyfjVFGmxwN",
+      "1du5zLh9ATFbfzLaV1bvMw9UT_m3P5ENq"
+    ],
+    "highlight_focus": {
+      "19d-m8AcE96GLj-3YO0CQAmTF-Kbpa87n": "center 62%",
+      "1BuTOZU7s74WTJPyfFywTPTxXu8nlcgbo": "center 62%",
+      "1W2nwjFFTqkX5q5MumLLKRopY2TCnX8P-": "center 62%",
+      "1Tbn-GQTBhVejBLUpwVwKvaqXTTx53GjR": "center 62%",
+      "1jNNp9O3qHh6gzVD8V0VKS8gpWf6KKaPX": "center 62%",
+      "1oYg0tIZIFgSSzH8HdYphmUbF5fcWW8p8": "center 62%",
+      "1zYiLkJq8u_eo2HnYsCS0QG50-TOenE13": "center 62%",
+      "1Uw9rkrQDMtYtRSuzdpfoy_ItU_-57CXT": "center 62%",
+      "1hwK8JRwQehIetcnRCOD9UEyfjVFGmxwN": "center 62%",
+      "1du5zLh9ATFbfzLaV1bvMw9UT_m3P5ENq": "center 62%"
+    }
   },
   {
     "serial": null,
