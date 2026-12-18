@@ -145,7 +145,14 @@
       .nav__links { gap: 12px; }
       .btn { width: 100%; }
     }
-  </style>
+  
+    /* Mobile typography — phones only; desktop unchanged */
+    @media (max-width: 768px) {
+      .brand__mark { font-size: 24px; }
+      h1 { font-size: 30px; }
+      .lead { font-size: 14px; }
+    }
+</style>
 </head>
 <body>
   <header class="nav">

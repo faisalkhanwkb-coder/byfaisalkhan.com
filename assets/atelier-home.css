@@ -553,3 +553,64 @@
   .bfk-intro { display: none !important; }
   .bfk-hero__media img { animation: none !important; }
 }
+
+/* ----------------------------------------------------- 6. CONTRAST FIXES (18 Dec 2026)
+ * The "More from byfaisalkhan" block is a <footer>, so the global dark footer rule
+ * paints it obsidian; its ink-coloured text was invisible. Lighten text only. */
+.bfk-archive__foot .bfk-archive__foot-k { color: rgba(245, 244, 240, 0.74); }
+.bfk-archive__foot .bfk-archive__foot-t { color: #FAF8F5; }
+.bfk-cinema .bfk-cinema__sub { color: rgba(255, 255, 255, 0.8); }
+
+/* ----------------------------------------------------- 7. MOBILE TYPOGRAPHY (phones only; desktop > 768px unchanged) */
+@media (max-width: 768px) {
+  /* Hero */
+  .bfk-hero__eyebrow { font-size: 10.5px; letter-spacing: 0.24em; gap: 10px; margin-bottom: 14px; }
+  .bfk-hero__rule { width: 28px; }
+  .bfk-hero__title { gap: 6px; }
+  .bfk-hero__wordmark { font-size: 46px; }
+  .bfk-hero__line { font-size: 25px; line-height: 1.1; margin-top: 6px; }
+  .bfk-hero__sub { font-size: 10.5px; letter-spacing: 0.2em; margin-top: 14px; }
+  .bfk-hero__ctas { gap: 8px; margin-top: 22px; }
+  .bfk-hero__cta { padding: 11px 18px; font-size: 10.5px; letter-spacing: 0.18em; gap: 8px; }
+  .bfk-hero__rail-in { font-size: 10px; }
+  .bfk-hero__rail-ig { font-size: 11px; }
+
+  /* Selected Work */
+  .bfk-archive__eyebrow, .bfk-sec__eyebrow { font-size: 10.5px; letter-spacing: 0.24em; margin-bottom: 14px; }
+  .bfk-archive__title { font-size: 31px; }
+  .bfk-archive__lede { font-size: 14px; line-height: 1.65; }
+  .bfk-pill { padding: 8px 14px; font-size: 10.5px; }
+  .bfk-archive__moodlink { padding: 9px 15px; font-size: 10.5px; }
+  .bfk-archive__foot-k { font-size: 10.5px; }
+  .bfk-archive__foot-t { font-size: 20px; }
+  .bfk-archive__ig, .bfk-archive__cta { padding: 11px 18px; font-size: 10.5px; }
+
+  /* Cinema */
+  .bfk-cinema__title { font-size: 31px; }
+  .bfk-cinema__sub { font-size: 13.5px; }
+  .bfk-cinema__ig { padding: 10px 18px; font-size: 10.5px; }
+  .bfk-reel__name { font-size: 18px; }
+
+  /* Instagram + About (React sections) */
+  #root h2.font-display.text-4xl { font-size: 30px; line-height: 1.05; }
+  #about h2.font-display, #about .font-display.text-4xl, #about .font-display.text-3xl:not(dt) { font-size: 30px; }
+  #about p:not(.uppercase) { font-size: 15px; }
+  #about dt.font-display { font-size: 26px; }
+
+  /* Reviews */
+  .bfk-reviews__title { font-size: 29px; }
+  .bfk-reviews__sub { font-size: 13.5px; }
+  .bfk-reviews__btn { padding: 11px 18px; font-size: 10.5px; }
+  .bfk-review-card__quote { font-size: 20px; }
+
+  /* Contact + footer */
+  #contact h2, #contact .font-display.text-4xl { font-size: 30px; }
+  footer:not(.bfk-archive__foot) .font-display { font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .bfk-hero__wordmark { font-size: 44px; }
+  .bfk-hero__line { font-size: 24px; }
+  .bfk-archive__title, .bfk-cinema__title { font-size: 30px; }
+  #about h2.font-display, #contact h2.font-display, #root h2.font-display.text-4xl { font-size: 28px; }
+  .bfk-reviews__title { font-size: 28px; }
+}

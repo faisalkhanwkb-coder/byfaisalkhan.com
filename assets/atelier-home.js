@@ -415,7 +415,8 @@
     function moveGlide(active) {
       if (!glide || !active) return;
       glide.style.width = active.offsetWidth + 'px';
-      glide.style.transform = 'translate3d(' + (active.offsetLeft - 5) + 'px, 0, 0)';
+      glide.style.height = active.offsetHeight + 'px';
+      glide.style.transform = 'translate3d(' + (active.offsetLeft - 5) + 'px, ' + (active.offsetTop - 5) + 'px, 0)';
     }
     requestAnimationFrame(function () { moveGlide(pills[0]); });
     window.addEventListener('resize', function () {

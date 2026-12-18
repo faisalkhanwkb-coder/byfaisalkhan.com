@@ -216,3 +216,15 @@ footer {
   .atelier-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .bfk-glass-dock { transition: none !important; }
 }
+
+/* Mobile typography for pages that load atelier.css (shoot locations) — phones only */
+@media (max-width: 768px) {
+  .brand .mark { font-size: 34px; }
+}
+
+/* Contrast fixes (18 Dec 2026): legacy tan utilities were forced to light ivory, which made
+   light-background labels invisible (About eyebrow, 8+ / 500+ stats, Contact eyebrow, Follow along). */
+#about .text-tan, #contact .text-tan, #reviews .text-tan,
+section:not(#home):not(#videos) a.text-tan { color: #525158 !important; }
+#about dt.text-tan { color: #141416 !important; }
+footer:not(.bfk-archive__foot) p, footer:not(.bfk-archive__foot) a { color: rgba(245, 244, 240, 0.7) !important; }

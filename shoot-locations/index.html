@@ -156,8 +156,17 @@ h1 em{font-style:italic;color:var(--gold)}
 
 @media (max-width:720px){.bar-inner{border-radius:24px;width:100%;padding:12px 14px;}}
 .card.atelier-mat,.card{padding:12px 12px 14px;background:#FBF8F4;border:1px solid rgba(47,43,39,0.12);}
+
+/* Mobile typography — phones only; desktop unchanged */
+@media (max-width:768px){
+  .brand .mark{font-size:34px}
+  h1{font-size:32px}
+  .lead{font-size:14px}
+  .body h2{font-size:25px}
+  .is-grid .body h2{font-size:19px}
+}
 </style>
-<link rel="stylesheet" href="/assets/atelier.css">
+<link rel="stylesheet" href="/assets/atelier.css?v=20261218f">
 <script defer src="/assets/atelier.js"></script>
 </head>
 <body>

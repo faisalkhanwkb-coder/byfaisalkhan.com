@@ -205,7 +205,14 @@
       .field-row { grid-template-columns: 1fr; }
       .sharebar { border-radius: 24px; padding: 12px 14px; }
     }
-  </style>
+  
+    /* Mobile typography — phones only; desktop unchanged */
+    @media (max-width: 768px) {
+      .brand__mark { font-size: 24px; }
+      h1 { font-size: 30px; }
+      .lead { font-size: 14px; }
+    }
+</style>
 </head>
 <body>
   <header class="nav">
