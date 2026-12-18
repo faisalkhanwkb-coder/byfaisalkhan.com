@@ -19,7 +19,7 @@
 <style>
 :root{
   --cream:#F2ECE5; --paper:#FBF8F4; --ink:#2F2B27; --mid:#6A6058;
-  --brown:#4E4038; --line:rgba(47,43,39,.18); --gold:#A8742F; --bar-h:120px;
+  --brown:#4E4038; --line:rgba(47,43,39,.18); --gold:#141416; --bar-h:120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .top a{font-size:13px;color:var(--mid);text-decoration:none;letter-spacing:.04em;padding:10px 0}
 .top a:hover{color:var(--ink)}
 .brand{text-align:center;margin-bottom:4px}
-.brand .mark{font-family:Italiana,serif;font-size:42px;letter-spacing:.12em;color:var(--gold)}
+.brand .mark{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;text-transform:uppercase;font-size:42px;letter-spacing:.12em;color:var(--gold)}
 .brand .sub{font-size:12px;letter-spacing:.18em;margin-top:4px;color:var(--mid)}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px;line-height:1.15;margin:12px 0 8px;text-align:center}
 .lead{text-align:center;color:var(--mid);margin:0 auto 20px;max-width:42ch;font-size:15px}
@@ -167,7 +167,7 @@ h1 em{font-style:italic;color:var(--gold)}
       <a href="/register-location/">Register a location</a>
     </div>
     <div class="brand">
-      <div class="mark">bfk.</div>
+      <div class="mark">BFK.</div>
       <div class="sub">byfaisalkhan</div>
     </div>
     <h1>Shoot Locations</h1>
@@ -398,12 +398,12 @@ h1 em{font-style:italic;color:var(--gold)}
     if(!keepHash) syncUrl();
   }
   var SPLASH_TINTS = {
-    all: '#C9A24B',
+    all: '#141416',
     islamabad: '#161411',
-    rawalpindi: '#A8742F',
+    rawalpindi: '#141416',
     murree: '#4E4038',
     venue: '#2F2B27',
-    outdoor: '#C9A24B'
+    outdoor: '#141416'
   };
   ['city','type'].forEach(function(k){
     document.getElementById('seg-' + k).addEventListener('click', function(e){
@@ -423,7 +423,7 @@ h1 em{font-style:italic;color:var(--gold)}
       if(window.BFKMotion && window.BFKMotion.moveGlide) window.BFKMotion.moveGlide(document.getElementById('seg-' + k));
       if(window.BFKMotion && window.BFKMotion.splash){
         var pt = window.BFKMotion.clickCoords(e, b);
-        window.BFKMotion.splash(pt.x, pt.y, { mode: 'paint', tint: SPLASH_TINTS[val] || '#C9A24B', duration: 620 }, applyFilter);
+        window.BFKMotion.splash(pt.x, pt.y, { mode: 'paint', tint: SPLASH_TINTS[val] || '#141416', duration: 620 }, applyFilter);
       } else {
         applyFilter();
       }

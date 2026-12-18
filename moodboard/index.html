@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E0E10" />
+  <title>Client Mood Board — BFK. | byfaisalkhan</title>
+  <meta name="description" content="Pin your favourite byfaisalkhan wedding frames, choose your style mood, and share a live Pinterest-style mood board link with BFK." />
+  <link rel="canonical" href="https://byfaisalkhan.com/moodboard/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F6F5F2;
+      --ink: #141416;
+      --obsidian: #0E0E10;
+      --mid: #636268;
+      --line: rgba(20, 20, 22, 0.11);
+      --glass: rgba(255, 255, 255, 0.72);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 120px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      background: rgba(246, 245, 242, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav__in {
+      max-width: 1380px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand__mark { font-family: var(--serif); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1; }
+    .brand__sub { font-size: 11px; letter-spacing: 0.22em; color: var(--mid); }
+    .nav__links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .nav__links a { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); text-decoration: none; }
+    .nav__links a:hover, .nav__links a.active { color: var(--ink); }
+
+    .wrap { max-width: 1380px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) 20px 0; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: end;
+      margin-bottom: 28px;
+    }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--mid); margin-bottom: 10px; }
+    h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 5vw, 62px); line-height: 1.0; letter-spacing: -0.015em; }
+    .lead { font-size: 14.5px; line-height: 1.65; color: var(--mid); }
+
+    /* Shared Board Banner */
+    .shared-banner {
+      display: none;
+      margin-bottom: 22px; padding: 20px 24px; border-radius: 22px;
+      background: #0E0E10; color: #F5F4F0;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .shared-banner.is-show { display: flex; }
+    .shared-banner__title { font-family: var(--serif); font-size: 28px; color: #FFFFFF; }
+    .shared-banner__meta { font-size: 13px; color: rgba(245, 244, 240, 0.72); margin-top: 4px; }
+
+    /* Glass Controls Panel */
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 24px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 46px -28px rgba(14, 14, 16, 0.16), inset 0 1px 0 #FFFFFF;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 18px 24px;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
+    label { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%; font-family: var(--sans); font-size: 13.5px; color: var(--ink);
+      background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(20, 20, 22, 0.12);
+      border-radius: 12px; padding: 10px 13px; outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--ink); background: #FFFFFF; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      appearance: none; border: 1px solid rgba(20, 20, 22, 0.13);
+      background: rgba(255, 255, 255, 0.78); color: var(--mid);
+      font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms var(--ease);
+    }
+    .tag.is-on { background: #141416; color: #FFFFFF; border-color: #141416; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .pills {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76); border: 1px solid var(--line);
+    }
+    .pill {
+      appearance: none; border: 0; background: transparent; color: var(--mid);
+      padding: 8px 15px; border-radius: 999px; cursor: pointer;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .pill.is-active { background: #141416; color: #FFFFFF; }
+
+    /* Pinterest-style CSS Columns Masonry */
+    .masonry {
+      column-count: 4;
+      column-gap: 14px;
+    }
+    .pin {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #18181B;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -18px rgba(14, 14, 16, 0.25);
+      transition: transform 320ms var(--ease), box-shadow 320ms var(--ease);
+    }
+    .pin:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -18px rgba(14, 14, 16, 0.32); }
+    .pin.is-hidden { display: none; }
+    .pin img { display: block; width: 100%; height: auto; transition: transform 560ms var(--ease); }
+    .pin:hover img { transform: scale(1.025); }
+    .pin__btn {
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      appearance: none; border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(14, 14, 16, 0.56);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      color: #FFFFFF;
+      font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 240ms var(--ease), background-color 220ms ease, color 220ms ease;
+    }
+    .pin.is-pinned .pin__btn {
+      background: #FFFFFF; color: #0E0E10; border-color: #FFFFFF;
+      box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.45);
+    }
+    .pin.is-pinned::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      border-radius: 18px; border: 2px solid rgba(255, 255, 255, 0.92);
+    }
+    .pin__cap {
+      position: absolute; left: 12px; bottom: 12px;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(14, 14, 16, 0.52);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+
+    /* Floating Share Bar (iOS 27 Liquid Glass) */
+    .sharebar {
+      position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
+      transform: translateX(-50%);
+      width: min(94vw, 820px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 10px 14px 10px 20px;
+      border-radius: 999px;
+      background: rgba(14, 14, 16, 0.78);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 22px 54px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #F5F4F0;
+    }
+    .sharebar__count { font-size: 12.5px; letter-spacing: 0.06em; }
+    .sharebar__count b { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-right: 4px; color: #FFFFFF; }
+    .sharebar__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sbtn {
+      appearance: none; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      padding: 9px 15px; border-radius: 999px; cursor: pointer; text-decoration: none;
+      font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background-color 200ms ease, transform 200ms ease;
+    }
+    .sbtn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .sbtn--primary { background: #FFFFFF; color: #0E0E10; border-color: #FFFFFF; }
+    .sbtn--primary:hover { background: #ECEBE7; }
+
+    @media (max-width: 1024px) {
+      .masonry { column-count: 3; }
+      .hero, .panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .masonry { column-count: 2; column-gap: 10px; }
+      .pin { margin-bottom: 10px; border-radius: 14px; }
+      .field-row { grid-template-columns: 1fr; }
+      .sharebar { border-radius: 24px; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__in">
+      <a class="brand" href="/">
+        <span class="brand__mark">BFK.</span>
+        <span class="brand__sub">byfaisalkhan</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/#weddings">Work</a>
+        <a href="/#videos">Cinema</a>
+        <a href="/packages/">Packages</a>
+        <a href="/moodboard/" class="active">Mood Board</a>
+        <a href="/inquire/">Inquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="sharedBanner" class="shared-banner">
+      <div>
+        <div class="shared-banner__title" id="sharedTitle">Shared Mood Board</div>
+        <div class="shared-banner__meta" id="sharedMeta"></div>
+      </div>
+      <button type="button" id="showAllFromShared" class="sbtn sbtn--primary">Browse All 53 Frames</button>
+    </div>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">byfaisalkhan · Client Mood Board</p>
+        <h1>Curate your wedding mood.</h1>
+      </div>
+      <p class="lead">Tap any frame to pin it to your board, pick the visual moods you love, and generate a shareable link you can send directly to byfaisalkhan or your family.</p>
+    </header>
+
+    <section class="panel">
+      <div class="field-row">
+        <div>
+          <label for="coupleName">Your Name / Couple</label>
+          <input id="coupleName" type="text" placeholder="e.g. Ayesha & Bilal" />
+        </div>
+        <div>
+          <label for="boardNotes">Mood Notes</label>
+          <input id="boardNotes" type="text" placeholder="e.g. Warm golden hour, candid family moments" />
+        </div>
+      </div>
+      <div>
+        <label>Style Tags</label>
+        <div class="tags" id="tagList">
+          <button type="button" class="tag" data-tag="Golden Hour">Golden Hour</button>
+          <button type="button" class="tag" data-tag="Editorial">Editorial</button>
+          <button type="button" class="tag" data-tag="Candid">Candid</button>
+          <button type="button" class="tag" data-tag="Nikkah">Nikkah</button>
+          <button type="button" class="tag" data-tag="Mehndi">Mehndi</button>
+          <button type="button" class="tag" data-tag="Barat">Barat</button>
+          <button type="button" class="tag" data-tag="Darkroom">Darkroom</button>
+          <button type="button" class="tag" data-tag="Minimal">Minimal</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="pills" id="catPills">
+        <button type="button" class="pill is-active" data-cat="all">All</button>
+        <button type="button" class="pill" data-cat="portraits">Portraits</button>
+        <button type="button" class="pill" data-cat="mehndi">Mehndi</button>
+        <button type="button" class="pill" data-cat="barat">Barat</button>
+        <button type="button" class="pill" data-cat="nikkah">Nikkah</button>
+      </div>
+      <div class="pills">
+        <button type="button" class="pill" id="myBoardToggle">My Board (<span id="boardToggleCount">0</span>)</button>
+      </div>
+    </div>
+
+    <section class="masonry" id="grid"></section>
+  </main>
+
+  <div class="sharebar">
+    <div class="sharebar__count"><b id="pinCount">0</b> frames pinned</div>
+    <div class="sharebar__actions">
+      <button type="button" class="sbtn" id="copyLinkBtn">Copy Share Link</button>
+      <a class="sbtn" id="inquireBoardBtn" href="/inquire/">Attach to Inquiry</a>
+      <a class="sbtn sbtn--primary" id="waBoardBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var WORK = [
+        [1,"portraits"],[2,"mehndi"],[3,"barat"],[4,"nikkah"],[5,"portraits"],[6,"mehndi"],[7,"barat"],[8,"nikkah"],
+        [9,"portraits"],[10,"mehndi"],[11,"barat"],[12,"nikkah"],[13,"portraits"],[14,"mehndi"],[15,"barat"],[16,"nikkah"],
+        [17,"portraits"],[18,"mehndi"],[19,"barat"],[20,"nikkah"],[21,"portraits"],[22,"mehndi"],[23,"barat"],[24,"nikkah"],
+        [25,"portraits"],[26,"mehndi"],[27,"barat"],[28,"nikkah"],[29,"portraits"],[30,"mehndi"],[31,"barat"],[32,"nikkah"],
+        [33,"portraits"],[34,"barat"],[35,"nikkah"],[36,"portraits"],[37,"barat"],[38,"nikkah"],[39,"portraits"],[40,"barat"],
+        [41,"nikkah"],[42,"portraits"],[43,"barat"],[44,"nikkah"],[45,"portraits"],[46,"barat"],[47,"nikkah"],[48,"portraits"],
+        [49,"barat"],[50,"nikkah"],[51,"portraits"],[52,"nikkah"],[53,"portraits"]
+      ];
+      var LABELS = { portraits: 'Portrait', mehndi: 'Mehndi', barat: 'Barat', nikkah: 'Nikkah' };
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      var state = { pins: new Set(), tags: new Set(), name: '', notes: '', cat: 'all', onlyMine: false };
+
+      /* Restore from URL hash (#b=...) if shared link opened */
+      function loadFromHash() {
+        var h = location.hash || '';
+        if (h.indexOf('#b=') !== 0) return false;
+        try {
+          var raw = decodeURIComponent(escape(atob(h.slice(3))));
+          var obj = JSON.parse(raw);
+          if (Array.isArray(obj.p)) obj.p.forEach(function (n) { state.pins.add(+n); });
+          if (Array.isArray(obj.t)) obj.t.forEach(function (t) { state.tags.add(t); });
+          if (obj.n) state.name = obj.n;
+          if (obj.m) state.notes = obj.m;
+          if (state.pins.size > 0) state.onlyMine = true;
+          return true;
+        } catch (_e) { return false; }
+      }
+
+      function buildShareUrl() {
+        var payload = {
+          p: Array.from(state.pins).sort(function (a, b) { return a - b; }),
+          t: Array.from(state.tags),
+          n: state.name.trim(),
+          m: state.notes.trim()
+        };
+        var enc = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        return location.origin + '/moodboard/#b=' + enc;
+      }
+
+      var isShared = loadFromHash();
+      var grid = document.getElementById('grid');
+      var coupleInput = document.getElementById('coupleName');
+      var notesInput = document.getElementById('boardNotes');
+      var pinCountEl = document.getElementById('pinCount');
+      var toggleCountEl = document.getElementById('boardToggleCount');
+      var myToggleBtn = document.getElementById('myBoardToggle');
+      var waBtn = document.getElementById('waBoardBtn');
+      var inqBtn = document.getElementById('inquireBoardBtn');
+      var copyBtn = document.getElementById('copyLinkBtn');
+
+      coupleInput.value = state.name;
+      notesInput.value = state.notes;
+
+      grid.innerHTML = WORK.map(function (w, i) {
+        var n = w[0], cat = w[1];
+        return '<article class="pin" data-n="' + n + '" data-cat="' + cat + '">' +
+          '<picture><source srcset="/assets/work/w-' + pad(n) + '.webp" type="image/webp">' +
+          '<img src="/assets/work/w-' + pad(n) + '.jpg" alt="' + LABELS[cat] + ' frame ' + pad(n) + ' by byfaisalkhan" loading="' + (i < 12 ? 'eager' : 'lazy') + '" decoding="async"></picture>' +
+          '<button type="button" class="pin__btn">Pin</button>' +
+          '<span class="pin__cap">' + pad(n) + ' · ' + LABELS[cat] + '</span>' +
+        '</article>';
+      }).join('');
+
+      function syncUI() {
+        var cards = grid.querySelectorAll('.pin');
+        cards.forEach(function (card) {
+          var n = +card.getAttribute('data-n');
+          var cat = card.getAttribute('data-cat');
+          var pinned = state.pins.has(n);
+          card.classList.toggle('is-pinned', pinned);
+          card.querySelector('.pin__btn').textContent = pinned ? 'Pinned ✓' : 'Pin';
+          var matchCat = state.cat === 'all' || cat === state.cat;
+          var matchMine = !state.onlyMine || pinned;
+          card.classList.toggle('is-hidden', !(matchCat && matchMine));
+        });
+
+        document.querySelectorAll('.tag').forEach(function (el) {
+          el.classList.toggle('is-on', state.tags.has(el.getAttribute('data-tag')));
+        });
+        myToggleBtn.classList.toggle('is-active', state.onlyMine);
+        pinCountEl.textContent = String(state.pins.size);
+        toggleCountEl.textContent = String(state.pins.size);
+
+        var url = buildShareUrl();
+        var msg = 'Hi byfaisalkhan (BFK.), here is my wedding mood board' +
+          (state.name ? ' (' + state.name + ')' : '') +
+          ' — ' + state.pins.size + ' pinned frames' +
+          (state.tags.size ? ' [' + Array.from(state.tags).join(', ') + ']' : '') +
+          ':\n' + url;
+        waBtn.href = 'https://wa.me/923308918913?text=' + encodeURIComponent(msg);
+        inqBtn.href = '/inquire/?moodboard=' + encodeURIComponent(url);
+      }
+
+      if (isShared) {
+        var banner = document.getElementById('sharedBanner');
+        document.getElementById('sharedTitle').textContent = state.name ? (state.name + '’s Mood Board') : 'Shared BFK. Mood Board';
+        var metaParts = [state.pins.size + ' pinned frames'];
+        if (state.tags.size) metaParts.push(Array.from(state.tags).join(' · '));
+        if (state.notes) metaParts.push('“' + state.notes + '”');
+        document.getElementById('sharedMeta').textContent = metaParts.join(' — ');
+        banner.classList.add('is-show');
+        document.getElementById('showAllFromShared').addEventListener('click', function () {
+          state.onlyMine = false;
+          banner.classList.remove('is-show');
+          syncUI();
+        });
+      }
+
+      grid.addEventListener('click', function (e) {
+        var card = e.target.closest('.pin');
+        if (!card) return;
+        var n = +card.getAttribute('data-n');
+        if (state.pins.has(n)) state.pins.delete(n);
+        else state.pins.add(n);
+        syncUI();
+      });
+
+      document.getElementById('tagList').addEventListener('click', function (e) {
+        var t = e.target.closest('.tag');
+        if (!t) return;
+        var val = t.getAttribute('data-tag');
+        if (state.tags.has(val)) state.tags.delete(val);
+        else state.tags.add(val);
+        syncUI();
+      });
+
+      document.getElementById('catPills').addEventListener('click', function (e) {
+        var p = e.target.closest('.pill');
+        if (!p) return;
+        state.cat = p.getAttribute('data-cat');
+        state.onlyMine = false;
+        document.querySelectorAll('#catPills .pill').forEach(function (x) { x.classList.toggle('is-active', x === p); });
+        syncUI();
+      });
+
+      myToggleBtn.addEventListener('click', function () {
+        state.onlyMine = !state.onlyMine;
+        syncUI();
+      });
+
+      coupleInput.addEventListener('input', function () { state.name = coupleInput.value; syncUI(); });
+      notesInput.addEventListener('input', function () { state.notes = notesInput.value; syncUI(); });
+
+      copyBtn.addEventListener('click', function () {
+        var url = buildShareUrl();
+        try { history.replaceState(null, '', '#b=' + url.split('#b=')[1]); } catch (_e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            copyBtn.textContent = 'Link Copied ✓';
+            setTimeout(function () { copyBtn.textContent = 'Copy Share Link'; }, 2000);
+          });
+        }
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
