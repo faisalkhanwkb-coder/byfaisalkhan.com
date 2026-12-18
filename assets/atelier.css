@@ -492,13 +492,13 @@ a.book:active {
 }
 .atelier-glide {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 3px;
+  bottom: 3px;
   left: 0;
   border-radius: 999px;
-  background: var(--at-brown);
-  box-shadow: 0 6px 16px rgba(78, 64, 56, 0.28);
-  transition: transform 380ms var(--at-elastic), width 340ms var(--at-elastic);
+  background: linear-gradient(135deg, #2F2B27 0%, #4E4038 100%);
+  box-shadow: 0 0 0 1.5px rgba(223, 186, 102, 0.65), 0 8px 20px rgba(47, 43, 39, 0.30);
+  transition: transform 420ms cubic-bezier(0.34, 1.52, 0.64, 1), width 360ms cubic-bezier(0.34, 1.52, 0.64, 1);
   pointer-events: none;
   z-index: 0;
 }

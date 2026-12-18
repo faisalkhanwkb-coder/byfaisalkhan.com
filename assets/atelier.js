@@ -132,10 +132,19 @@
     });
   }
 
+  function moveGlide(seg) {
+    if (!seg) return;
+    var pill = seg.querySelector('.atelier-glide');
+    var active = seg.querySelector('button[aria-pressed="true"]') || seg.querySelector('button');
+    if (!pill || !active) return;
+    pill.style.width = active.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+  }
   window.BFKMotion = {
     splash: splash,
     clickCoords: clickCoords,
-    staggerCards: staggerCards
+    staggerCards: staggerCards,
+    moveGlide: moveGlide
   };
 
   /* =========================================================================

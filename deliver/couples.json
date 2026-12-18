@@ -40,16 +40,16 @@
     "hero_position": "center 45%",
     "hero_position_mobile": "30% 45%",
     "highlight_file_ids": [
-      "1pz0RfCURQbIAQrWPiSIVtkkiKxvq4j3J",
       "1iBXi6DnXWltHiQEj8Nvw8IpWARq4ZPJ2",
-      "1sQXdm82OwdvKD7jx4L29AW8EiCxVga-X",
-      "1GN53k_H7mHh9Cn3ghIqGz2_Qxq_As5Q8",
+      "1YJiSB285U2undDwAyUFkdWmkoGm2bBXR",
+      "1BeeEsXq5GmAIpTDG7yNiETAARy8XrdUd",
       "1fw7B3gN2uz7_GFzAo-9aw-t7DnJIiaoc",
-      "1DzRNYxzBmZ7UgT9RRSBWwpm1YJ08FgLQ",
+      "1sQXdm82OwdvKD7jx4L29AW8EiCxVga-X",
       "12xc63WLulaV0BWKzB-xgAjIFRn3ylT9H",
+      "1RPtPXT_CvH5IEGjK5cSOj2-r8KuvSt4L",
       "1GtJiTZ2n-9Fru1tXzGLjftjlGJB1ZPGe",
-      "12D2FFzyYMcE68zBjGvbpgtmHZ2QDjU-2",
-      "1cI6n_ngfjTtlhNNsKumGk6mNdV34MrhM"
+      "1cm2hZCkDJdDVKIQZUd0QHNg-uJY5hKQf",
+      "1fKZh4Nk7U6MnY4OJXvNcwLA_gceGuw5K"
     ],
     "pin": "",
     "package": "Basic & Intact (2 days: Barat + Walima)",
@@ -57,7 +57,19 @@
     "selectionLimit": 160,
     "album_limit": 160,
     "album_needs_confirm": true,
-    "album_note": "Two Basic & Intact days (1 album per day = 2 albums -> 160 photos). Confirm if combined or 1 album total."
+    "album_note": "Two Basic & Intact days (1 album per day = 2 albums -> 160 photos). Confirm if combined or 1 album total.",
+    "highlight_focus": {
+      "1iBXi6DnXWltHiQEj8Nvw8IpWARq4ZPJ2": "center 55%",
+      "1YJiSB285U2undDwAyUFkdWmkoGm2bBXR": "center 45%",
+      "1BeeEsXq5GmAIpTDG7yNiETAARy8XrdUd": "center 45%",
+      "1fw7B3gN2uz7_GFzAo-9aw-t7DnJIiaoc": "center 42%",
+      "1sQXdm82OwdvKD7jx4L29AW8EiCxVga-X": "center 62%",
+      "12xc63WLulaV0BWKzB-xgAjIFRn3ylT9H": "center 52%",
+      "1RPtPXT_CvH5IEGjK5cSOj2-r8KuvSt4L": "center 55%",
+      "1GtJiTZ2n-9Fru1tXzGLjftjlGJB1ZPGe": "center 48%",
+      "1cm2hZCkDJdDVKIQZUd0QHNg-uJY5hKQf": "center 55%",
+      "1fKZh4Nk7U6MnY4OJXvNcwLA_gceGuw5K": "center 52%"
+    }
   },
   {
     "serial": null,

@@ -632,47 +632,61 @@ body:not(.has-bar) .toast{bottom:calc(32px + env(safe-area-inset-bottom))}
     radial-gradient(circle at 75% 85%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0) 60%);
 }
 @keyframes bfkDeliverStagger {
-  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.965); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  from { transform: translate3d(0, 14px, 0) scale(0.985); }
+  to { transform: translate3d(0, 0, 0) scale(1); }
 }
 .bfk-deliver-stagger {
-  animation: bfkDeliverStagger 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 1 !important;
+  animation: bfkDeliverStagger 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tile, .bi {
+  background-color: #FBF8F4;
+}
+.tile img, .bi img {
+  background-color: #EAE2D7;
 }
 
-/* Animation Lab Demo 1 — Liquid-Filling Heart + Champagne Ring Burst */
+/* Animation Lab Demo 1 — True 60fps Liquid-Filling Heart (CSS transform wave rise) + Champagne Ring Pulse */
 .heart {
   position: relative;
   overflow: visible !important;
-  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 240ms ease, border-color 240ms ease !important;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease !important;
 }
 .heart svg { overflow: visible; }
-.heart .lh-liquid {
-  transition: y 480ms cubic-bezier(0.22, 1, 0.36, 1);
+.heart .lh-wave {
+  transform: translate3d(0, 26px, 0);
+  transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.heart.is-on .lh-wave {
+  transform: translate3d(-12px, 0px, 0);
 }
 .heart.is-on {
-  background: rgba(168, 116, 47, 0.26) !important;
-  border-color: rgba(223, 186, 102, 0.72) !important;
-  transform: scale(1.12);
+  background: rgba(217, 83, 79, 0.24) !important;
+  border-color: rgba(223, 186, 102, 0.88) !important;
+  box-shadow: 0 0 0 2px rgba(223, 186, 102, 0.28), 0 6px 18px rgba(217, 83, 79, 0.28);
+  transform: scale(1.15);
 }
 .heart::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: -5px;
   border-radius: 9999px;
-  border: 2px solid #DFBA66;
+  border: 2.5px solid #DFBA66;
   opacity: 0;
   transform: scale(0.7);
   pointer-events: none;
 }
 .heart.pop::after {
-  animation: bfkHeartRing 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: bfkHeartRing 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes bfkHeartRing {
-  0% { opacity: 0.95; transform: scale(0.75); }
-  100% { opacity: 0; transform: scale(1.85); }
+  0% { opacity: 1; transform: scale(0.72); }
+  55% { opacity: 0.7; transform: scale(1.55); }
+  100% { opacity: 0; transform: scale(2.05); }
 }
 .heart.pop {
-  animation: bfkHeartPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: bfkHeartPop 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 @keyframes bfkHeartPop {
   0% { transform: scale(0.82); }

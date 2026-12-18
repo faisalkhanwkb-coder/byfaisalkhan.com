@@ -107,7 +107,8 @@
   function makeLiquidHeartSvg(on) {
     const cid = "bfk-lh-" + (++heartUid);
     const d = "M12 20.5l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2.1 7.5 2.1c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6L12 20.5z";
-    return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${cid}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${cid})"><rect class="lh-liquid" x="0" y="${on ? "0" : "24"}" width="24" height="24" fill="#D9534F"/></g><path class="lh-stroke" d="${d}" fill="none" stroke="${on ? "#DFBA66" : "currentColor"}" stroke-width="1.8"/></svg>`;
+    const wave = "M0 2 Q 6 -1 12 2 T 24 2 T 36 2 T 48 2 L 48 28 L 0 28 Z";
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${cid}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${cid})"><g class="lh-wave"><path d="${wave}" fill="#D9534F"/></g></g><path class="lh-stroke" d="${d}" fill="none" stroke="${on ? "#DFBA66" : "currentColor"}" stroke-width="1.8"/></svg>`;
   }
   function heartBtn(item, cls = "") {
     const on = state.favs.has(item.id);
@@ -121,8 +122,7 @@
     if (!b) return;
     const on = state.favs.has(b.dataset.id);
     b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Remove from album" : "Add to album");
-    const rect = b.querySelector(".lh-liquid");
-    if (rect) rect.setAttribute("y", on ? "0" : "24");
+
     const stroke = b.querySelector(".lh-stroke");
     if (stroke) stroke.setAttribute("stroke", on ? "#DFBA66" : "currentColor");
   }
@@ -247,7 +247,7 @@
       const img = new Image(); img.alt = item.name; img.decoding = "async";
       img.src = `https://lh3.googleusercontent.com/d/${item.id}=w${i === 0 ? 1400 : 1000}`;
       img.style.objectPosition = (d.couple.highlight_focus || {})[item.id] || "center 30%";
-      img.onload = () => t.classList.add("is-loaded");
+      img.onload = () => t.classList.add("is-loaded"); if (img.complete && img.naturalWidth) t.classList.add("is-loaded");
       img.onerror = () => { if (!img.dataset.r) { img.dataset.r = 1; img.src = item.thumb; } };
       t.append(img, el("span", "bi__num", String(i + 1).padStart(2, "0")), heartBtn(item));
       t.onclick = () => openLightbox(i, d.highlights);
@@ -550,10 +550,13 @@
   function staggerDeliverTiles(sel) {
     if (REDUCED) return;
     document.querySelectorAll(sel).forEach((t, i) => {
+      t.setAttribute("data-atelier-obs", "1");
+      t.classList.remove("atelier-reveal-pending");
+      t.classList.add("atelier-reveal-in");
       if (i > 15) return;
       t.classList.remove("bfk-deliver-stagger");
       void t.offsetWidth;
-      t.style.animationDelay = `${i * 42}ms`;
+      t.style.animationDelay = `${i * 38}ms`;
       t.classList.add("bfk-deliver-stagger");
     });
   }
@@ -744,7 +747,7 @@
       document.querySelectorAll('.tile:not([data-atelier-obs])').forEach(function (t, i) {
         t.setAttribute('data-atelier-obs', '1');
         var r = t.getBoundingClientRect();
-        if (r.top > vh * 0.95) {
+        if (r.top > vh * 1.15) {
           t.classList.add('atelier-reveal-pending');
           t.style.transitionDelay = ((i % 4) * 45) + 'ms';
           io.observe(t);

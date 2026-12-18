@@ -399,11 +399,11 @@ h1 em{font-style:italic;color:var(--gold)}
   }
   var SPLASH_TINTS = {
     all: '#C9A24B',
-    islamabad: '#2F2B27',
+    islamabad: '#161411',
     rawalpindi: '#A8742F',
     murree: '#4E4038',
     venue: '#2F2B27',
-    outdoor: '#A8742F'
+    outdoor: '#C9A24B'
   };
   ['city','type'].forEach(function(k){
     document.getElementById('seg-' + k).addEventListener('click', function(e){
@@ -416,9 +416,14 @@ h1 em{font-style:italic;color:var(--gold)}
         if(window.BFKMotion && window.BFKMotion.staggerCards) window.BFKMotion.staggerCards(cards, 16);
         if(window.scrollY > list.offsetTop - bar.offsetHeight) window.scrollTo({top: Math.max(list.offsetTop - bar.offsetHeight - 12, 0)});
       };
+      /* Update aria-pressed immediately so the elastic gliding pill slides right away */
+      document.querySelectorAll('#seg-' + k + ' button').forEach(function(btn){
+        btn.setAttribute('aria-pressed', String(btn === b));
+      });
+      if(window.BFKMotion && window.BFKMotion.moveGlide) window.BFKMotion.moveGlide(document.getElementById('seg-' + k));
       if(window.BFKMotion && window.BFKMotion.splash){
         var pt = window.BFKMotion.clickCoords(e, b);
-        window.BFKMotion.splash(pt.x, pt.y, { mode: 'paint', tint: SPLASH_TINTS[val] || '#C9A24B', duration: 480 }, applyFilter);
+        window.BFKMotion.splash(pt.x, pt.y, { mode: 'paint', tint: SPLASH_TINTS[val] || '#C9A24B', duration: 620 }, applyFilter);
       } else {
         applyFilter();
       }
