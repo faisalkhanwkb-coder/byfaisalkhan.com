@@ -320,6 +320,7 @@
     var cards = [];
     document.querySelectorAll('#root section img').forEach(function (img) {
       if (img.closest('header') || img.closest('nav') || img.closest('.atelier-mat')) return;
+      if (img.closest('.bfk-hero, .bfk-archive, .bfk-darkroom')) return;
       var rect = img.getBoundingClientRect();
       if (rect.width < 150 || rect.height < 120) return;
       if (rect.top < 120 && rect.width > window.innerWidth * 0.7) return;
