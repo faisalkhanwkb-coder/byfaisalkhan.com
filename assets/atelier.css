@@ -38,7 +38,9 @@ header.atelier-glass {
   border-bottom: 1px solid rgba(168, 116, 47, 0.18);
   box-shadow: 0 10px 30px rgba(47, 43, 39, 0.06);
 }
-header.atelier-glass, header.atelier-glass a, header.atelier-glass button { color: #2F2B27 !important; }
+header.atelier-glass, header.atelier-glass a, header.atelier-glass button, header.atelier-glass span, header.atelier-glass .font-script { color: #2F2B27 !important; }
+header.atelier-glass a span:nth-of-type(2) { color: #A8742F !important; }
+header.atelier-glass a:hover { color: #A8742F !important; }
 
 /* Archival print-mat framing for gallery & portfolio cards */
 .atelier-mat {
