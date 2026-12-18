@@ -1,16 +1,21 @@
-/* === byfaisalkhan.com — Fine-Art Photography Atelier Interactive Layer ===
- * Palette locked: #F2ECE5 / #FBF8F4 / #2F2B27 / #4E4038 / #A8742F / #6A6058
+/* === byfaisalkhan.com — Fine-Art Photography Atelier + Interactive Motion Layer ===
+ * Palette locked: #F2ECE5 / #FBF8F4 / #2F2B27 / #4E4038 / #A8742F / #DFBA66 / #6A6058
  * SEO/LCP safe: Hero & above-the-fold stay opacity:1 at first paint. Zero 3D tilt on portraits.
  */
 :root {
   --at-cream: #F2ECE5;
   --at-paper: #FBF8F4;
   --at-ink: #2F2B27;
+  --at-espresso: #161411;
   --at-brown: #4E4038;
   --at-gold: #A8742F;
+  --at-champagne: #DFBA66;
+  --at-champagne-deep: #C9A24B;
   --at-mid: #6A6058;
   --at-line: rgba(47, 43, 39, 0.12);
   --at-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --at-elastic: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --at-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* Warm paper canvas & generous desktop gallery breathing room */
@@ -27,16 +32,363 @@ body {
   }
 }
 
+/* 1. Top Scroll Progress Hairline */
+.bfk-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9990;
+  pointer-events: none;
+  background: rgba(168, 116, 47, 0.08);
+}
+.bfk-scroll-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--at-gold) 0%, var(--at-champagne) 70%, #F3DC9E 100%);
+  box-shadow: 0 0 12px rgba(223, 186, 102, 0.55);
+  will-change: transform;
+}
+
+/* 2. Ambient Floating Studio Light Orbs (warm champagne lens bokeh, ultra-subtle GPU drift) */
+.bfk-ambient-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.bfk-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  opacity: 0.16;
+  will-change: transform;
+}
+.bfk-orb--1 {
+  width: 340px;
+  height: 340px;
+  top: 10%;
+  right: -70px;
+  background: radial-gradient(circle, rgba(223, 186, 102, 0.75) 0%, rgba(168, 116, 47, 0) 70%);
+  animation: bfkOrbDrift1 16s ease-in-out infinite alternate;
+}
+.bfk-orb--2 {
+  width: 290px;
+  height: 290px;
+  bottom: 14%;
+  left: -60px;
+  background: radial-gradient(circle, rgba(168, 116, 47, 0.55) 0%, rgba(168, 116, 47, 0) 72%);
+  animation: bfkOrbDrift2 20s ease-in-out infinite alternate;
+}
+.bfk-orb--3 {
+  width: 220px;
+  height: 220px;
+  top: 48%;
+  left: 52%;
+  opacity: 0.11;
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.7) 0%, rgba(201, 162, 75, 0) 70%);
+  animation: bfkOrbDrift3 18s ease-in-out infinite alternate;
+}
+@keyframes bfkOrbDrift1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-44px, 32px, 0) scale(1.08); }
+  100% { transform: translate3d(-18px, -26px, 0) scale(0.95); }
+}
+@keyframes bfkOrbDrift2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(48px, -36px, 0) scale(1.12); }
+  100% { transform: translate3d(18px, 28px, 0) scale(0.94); }
+}
+@keyframes bfkOrbDrift3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-55px, -42px, 0) scale(1.14); }
+}
+
+/* 3. Floating Studio Index Chips (subtle editorial tags drifting in hero margins, away from faces) */
+.bfk-float-chips {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+}
+.bfk-float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(251, 248, 244, 0.80);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(168, 116, 47, 0.28);
+  box-shadow: 0 10px 26px rgba(47, 43, 39, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--at-ink);
+  transition: opacity 420ms var(--at-ease), transform 420ms var(--at-ease);
+}
+.bfk-float-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--at-gold);
+  box-shadow: 0 0 0 3px rgba(168, 116, 47, 0.20);
+}
+.bfk-float-chip--tl {
+  top: 86px;
+  left: 24px;
+  animation: bfkChipFloatA 5.6s ease-in-out infinite;
+}
+.bfk-float-chip--tr {
+  top: 86px;
+  right: 24px;
+  animation: bfkChipFloatB 6.4s ease-in-out infinite;
+}
+.bfk-float-chips.is-scrolled .bfk-float-chip {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0) scale(0.95);
+}
+@keyframes bfkChipFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+@keyframes bfkChipFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 7px, 0); }
+}
+@media (max-width: 820px) {
+  .bfk-float-chips { display: none; }
+}
+
+/* 4. Floating Service Pill Burst (Animation Lab Demo 6 — Interactive Studio Specialties) */
+.bfk-studio-burst-wrap {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bfk-studio-burst-trigger {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(223, 186, 102, 0.45);
+  background: rgba(22, 20, 17, 0.88);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  color: var(--at-paper);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(22, 20, 17, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 280ms var(--at-spring), background-color 240ms ease, border-color 240ms ease;
+}
+.bfk-studio-burst-trigger:hover,
+.bfk-studio-burst-wrap.is-open .bfk-studio-burst-trigger {
+  transform: scale(1.04);
+  background: var(--at-espresso);
+  border-color: var(--at-champagne);
+}
+.bfk-studio-burst-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--at-champagne);
+  box-shadow: 0 0 10px rgba(223, 186, 102, 0.8);
+  animation: bfkPulseDot 2.2s ease-in-out infinite;
+}
+@keyframes bfkPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.7; }
+}
+.bfk-burst-pill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(251, 248, 244, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 116, 47, 0.36);
+  color: var(--at-ink);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  box-shadow: 0 10px 24px rgba(47, 43, 39, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg);
+  transition: transform 460ms var(--at-spring), opacity 240ms ease;
+}
+.bfk-studio-burst-wrap.is-open .bfk-burst-pill {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(var(--bx, 0px), var(--by, -56px), 0) rotate(var(--br, 0deg)) scale(1);
+  transition-delay: var(--bd, 0ms);
+}
+@media (max-width: 720px) {
+  .bfk-studio-burst-wrap { display: none; }
+}
+
+/* 5. Floating Liquid Glass Quick-Nav Pill (Animation Lab Demo 4) */
+.bfk-glass-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 94;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 9999px;
+  background: rgba(251, 248, 244, 0.84);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(168, 116, 47, 0.24);
+  box-shadow: 0 14px 36px rgba(47, 43, 39, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transform: translate3d(-50%, 16px, 0) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 380ms var(--at-elastic), opacity 300ms ease;
+}
+.bfk-glass-dock.is-visible {
+  transform: translate3d(-50%, 0, 0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.bfk-glass-dock a,
+.bfk-glass-dock button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--at-ink);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, transform 240ms var(--at-spring);
+}
+.bfk-glass-dock a:hover,
+.bfk-glass-dock button:hover {
+  background: rgba(168, 116, 47, 0.13);
+  color: var(--at-gold);
+}
+.bfk-glass-dock .bfk-dock-primary {
+  background: var(--at-ink);
+  color: var(--at-paper);
+}
+.bfk-glass-dock .bfk-dock-primary:hover {
+  background: var(--at-gold);
+  color: var(--at-paper);
+}
+
+/* 6. Paint Splash & BFK Logo Wipe Overlay (Animation Lab Demo 3 & Demo 7) */
+.bfk-splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bfk-splash-curtain {
+  position: fixed;
+  inset: 0;
+  will-change: clip-path, transform;
+}
+.bfk-splash-sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at 75% 85%, rgba(0, 0, 0, 0.20), rgba(0, 0, 0, 0) 60%);
+}
+.bfk-splash-logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translate3d(0, -50%, 0) scale(0.84);
+}
+.bfk-splash-logo.is-shown {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0) scale(1);
+}
+.bfk-splash-monogram {
+  width: 90px;
+  height: 90px;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+.bfk-splash-sub {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+/* Staggered card re-entry after Paint Splash */
+@keyframes bfkSplashStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.bfk-stagger-in {
+  animation: bfkSplashStagger 440ms var(--at-ease) both;
+}
+
 /* Floating warm Liquid Glass studio header / index bar */
 header, nav.sticky, nav.fixed {
   transition: background-color .28s ease, box-shadow .28s ease, border-color .28s ease;
 }
 header.atelier-glass {
-  background: rgba(251, 248, 244, 0.78) !important;
-  backdrop-filter: blur(12px) saturate(135%);
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  border-bottom: 1px solid rgba(168, 116, 47, 0.18);
-  box-shadow: 0 10px 30px rgba(47, 43, 39, 0.06);
+  background: rgba(251, 248, 244, 0.80) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(168, 116, 47, 0.20);
+  box-shadow: 0 10px 30px rgba(47, 43, 39, 0.07);
 }
 header.atelier-glass, header.atelier-glass a, header.atelier-glass button, header.atelier-glass span, header.atelier-glass .font-script { color: #2F2B27 !important; }
 header.atelier-glass a span:nth-of-type(2) { color: #A8742F !important; }
@@ -57,7 +409,7 @@ header.atelier-glass a:hover { color: #A8742F !important; }
   background: #EAE2D7;
 }
 .atelier-mat img {
-  transition: transform 500ms var(--at-ease);
+  transition: transform 520ms var(--at-ease);
   transform-origin: center center;
 }
 
@@ -88,49 +440,53 @@ header.atelier-glass a:hover { color: #A8742F !important; }
     transform: translateY(26px);
   }
   .atelier-asym > *:nth-child(2n):hover {
-    transform: translateY(22px);
+    transform: translateY(21px);
   }
 }
 
 /* Tactile light-table hover (desktop fine pointer only — zero 3D tilt on portraits) */
 @media (hover: hover) and (pointer: fine) {
   .atelier-mat:hover {
-    transform: translateY(-4px);
-    border-color: rgba(168, 116, 47, 0.45);
-    box-shadow: 0 18px 42px rgba(47, 43, 39, 0.10), 0 0 0 1px rgba(168, 116, 47, 0.18), 0 0 28px rgba(168, 116, 47, 0.12);
+    transform: translateY(-5px);
+    border-color: rgba(168, 116, 47, 0.50);
+    box-shadow: 0 20px 44px rgba(47, 43, 39, 0.11), 0 0 0 1px rgba(168, 116, 47, 0.22), 0 0 32px rgba(168, 116, 47, 0.14);
   }
   .atelier-mat:hover img {
-    transform: scale(1.025);
+    transform: scale(1.03);
   }
 }
 
-/* Magnetic primary booking CTA (#2F2B27 -> #4E4038 / #A8742F) + tactile press rebound */
+/* Magnetic primary booking CTA (Animation Lab Demo 2) */
 .atelier-cta {
-  transition: transform 240ms var(--at-ease), background-color 240ms ease, box-shadow 260ms ease, border-color 240ms ease;
+  transition: transform 320ms var(--at-ease), background-color 240ms ease, box-shadow 260ms ease, border-color 240ms ease;
+  will-change: transform;
+}
+.atelier-cta.is-mag-hover {
+  transition: transform 110ms ease-out, background-color 240ms ease, box-shadow 260ms ease, border-color 240ms ease;
 }
 .atelier-cta:hover {
   background-color: var(--at-brown) !important;
-  box-shadow: 0 12px 28px rgba(47, 43, 39, 0.18), 0 0 0 1px rgba(168, 116, 47, 0.32);
+  box-shadow: 0 14px 32px rgba(47, 43, 39, 0.20), 0 0 0 1px rgba(223, 186, 102, 0.42);
 }
 .atelier-cta:active,
 button:active,
 a.book:active {
-  transform: scale(0.985);
+  transform: scale(0.975);
 }
 
 /* Below-the-fold smooth staggered scroll-reveal (ONLY applied via JS to elements strictly below viewport) */
 .atelier-reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 580ms var(--at-ease), transform 580ms var(--at-ease);
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 600ms var(--at-ease), transform 600ms var(--at-ease);
   transition-delay: var(--at-delay, 0ms);
 }
 .atelier-reveal.is-in {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-/* Elastic gliding pill for filter bars */
+/* Elastic gliding pill for filter bars (Animation Lab Demo 3) */
 .seg {
   position: relative;
 }
@@ -141,8 +497,8 @@ a.book:active {
   left: 0;
   border-radius: 999px;
   background: var(--at-brown);
-  box-shadow: 0 4px 14px rgba(78, 64, 56, 0.24);
-  transition: transform 340ms cubic-bezier(0.22, 1.12, 0.36, 1), width 340ms cubic-bezier(0.22, 1.12, 0.36, 1);
+  box-shadow: 0 6px 16px rgba(78, 64, 56, 0.28);
+  transition: transform 380ms var(--at-elastic), width 340ms var(--at-elastic);
   pointer-events: none;
   z-index: 0;
 }
@@ -157,10 +513,12 @@ a.book:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-mat, .atelier-mat img, .atelier-reveal, .atelier-glide, .atelier-cta {
+  .bfk-orb, .bfk-float-chip, .bfk-studio-burst-dot, .bfk-stagger-in,
+  .atelier-mat, .atelier-mat img, .atelier-reveal, .atelier-glide, .atelier-cta, .bfk-glass-dock {
     transition: none !important;
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
+  .bfk-splash-overlay { display: none !important; }
 }

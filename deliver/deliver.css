@@ -574,3 +574,122 @@ body:not(.has-bar) .toast{bottom:calc(32px + env(safe-area-inset-bottom))}
   .bi:hover, .tile:hover, .pill:hover, #downloadAll:hover { transform: none !important; }
   .tile.atelier-reveal-pending { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* === BFK Animation Lab Motion Layer for Client Delivery Gallery === */
+.bfk-deliver-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9990;
+  pointer-events: none;
+  background: rgba(168, 116, 47, 0.10);
+}
+.bfk-deliver-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #A8742F 0%, #DFBA66 75%, #F4DFA6 100%);
+  will-change: transform;
+}
+
+/* Subtle Ken Burns cinematic drift on couple portrait hero (always opacity: 1 at first paint) */
+@keyframes bfkHeroDrift {
+  0% { transform: scale(1.00) translate3d(0, 0, 0); }
+  100% { transform: scale(1.065) translate3d(0, -1.2%, 0); }
+}
+.hero__media img.is-ready {
+  animation: bfkHeroDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Elastic gliding active pill in floating Liquid Glass event bar */
+.tab-glide {
+  transition: transform .42s cubic-bezier(0.34, 1.45, 0.64, 1), width .38s cubic-bezier(0.34, 1.45, 0.64, 1), opacity .25s ease !important;
+}
+
+/* Warm Atelier Paint Splash Overlay (Demo 3 / Demo 7) */
+.bfk-deliver-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bfk-deliver-splash__curtain {
+  position: fixed;
+  inset: 0;
+  will-change: clip-path;
+}
+.bfk-deliver-splash__sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at 75% 85%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0) 60%);
+}
+@keyframes bfkDeliverStagger {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.965); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.bfk-deliver-stagger {
+  animation: bfkDeliverStagger 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animation Lab Demo 1 — Liquid-Filling Heart + Champagne Ring Burst */
+.heart {
+  position: relative;
+  overflow: visible !important;
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 240ms ease, border-color 240ms ease !important;
+}
+.heart svg { overflow: visible; }
+.heart .lh-liquid {
+  transition: y 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.heart.is-on {
+  background: rgba(168, 116, 47, 0.26) !important;
+  border-color: rgba(223, 186, 102, 0.72) !important;
+  transform: scale(1.12);
+}
+.heart::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #DFBA66;
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+}
+.heart.pop::after {
+  animation: bfkHeartRing 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes bfkHeartRing {
+  0% { opacity: 0.95; transform: scale(0.75); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+.heart.pop {
+  animation: bfkHeartPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes bfkHeartPop {
+  0% { transform: scale(0.82); }
+  50% { transform: scale(1.28); }
+  100% { transform: scale(1.12); }
+}
+
+/* Warm Espresso Darkroom Lightbox (rgba(22, 20, 17, 0.96)) */
+.lightbox {
+  background: rgba(22, 20, 17, 0.96) !important;
+  animation: atelierLbFade .26s cubic-bezier(.22,1,.36,1) both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media img.is-ready, .bfk-deliver-stagger, .heart.pop, .heart.pop::after {
+    animation: none !important;
+  }
+  .bfk-deliver-splash { display: none !important; }
+  .heart .lh-liquid { transition: none !important; }
+}

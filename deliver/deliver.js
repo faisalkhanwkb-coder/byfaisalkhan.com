@@ -103,16 +103,28 @@
   function loadFavs() { try { const a = JSON.parse(localStorage.getItem(favKey()) || "[]"); state.favs = new Set(Array.isArray(a) ? a.filter((id) => state.byId.has(id)) : []); } catch { state.favs = new Set(); } }
   function saveFavs() { try { localStorage.setItem(favKey(), JSON.stringify([...state.favs])); } catch {} }
   const favItems = () => [...state.favs].map((id) => state.byId.get(id)).filter(Boolean).sort((a, b) => state.order.get(a.id) - state.order.get(b.id));
+  let heartUid = 0;
+  function makeLiquidHeartSvg(on) {
+    const cid = "bfk-lh-" + (++heartUid);
+    const d = "M12 20.5l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2.1 7.5 2.1c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6L12 20.5z";
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${cid}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${cid})"><rect class="lh-liquid" x="0" y="${on ? "0" : "24"}" width="24" height="24" fill="#D9534F"/></g><path class="lh-stroke" d="${d}" fill="none" stroke="${on ? "#DFBA66" : "currentColor"}" stroke-width="1.8"/></svg>`;
+  }
   function heartBtn(item, cls = "") {
-    const b = el("button", `heart ${cls}`.trim(), ICON_HEART);
+    const on = state.favs.has(item.id);
+    const b = el("button", `heart ${cls}`.trim(), makeLiquidHeartSvg(on));
     b.type = "button"; b.dataset.id = item.id;
     syncHeart(b);
     b.onclick = (e) => { e.stopPropagation(); e.preventDefault(); toggleFav(item.id, b); };
     return b;
   }
   function syncHeart(b) {
+    if (!b) return;
     const on = state.favs.has(b.dataset.id);
     b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Remove from album" : "Add to album");
+    const rect = b.querySelector(".lh-liquid");
+    if (rect) rect.setAttribute("y", on ? "0" : "24");
+    const stroke = b.querySelector(".lh-stroke");
+    if (stroke) stroke.setAttribute("stroke", on ? "#DFBA66" : "currentColor");
   }
   const albumLimit = () => { const c = state.data && state.data.couple; const n = Number(c && (c.selectionLimit ?? c.album_limit)); return n > 0 ? n : 0; };
   const albumCount = () => { const n = Number(state.data && state.data.couple && state.data.couple.albums); return n > 0 ? n : 0; };
@@ -253,7 +265,15 @@
     wrap.innerHTML = "";
     const mk = (key, label, count) => {
       const b = el("button", "pill" + (state.filter === key ? " is-active" : ""), `${esc(label)}<span>${count.toLocaleString()}</span>`);
-      b.onclick = () => { state.filter = key; renderPills(); resetGrid(); };
+      b.onclick = (ev) => {
+        if (state.filter === key) return;
+        const tints = ["#C9A24B", "#2F2B27", "#A8742F", "#4E4038"];
+        const tint = key === "all" ? "#C9A24B" : tints[(Number(key) + 1) % tints.length] || "#A8742F";
+        deliverSplash(ev, b, tint, () => {
+          state.filter = key; renderPills(); resetGrid();
+          staggerDeliverTiles("#masonry .tile");
+        });
+      };
       wrap.append(b);
     };
     mk("all", "All", d.totalPhotos);
@@ -494,7 +514,67 @@
     const nav = $("#gallery");
     if (nav.getBoundingClientRect().top < 0) scrollTo({ top: nav.offsetTop, behavior: "smooth" });
   }
-  document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => switchTab(t.dataset.tab)));
+  const TAB_TINTS = { photos: "#C9A24B", edited: "#A8742F", layouts: "#2F2B27", films: "#4E4038" };
+  let deliverSplashTimers = [];
+  let deliverSplashHost = null;
+  function deliverSplash(ev, elRef, tint, applyFn) {
+    if (REDUCED) { if (applyFn) applyFn(); return; }
+    while (deliverSplashTimers.length) clearTimeout(deliverSplashTimers.pop());
+    if (deliverSplashHost && deliverSplashHost.parentNode) deliverSplashHost.parentNode.removeChild(deliverSplashHost);
+    let x = innerWidth / 2, y = innerHeight / 2;
+    if (ev && typeof ev.clientX === "number" && (ev.clientX !== 0 || ev.clientY !== 0)) { x = ev.clientX; y = ev.clientY; }
+    else if (elRef && elRef.getBoundingClientRect) { const r = elRef.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 48;
+    const total = 440, inMs = 185, holdMs = 65, outMs = total - inMs - holdMs;
+    const host = document.createElement("div");
+    host.className = "bfk-deliver-splash"; host.setAttribute("aria-hidden", "true");
+    const cur = document.createElement("div");
+    cur.className = "bfk-deliver-splash__curtain";
+    cur.style.background = tint || "#C9A24B";
+    cur.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+    cur.style.transition = `clip-path ${inMs}ms cubic-bezier(0.65, 0, 0.35, 1)`;
+    const sheen = document.createElement("div"); sheen.className = "bfk-deliver-splash__sheen";
+    cur.appendChild(sheen); host.appendChild(cur); document.body.appendChild(host);
+    deliverSplashHost = host;
+    requestAnimationFrame(() => requestAnimationFrame(() => { cur.style.clipPath = `circle(${rad}px at ${x}px ${y}px)`; }));
+    deliverSplashTimers.push(setTimeout(() => { if (applyFn) applyFn(); }, inMs + Math.round(holdMs * 0.5)));
+    deliverSplashTimers.push(setTimeout(() => {
+      cur.style.transition = `clip-path ${outMs}ms cubic-bezier(0.7, 0, 0.3, 1)`;
+      cur.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+    }, inMs + holdMs));
+    deliverSplashTimers.push(setTimeout(() => {
+      if (host && host.parentNode) host.parentNode.removeChild(host);
+      if (deliverSplashHost === host) deliverSplashHost = null;
+    }, total + 70));
+  }
+  function staggerDeliverTiles(sel) {
+    if (REDUCED) return;
+    document.querySelectorAll(sel).forEach((t, i) => {
+      if (i > 15) return;
+      t.classList.remove("bfk-deliver-stagger");
+      void t.offsetWidth;
+      t.style.animationDelay = `${i * 42}ms`;
+      t.classList.add("bfk-deliver-stagger");
+    });
+  }
+  document.querySelectorAll(".tab").forEach((t) => (t.onclick = (ev) => {
+    const name = t.dataset.tab;
+    if (state.tab === name) return;
+    deliverSplash(ev, t, TAB_TINTS[name] || "#C9A24B", () => {
+      switchTab(name);
+      staggerDeliverTiles(`#panel-${name} .tile, #panel-${name} .bi`);
+    });
+  }));
+  if (!document.querySelector(".bfk-deliver-progress")) {
+    const pWrap = document.createElement("div"); pWrap.className = "bfk-deliver-progress"; pWrap.setAttribute("aria-hidden", "true");
+    const pBar = document.createElement("div"); pBar.className = "bfk-deliver-progress__bar"; pWrap.appendChild(pBar);
+    document.body.appendChild(pWrap);
+    const syncP = () => {
+      const m = Math.max(document.documentElement.scrollHeight - innerHeight, 1);
+      pBar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / m)).toFixed(4)})`;
+    };
+    syncP(); addEventListener("scroll", syncP, { passive: true }); addEventListener("resize", syncP, { passive: true });
+  }
 
   // ---------- review ----------
   function setupReview(c) {

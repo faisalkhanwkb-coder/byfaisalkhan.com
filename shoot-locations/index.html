@@ -397,12 +397,31 @@ h1 em{font-style:italic;color:var(--gold)}
     render();
     if(!keepHash) syncUrl();
   }
+  var SPLASH_TINTS = {
+    all: '#C9A24B',
+    islamabad: '#2F2B27',
+    rawalpindi: '#A8742F',
+    murree: '#4E4038',
+    venue: '#2F2B27',
+    outdoor: '#A8742F'
+  };
   ['city','type'].forEach(function(k){
     document.getElementById('seg-' + k).addEventListener('click', function(e){
       var b = e.target.closest('button');
       if(!b) return;
-      setFilter(k, b.getAttribute('data-v'));
-      if(window.scrollY > list.offsetTop - bar.offsetHeight) window.scrollTo({top: Math.max(list.offsetTop - bar.offsetHeight - 12, 0)});
+      var val = b.getAttribute('data-v');
+      if(state[k] === val) return;
+      var applyFilter = function(){
+        setFilter(k, val);
+        if(window.BFKMotion && window.BFKMotion.staggerCards) window.BFKMotion.staggerCards(cards, 16);
+        if(window.scrollY > list.offsetTop - bar.offsetHeight) window.scrollTo({top: Math.max(list.offsetTop - bar.offsetHeight - 12, 0)});
+      };
+      if(window.BFKMotion && window.BFKMotion.splash){
+        var pt = window.BFKMotion.clickCoords(e, b);
+        window.BFKMotion.splash(pt.x, pt.y, { mode: 'paint', tint: SPLASH_TINTS[val] || '#C9A24B', duration: 480 }, applyFilter);
+      } else {
+        applyFilter();
+      }
     });
   });
   document.getElementById('reset').addEventListener('click', function(){
