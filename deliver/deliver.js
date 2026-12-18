@@ -415,15 +415,24 @@
   });
 
   // ---------- lightbox ----------
-  const lb = $("#lightbox"), lbImg = $("#lbImg"), stage = $(".lb__stage");
+  const lb = $("#lightbox"), lbImg = $("#lbImg"), stage = $(".lb__stage"); let lbToken = 0;
   function showLb(i) {
     const L = state.lbList, n = L.length; if (!n) return;
     state.lbIndex = (i + n) % n;
     const it = L[state.lbIndex];
     $("#lbHeart").dataset.id = it.id; syncHeart($("#lbHeart"));
-    stage.classList.add("loading"); lbImg.classList.add("is-loading");
-    lbImg.onload = () => { stage.classList.remove("loading"); lbImg.classList.remove("is-loading"); };
-    lbImg.src = it.full; lbImg.alt = it.name;
+    /* Show the already-cached grid thumbnail instantly so the darkroom never shows a blank/washed frame,
+       then swap in the full-resolution photo once it has decoded. */
+    const token = ++lbToken;
+    const done = () => { stage.classList.remove("loading"); lbImg.classList.remove("is-loading"); };
+    lbImg.onload = done; lbImg.onerror = done;
+    lbImg.classList.remove("is-loading"); stage.classList.remove("loading");
+    lbImg.src = it.thumb || U.thumb(it.id); lbImg.alt = it.name;
+    if (it.full && it.full !== lbImg.src) {
+      const hi = new Image();
+      hi.onload = () => { if (token === lbToken && !lb.hidden) { lbImg.onload = null; lbImg.src = it.full; } };
+      hi.src = it.full;
+    }
     $("#lbCount").textContent = `${(state.lbIndex + 1).toLocaleString()} / ${n.toLocaleString()}`;
     $("#lbName").textContent = it.name;
     $("#lbSection").textContent = it.section;

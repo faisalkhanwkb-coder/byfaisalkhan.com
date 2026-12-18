@@ -24,6 +24,11 @@
   }
 
   function clickCoords(ev, el) {
+    /* Always burst from the exact centre of the clicked pill/button/link. */
+    if (el && el.getBoundingClientRect) {
+      var rc = el.getBoundingClientRect();
+      if (rc.width || rc.height) return { x: rc.left + rc.width / 2, y: rc.top + rc.height / 2 };
+    }
     if (ev && typeof ev.clientX === 'number' && (ev.clientX !== 0 || ev.clientY !== 0)) {
       return { x: ev.clientX, y: ev.clientY };
     }

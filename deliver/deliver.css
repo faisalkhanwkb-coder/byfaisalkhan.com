@@ -707,3 +707,9 @@ body:not(.has-bar) .toast{bottom:calc(32px + env(safe-area-inset-bottom))}
   .bfk-deliver-splash { display: none !important; }
   .heart .lh-liquid { transition: none !important; }
 }
+
+/* Darkroom lightbox: fully opaque warm espresso so the grid never bleeds through while a photo loads */
+.lightbox { background: #161411 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.lb__stage img.is-loading { opacity: 1; }
+/* Hero meta: crisp, stable date rendering (no font swap shimmer) */
+.hero .meta__value { font-size: 13px; font-weight: 600; letter-spacing: .18em; font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; }
