@@ -1,0 +1,164 @@
+/* === byfaisalkhan.com — Fine-Art Photography Atelier Interactive Layer ===
+ * Palette locked: #F2ECE5 / #FBF8F4 / #2F2B27 / #4E4038 / #A8742F / #6A6058
+ * SEO/LCP safe: Hero & above-the-fold stay opacity:1 at first paint. Zero 3D tilt on portraits.
+ */
+:root {
+  --at-cream: #F2ECE5;
+  --at-paper: #FBF8F4;
+  --at-ink: #2F2B27;
+  --at-brown: #4E4038;
+  --at-gold: #A8742F;
+  --at-mid: #6A6058;
+  --at-line: rgba(47, 43, 39, 0.12);
+  --at-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Warm paper canvas & generous desktop gallery breathing room */
+body {
+  background-color: var(--at-cream);
+  color: var(--at-ink);
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 900px) {
+  main section + section,
+  #root section + section {
+    padding-top: clamp(92px, 8vw, 128px);
+    padding-bottom: clamp(92px, 8vw, 128px);
+  }
+}
+
+/* Floating warm Liquid Glass studio header / index bar */
+header, nav.sticky, nav.fixed {
+  transition: background-color .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+header.atelier-glass {
+  background: rgba(251, 248, 244, 0.78) !important;
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border-bottom: 1px solid rgba(168, 116, 47, 0.18);
+  box-shadow: 0 10px 30px rgba(47, 43, 39, 0.06);
+}
+header.atelier-glass, header.atelier-glass a, header.atelier-glass button { color: #2F2B27 !important; }
+
+/* Archival print-mat framing for gallery & portfolio cards */
+.atelier-mat {
+  background: var(--at-paper);
+  padding: 12px 12px 14px;
+  border: 1px solid var(--at-line);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(47, 43, 39, 0.055), 0 1px 3px rgba(47, 43, 39, 0.04);
+  transition: transform 420ms var(--at-ease), border-color 320ms ease, box-shadow 420ms var(--at-ease);
+}
+.atelier-mat-frame {
+  overflow: hidden;
+  border-radius: 3px;
+  background: #EAE2D7;
+}
+.atelier-mat img {
+  transition: transform 500ms var(--at-ease);
+  transform-origin: center center;
+}
+
+/* Quiet contact-sheet studio cue tucked OUTSIDE the image frame */
+.atelier-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0 2px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--at-mid);
+  font-variant-numeric: tabular-nums;
+}
+.atelier-stamp em {
+  font-style: normal;
+  color: var(--at-gold);
+}
+
+/* Asymmetric editorial rhythm on desktop multi-column galleries */
+@media (min-width: 900px) {
+  .atelier-asym > *:nth-child(2n) {
+    transform: translateY(26px);
+  }
+  .atelier-asym > *:nth-child(2n):hover {
+    transform: translateY(22px);
+  }
+}
+
+/* Tactile light-table hover (desktop fine pointer only — zero 3D tilt on portraits) */
+@media (hover: hover) and (pointer: fine) {
+  .atelier-mat:hover {
+    transform: translateY(-4px);
+    border-color: rgba(168, 116, 47, 0.45);
+    box-shadow: 0 18px 42px rgba(47, 43, 39, 0.10), 0 0 0 1px rgba(168, 116, 47, 0.18), 0 0 28px rgba(168, 116, 47, 0.12);
+  }
+  .atelier-mat:hover img {
+    transform: scale(1.025);
+  }
+}
+
+/* Magnetic primary booking CTA (#2F2B27 -> #4E4038 / #A8742F) + tactile press rebound */
+.atelier-cta {
+  transition: transform 240ms var(--at-ease), background-color 240ms ease, box-shadow 260ms ease, border-color 240ms ease;
+}
+.atelier-cta:hover {
+  background-color: var(--at-brown) !important;
+  box-shadow: 0 12px 28px rgba(47, 43, 39, 0.18), 0 0 0 1px rgba(168, 116, 47, 0.32);
+}
+.atelier-cta:active,
+button:active,
+a.book:active {
+  transform: scale(0.985);
+}
+
+/* Below-the-fold smooth staggered scroll-reveal (ONLY applied via JS to elements strictly below viewport) */
+.atelier-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 580ms var(--at-ease), transform 580ms var(--at-ease);
+  transition-delay: var(--at-delay, 0ms);
+}
+.atelier-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Elastic gliding pill for filter bars */
+.seg {
+  position: relative;
+}
+.atelier-glide {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--at-brown);
+  box-shadow: 0 4px 14px rgba(78, 64, 56, 0.24);
+  transition: transform 340ms cubic-bezier(0.22, 1.12, 0.36, 1), width 340ms cubic-bezier(0.22, 1.12, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.seg.has-glide button {
+  position: relative;
+  z-index: 1;
+  transition: color 220ms ease;
+}
+.seg.has-glide button[aria-pressed="true"] {
+  background: transparent !important;
+  color: var(--at-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-mat, .atelier-mat img, .atelier-reveal, .atelier-glide, .atelier-cta {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
