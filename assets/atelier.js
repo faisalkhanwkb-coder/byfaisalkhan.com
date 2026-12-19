@@ -1,7 +1,7 @@
 /* === byfaisalkhan.com — iOS 27 Liquid Glass Motion & Navigation Engine ===
  * - Top scroll progress hairline
  * - Subtle ambient platinum orbs
- * - Floating iOS 27 Liquid Glass Quick-Nav Dock (Work, Cinema, Packages, Mood Board, Inquire)
+ * - Floating iOS 27 Liquid Glass Quick-Nav Dock (Work, Cinema, Mood Board, Inquire)
  * - Header glassmorphism & unified nav links (zero yellow, zero tap-blink overlays)
  * - Below-fold smooth reveals
  */
@@ -64,7 +64,6 @@
       dock.innerHTML =
         '<button type="button" data-dock-scroll="#weddings">Work</button>' +
         '<button type="button" data-dock-scroll="#videos">Cinema</button>' +
-        '<a href="/packages/">Packages</a>' +
         '<a href="/moodboard/" class="bfk-dock-hide-sm">Mood Board</a>' +
         '<a href="/inquire/" class="bfk-dock-primary">Inquire</a>';
       document.body.appendChild(dock);
@@ -92,7 +91,7 @@
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
     }
-    /* Ensure Mood Board & Packages & Inquire (/inquire/) are cleanly linked in desktop nav */
+    /* Ensure Mood Board & Inquire (/inquire/) are cleanly linked in desktop nav */
     var ul = hdr.querySelector('ul');
     if (ul && !ul.dataset.bfkNavUpgraded) {
       ul.dataset.bfkNavUpgraded = '1';

@@ -152,6 +152,49 @@
       h1 { font-size: 30px; }
       .lead { font-size: 14px; }
     }
+
+    /* Restored pre-redesign inquiry fields (current palette) */
+    .sec { padding: 4px 0 8px; }
+    .sec + .sec { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 26px; }
+    .sec h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.1; margin-bottom: 4px; color: var(--ink); }
+    .sec .hint { margin-bottom: 18px; }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: end; }
+    input:disabled { background: rgba(20, 20, 22, 0.04); color: var(--mid); cursor: not-allowed; }
+    .checks { display: flex; flex-wrap: wrap; gap: 10px; }
+    .checks label, .inline-check {
+      display: inline-flex; align-items: center; gap: 9px; margin: 0;
+      font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink);
+      cursor: pointer;
+    }
+    .checks label {
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84); border: 1px solid rgba(20, 20, 22, 0.12);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .checks label:has(input:checked) { background: #FFFFFF; border-color: var(--ink); }
+    .checks input, .inline-check input { width: 17px; height: 17px; min-height: 0; margin: 0; padding: 0; accent-color: #141416; flex: none; }
+    .inline-check { min-height: 46px; padding-bottom: 2px; }
+    .other-field { margin-top: 14px; }
+    .other-field[hidden] { display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .chip {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 18px;
+      border-radius: 999px; border: 1px solid rgba(20, 20, 22, 0.14); background: rgba(255, 255, 255, 0.84);
+      color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 400; cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .chip[aria-pressed="true"] { background: #0E0E10; color: #FFFFFF; border-color: #0E0E10; }
+    .error { color: #8a3a2a; font-size: 13px; margin: 8px 0 0; }
+    .error[hidden] { display: none; }
+    .submit-row { justify-content: flex-end; }
+    .foot-note { margin-top: 18px; font-size: 12.5px; color: var(--mid); text-align: center; }
+    @media (max-width: 680px) {
+      .row2 { grid-template-columns: 1fr; gap: 0; }
+      .inline-check { min-height: 0; padding: 4px 0 2px; }
+      .sec h2 { font-size: 24px; }
+    }
 </style>
 </head>
 <body>
@@ -164,7 +207,6 @@
       <nav class="nav__links" aria-label="Main">
         <a href="/#weddings">Work</a>
         <a href="/#videos">Cinema</a>
-        <a href="/packages/">Packages</a>
         <a href="/moodboard/">Mood Board</a>
         <a href="/inquire/" class="active">Inquire</a>
       </nav>
@@ -174,191 +216,245 @@
   <main class="wrap">
     <header class="head">
       <p class="eyebrow">byfaisalkhan · Bookings</p>
-      <h1>Tell us about your celebration.</h1>
-      <p class="lead">Share your event dates, city, and package interest. We’ll prepare your formatted inquiry summary ready to send directly to our studio WhatsApp.</p>
+      <h1>Tell us about your wedding</h1>
+      <p class="lead">A few quick details, so we can suggest the right package for you.</p>
     </header>
 
     <section class="glass-card">
-      <form id="inquireForm">
-        <div class="grid">
-          <div>
-            <label for="names">Couple / Client Name *</label>
-            <input id="names" name="names" type="text" required placeholder="e.g. Ayesha & Bilal" />
+      <form id="bfk-inquiry" name="inquiry" method="POST" action="/inquiry/thanks.html" novalidate>
+        <input type="hidden" name="formType" value="inquiry" />
+        <p style="display:none"><label>Don&rsquo;t fill this <input name="bot-field" /></label></p>
+
+        <div class="sec">
+          <h2>Your wedding</h2>
+          <p class="hint">Just the essentials &mdash; we&rsquo;ll take it from there.</p>
+
+          <div class="field">
+            <label for="couple_name">Who&rsquo;s getting married? *</label>
+            <input id="couple_name" name="couple_name" required placeholder="e.g. Ayesha &amp; Bilal" autocomplete="name" />
           </div>
-          <div>
-            <label for="phone">Phone / WhatsApp *</label>
-            <input id="phone" name="phone" type="tel" required placeholder="e.g. +92 300 1234567" />
+
+          <div class="field row2">
+            <div>
+              <label for="event_date">When&rsquo;s the big day?</label>
+              <input id="event_date" name="event_date" type="date" />
+            </div>
+            <div>
+              <label class="inline-check" for="date_not_fixed">
+                <input id="date_not_fixed" name="date_not_fixed" type="checkbox" value="yes" />
+                Not fixed yet
+              </label>
+            </div>
           </div>
-          <div>
-            <label for="eventType">Event Type *</label>
-            <select id="eventType" name="eventType" required>
-              <option value="Wedding (Single Day)">Wedding (Single Day)</option>
-              <option value="Multi-Day Wedding">Multi-Day Wedding</option>
-              <option value="Intimate Event (Nikkah / Dholki / Mayoun)">Intimate Event (Nikkah / Dholki / Mayoun)</option>
-              <option value="Party / Private / Corporate Event">Party / Private / Corporate Event</option>
-              <option value="Brand, Clothing & Fashion Shoot">Brand, Clothing &amp; Fashion Shoot</option>
-            </select>
+          <p id="date-error" class="error" hidden>Please pick a date, or tick &ldquo;Not fixed yet&rdquo;.</p>
+
+          <div class="field">
+            <label for="city">Which city? *</label>
+            <input id="city" name="city" required placeholder="e.g. Islamabad, Rawalpindi, Lahore" autocomplete="address-level2" />
           </div>
-          <div>
-            <label for="dates">Event Date(s) *</label>
-            <input id="dates" name="dates" type="text" required placeholder="e.g. 14–16 Nov 2026" />
-          </div>
-          <div>
-            <label for="city">City &amp; Venue</label>
-            <input id="city" name="city" type="text" placeholder="e.g. Islamabad — Serena / Private Residence" />
-          </div>
-          <div>
-            <label for="guests">Estimated Guests</label>
-            <input id="guests" name="guests" type="text" placeholder="e.g. 150–250 guests" />
-          </div>
-          <div class="full">
-            <label for="pkg">Package Interest</label>
-            <select id="pkg" name="pkg">
-              <option value="Not sure yet — recommend based on my dates">Not sure yet — recommend based on my dates</option>
-              <optgroup label="Multi-Day Wedding Bundles">
-                <option value="2-Day Classic (Basic & Intact ×2) — PKR 180k">2-Day Classic (Basic &amp; Intact ×2) — PKR 180k</option>
-                <option value="2-Day Signature (Signature ×2) — PKR 255k">2-Day Signature (Signature ×2) — PKR 255k</option>
-                <option value="3-Day Full Wedding (Signature ×3) — PKR 380k">3-Day Full Wedding (Signature ×3) — PKR 380k</option>
-                <option value="3-Day Luxury by Faisal (Signature Premium ×3) — PKR 690k+">3-Day Luxury by Faisal (Signature Premium ×3) — PKR 690k+</option>
-              </optgroup>
-              <optgroup label="Single-Day Weddings">
-                <option value="Intimate Events — PKR 50k">Intimate Events — PKR 50k</option>
-                <option value="Basic & Intact — PKR 95k">Basic &amp; Intact — PKR 95k</option>
-                <option value="Signature — PKR 135k">Signature — PKR 135k</option>
-                <option value="Signature Premium — PKR 250k">Signature Premium — PKR 250k</option>
-                <option value="Signature Haute (Bespoke Production) — PKR 350k+">Signature Haute (Bespoke Production) — PKR 350k+</option>
-              </optgroup>
-              <optgroup label="Intimate & Small Weddings">
-                <option value="Intimate Photos Only (Nikkah/Dholki) — PKR 35k">Intimate Photos Only (Nikkah/Dholki) — PKR 35k</option>
-                <option value="Intimate Photo + Video — PKR 50k">Intimate Photo + Video — PKR 50k</option>
-                <option value="Elevated Intimate (with 10-page album) — PKR 75k">Elevated Intimate (with 10-page album) — PKR 75k</option>
-              </optgroup>
-              <optgroup label="Parties & Private Events">
-                <option value="Essential Party (Photos) — PKR 25k">Essential Party (Photos) — PKR 25k</option>
-                <option value="Complete Party (Photo + Reel) — PKR 45k">Complete Party (Photo + Reel) — PKR 45k</option>
-                <option value="Grand Private / Corporate Event — PKR 85k">Grand Private / Corporate Event — PKR 85k</option>
-              </optgroup>
-              <optgroup label="Brand, Clothing & Fashion Shoots">
-                <option value="Half-Day Lookbook / Mini Brand Shoot — PKR 45k">Half-Day Lookbook / Mini Brand Shoot — PKR 45k</option>
-                <option value="Full-Day Fashion Campaign (with Faisal) — PKR 90k">Full-Day Fashion Campaign (with Faisal) — PKR 90k</option>
-                <option value="Commercial Retainer / Product Launch — Custom Quote">Commercial Retainer / Product Launch — Custom Quote</option>
-              </optgroup>
-            </select>
-          </div>
-          <div class="full">
-            <label for="notes">Notes, Vision or Mood Board Link</label>
-            <textarea id="notes" name="notes" placeholder="Tell us about your events, lighting, timing, or paste your BFK. Mood Board link..."></textarea>
+
+          <div class="field">
+            <label>Which events?</label>
+            <div class="checks" id="event-checks">
+              <label><input type="checkbox" name="has_mehndi" value="yes" /> Mehndi</label>
+              <label><input type="checkbox" name="has_baraat" value="yes" /> Baraat</label>
+              <label><input type="checkbox" name="has_walima" value="yes" /> Walima</label>
+              <label><input type="checkbox" name="has_nikkah" value="yes" /> Nikkah</label>
+              <label><input type="checkbox" name="has_couple_shoot" value="yes" /> Couple shoot</label>
+              <label><input type="checkbox" name="has_other" value="yes" id="has_other" /> Other</label>
+            </div>
+            <div class="other-field" id="other-wrap" hidden>
+              <label for="other_event_name">If other, what is it?</label>
+              <input id="other_event_name" name="other_event_name" placeholder="e.g. Dholki, engagement" />
+            </div>
+            <p id="events-error" class="error" hidden>Please tick at least one event.</p>
           </div>
         </div>
 
-        <div class="submit-row">
-          <p class="hint">Studio WhatsApp: +92 330 8918913 · Response within 24 hours</p>
-          <button type="submit" class="btn btn--primary">Prepare Inquiry Summary →</button>
+        <div class="sec">
+          <h2>Your vision</h2>
+          <p class="hint">A little about the photos you have in mind.</p>
+
+          <label>Describe your dream photos in a few words</label>
+          <div class="chips" id="style-chips">
+            <button type="button" class="chip" data-style="Candid" aria-pressed="false">Candid</button>
+            <button type="button" class="chip" data-style="Classic" aria-pressed="false">Classic</button>
+            <button type="button" class="chip" data-style="Cinematic" aria-pressed="false">Cinematic</button>
+            <button type="button" class="chip" data-style="Fun" aria-pressed="false">Fun</button>
+          </div>
+          <input type="hidden" name="photo_style" id="photo_style" value="" />
+
+          <div class="field">
+            <label for="photo_notes">Add a few words, if you like</label>
+            <textarea id="photo_notes" name="photo_notes" placeholder="e.g. Natural light, lots of laughter, quiet moments"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="inspiration_link">Got a photo or photographer you love? Drop a link</label>
+            <input id="inspiration_link" name="inspiration_link" type="url" inputmode="url" placeholder="Instagram, Pinterest, or a website (optional)" />
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn--primary">Send on WhatsApp</button>
+          </div>
         </div>
       </form>
-
-      <div id="summaryBox" class="summary" aria-live="polite">
-        <div class="summary__head">
-          <div>
-            <div class="summary__k">Inquiry Ready · byfaisalkhan</div>
-            <div class="summary__title">Your details are formatted.</div>
-          </div>
-        </div>
-        <pre id="summaryText" class="summary__pre"></pre>
-        <div class="summary__actions">
-          <a id="waSendBtn" class="btn btn--light" href="#" target="_blank" rel="noopener">Send on WhatsApp ↗</a>
-          <button id="copyBtn" type="button" class="btn btn--darkglass">Copy Details</button>
-        </div>
-      </div>
     </section>
+    <p class="foot-note">Private to the BFK. team. After you send, we&rsquo;ll come back with a package that fits.</p>
   </main>
 
+  <script src="/inquiry/config.js"></script>
   <script>
-    (function () {
-      var params = new URLSearchParams(location.search);
-      var pkgParam = params.get('package');
-      var typeParam = params.get('type');
-      var mbParam = params.get('moodboard');
-      var pkgSel = document.getElementById('pkg');
-      var typeSel = document.getElementById('eventType');
-      var notesEl = document.getElementById('notes');
+  (function(){
+    var form = document.getElementById('bfk-inquiry');
+    var dateInput = document.getElementById('event_date');
+    var dateNotFixed = document.getElementById('date_not_fixed');
+    var dateError = document.getElementById('date-error');
+    var eventsError = document.getElementById('events-error');
+    var otherBox = document.getElementById('has_other');
+    var otherWrap = document.getElementById('other-wrap');
+    var styleField = document.getElementById('photo_style');
 
-      if (pkgParam && pkgSel) {
-        var matched = false;
-        for (var i = 0; i < pkgSel.options.length; i++) {
-          if (pkgSel.options[i].value.toLowerCase().indexOf(pkgParam.toLowerCase()) !== -1) {
-            pkgSel.selectedIndex = i;
-            matched = true;
-            break;
-          }
-        }
-        if (!matched) {
-          var opt = document.createElement('option');
-          opt.value = pkgParam;
-          opt.textContent = pkgParam;
-          opt.selected = true;
-          pkgSel.insertBefore(opt, pkgSel.firstChild);
-        }
-      }
-      if (typeParam && typeSel) {
-        for (var j = 0; j < typeSel.options.length; j++) {
-          if (typeSel.options[j].value.toLowerCase().indexOf(typeParam.toLowerCase()) !== -1) {
-            typeSel.selectedIndex = j;
-            break;
-          }
-        }
-      }
-      if (mbParam && notesEl) {
-        notesEl.value = 'My BFK. Mood Board: ' + mbParam + '\n' + (notesEl.value || '');
-      }
-
-      var form = document.getElementById('inquireForm');
-      var box = document.getElementById('summaryBox');
-      var pre = document.getElementById('summaryText');
-      var waBtn = document.getElementById('waSendBtn');
-      var copyBtn = document.getElementById('copyBtn');
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var names = document.getElementById('names').value.trim();
-        var phone = document.getElementById('phone').value.trim();
-        var evType = typeSel.value;
-        var dates = document.getElementById('dates').value.trim();
-        var city = document.getElementById('city').value.trim() || 'To be confirmed';
-        var guests = document.getElementById('guests').value.trim() || 'To be confirmed';
-        var pkg = pkgSel.value;
-        var notes = notesEl.value.trim();
-
-        var lines = [
-          'Hi byfaisalkhan (BFK.), I would like to inquire about booking:',
-          '',
-          'Name: ' + names,
-          'Phone / WhatsApp: ' + phone,
-          'Event Type: ' + evType,
-          'Date(s): ' + dates,
-          'City & Venue: ' + city,
-          'Estimated Guests: ' + guests,
-          'Package Interest: ' + pkg
-        ];
-        if (notes) lines.push('Notes: ' + notes);
-
-        var msg = lines.join('\n');
-        pre.textContent = msg;
-        waBtn.href = 'https://wa.me/923308918913?text=' + encodeURIComponent(msg);
-        box.classList.add('is-show');
-        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    function filled(v){ return String(v == null ? '' : v).trim(); }
+    function formatDate(iso){
+      iso = filled(iso);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var p = iso.split('-');
+      return Number(p[2]) + ' ' + months[Number(p[1]) - 1] + ' ' + p[0];
+    }
+    function addLine(lines, label, value){ if(filled(value)) lines.push(label + ': ' + filled(value)); }
+    function selectedStyles(){
+      return Array.prototype.map.call(
+        document.querySelectorAll('.chip[aria-pressed="true"]'),
+        function(btn){ return btn.getAttribute('data-style'); }
+      );
+    }
+    function syncStyles(){ styleField.value = selectedStyles().join(', '); }
+    function syncDate(){
+      if(dateNotFixed.checked){ dateInput.value = ''; dateInput.disabled = true; }
+      else { dateInput.disabled = false; }
+      dateError.hidden = true;
+    }
+    function syncOther(){
+      otherWrap.hidden = !otherBox.checked;
+      if(!otherBox.checked) document.getElementById('other_event_name').value = '';
+    }
+    function tickedEvents(data){
+      var list = [];
+      if(data.has_mehndi === 'yes') list.push('Mehndi');
+      if(data.has_baraat === 'yes') list.push('Baraat');
+      if(data.has_walima === 'yes') list.push('Walima');
+      if(data.has_nikkah === 'yes') list.push('Nikkah');
+      if(data.has_couple_shoot === 'yes') list.push('Couple shoot');
+      if(data.has_other === 'yes') list.push(filled(data.other_event_name) || 'Other');
+      return list;
+    }
+    function collectData(){
+      var fd = new FormData(form);
+      var data = {};
+      fd.forEach(function(v,k){
+        if(k === 'bot-field') return;
+        if(data[k] !== undefined){
+          if(!Array.isArray(data[k])) data[k] = [data[k]];
+          data[k].push(v);
+        } else data[k] = v;
       });
+      data.photo_style = selectedStyles().join(', ');
+      data.events = tickedEvents(data).join(', ');
+      return data;
+    }
+    function buildWhatsAppText(data){
+      var lines = [];
+      lines.push("Hi BFK, here's a little about our wedding:");
+      lines.push('');
+      addLine(lines, 'Couple', data.couple_name);
+      if(data.date_not_fixed === 'yes' || !filled(data.event_date)){
+        addLine(lines, 'Date', 'not fixed yet');
+      } else {
+        addLine(lines, 'Date', formatDate(data.event_date));
+      }
+      addLine(lines, 'City', data.city);
+      addLine(lines, 'Events', data.events);
+      addLine(lines, 'Dream photos', data.photo_style);
+      addLine(lines, 'Notes', data.photo_notes);
+      addLine(lines, 'Inspiration', data.inspiration_link);
+      return lines.join('\n');
+    }
+    window.BFK_previewWhatsAppText = function(){ return buildWhatsAppText(collectData()); };
 
-      copyBtn.addEventListener('click', function () {
-        var text = pre.textContent || '';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            copyBtn.textContent = 'Copied ✓';
-            setTimeout(function () { copyBtn.textContent = 'Copy Details'; }, 2000);
+    document.querySelectorAll('.chip').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+        syncStyles();
+      });
+    });
+    dateNotFixed.addEventListener('change', syncDate);
+    otherBox.addEventListener('change', syncOther);
+
+    /* Mood Board "Attach to Inquiry" passes ?moodboard=<link> */
+    var mbParam = new URLSearchParams(location.search).get('moodboard');
+    if(mbParam){
+      var insp = document.getElementById('inspiration_link');
+      if(insp && !insp.value){ insp.value = mbParam; }
+    }
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      dateError.hidden = true;
+      eventsError.hidden = true;
+
+      if(!filled(document.getElementById('couple_name').value)){
+        document.getElementById('couple_name').reportValidity();
+        return;
+      }
+      var hasDate = filled(dateInput.value) && !dateNotFixed.checked;
+      var hasOpen = dateNotFixed.checked;
+      if(!hasDate && !hasOpen){
+        dateError.hidden = false;
+        dateInput.focus();
+        return;
+      }
+      if(!filled(document.getElementById('city').value)){
+        document.getElementById('city').reportValidity();
+        return;
+      }
+      var anyEvent = !!form.querySelector('#event-checks input[type="checkbox"]:checked');
+      if(!anyEvent){
+        eventsError.hidden = false;
+        return;
+      }
+
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Opening WhatsApp\u2026';
+
+      var data = collectData();
+      var waText = buildWhatsAppText(data);
+      try { sessionStorage.setItem('bfkInquiryWa', waText); } catch (sErr) {}
+
+      var preview = !!window.BFK_PREVIEW_MODE;
+      var webhook = (window.BFK_SHEETS_WEBHOOK || '').trim();
+      if(!preview && webhook){
+        try{
+          var params = new URLSearchParams();
+          Object.keys(data).forEach(function(k){
+            var v = data[k];
+            params.append(k, Array.isArray(v) ? v.join(', ') : v);
           });
+          var controller = typeof AbortController === 'function' ? new AbortController() : null;
+          var timer = controller ? setTimeout(function(){ controller.abort(); }, 4000) : null;
+          await fetch(webhook, { method: 'POST', body: params, redirect: 'follow', signal: controller ? controller.signal : undefined });
+          if(timer) clearTimeout(timer);
+        } catch (err){
+          console.warn('Silent sheet copy skipped', err);
         }
-      });
-    })();
+      }
+
+      window.location.href = '/inquiry/thanks.html';
+    });
+  })();
   </script>
 </body>
 </html>

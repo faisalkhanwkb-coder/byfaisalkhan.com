@@ -174,7 +174,6 @@
           '<p class="bfk-hero__sub">Islamabad <span class="bfk-hero__dot">·</span> Rawalpindi <span class="bfk-hero__dot">·</span> Lahore <span class="bfk-hero__dot">·</span> Worldwide</p>' +
           '<div class="bfk-hero__ctas">' +
             '<a class="bfk-hero__cta bfk-hero__cta--primary" href="/inquire/">Inquire <span aria-hidden="true">→</span></a>' +
-            '<a class="bfk-hero__cta bfk-hero__cta--glass" href="/packages/">Packages</a>' +
             '<a class="bfk-hero__cta bfk-hero__cta--glass" href="/moodboard/">Mood Board</a>' +
           '</div>' +
         '</div>' +
@@ -183,9 +182,8 @@
         '<div class="bfk-hero__rail-in">' +
           '<a href="#weddings"><em>01</em> Work</a>' +
           '<a href="#videos"><em>02</em> Cinema</a>' +
-          '<a href="/packages/"><em>03</em> Packages</a>' +
-          '<a href="/moodboard/"><em>04</em> Mood Board</a>' +
-          '<a href="/shoot-locations/"><em>05</em> Shoot Locations</a>' +
+          '<a href="/moodboard/"><em>03</em> Mood Board</a>' +
+          '<a href="/shoot-locations/"><em>04</em> Shoot Locations</a>' +
           '<a class="bfk-hero__rail-ig" href="https://www.instagram.com/byfaisalkhan/" target="_blank" rel="noopener">@byfaisalkhan ↗</a>' +
         '</div>' +
       '</div>';
