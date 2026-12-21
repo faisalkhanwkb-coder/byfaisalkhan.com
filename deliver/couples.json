@@ -158,21 +158,47 @@
     }
   },
   {
-    "serial": null,
+    "serial": 152,
     "slug": "shaheer-zoha",
     "couple_name": "Shaheer & Zoha",
     "event_date": "17–18 Dec 2026",
     "event_type": "Mehndi & Baraat",
     "city": "Islamabad",
-    "drive_folder_id": "",
-    "hero_file_id": "",
+    "drive_folder_id": "1uQWWOpTBeed09aB6evz4L3pSIvRMZWdA",
+    "hero_file_id": "1Ugrq7wlnn6B9NHZ-oJ34abhHSS2Qa9Su",
     "pin": "",
     "package": "Intimate (all 3 events, 110k total)",
     "albums": 0,
     "selectionLimit": 0,
     "album_limit": 0,
     "album_needs_confirm": true,
-    "album_note": "Intimate includes no album on packages page. Confirm with BFK whether an album add-on was agreed."
+    "album_note": "Intimate includes no album on packages page. Confirm with BFK whether an album add-on was agreed.",
+    "hero_position": "center 40%",
+    "hero_position_mobile": "center 40%",
+    "highlight_file_ids": [
+      "1Ugrq7wlnn6B9NHZ-oJ34abhHSS2Qa9Su",
+      "1TMhsd5znQbPg4Dj8U8_AD2KxbsyjAUrT",
+      "1yIyan1zbvP1lsK7rloNw9Fe4TR4QjdtM",
+      "14S0EI4OKn1WC-6vvoDB-k2yUUft-nBh8",
+      "1oFU8XShFK8wcxFZoUfBAz6Zh3kHtmeyt",
+      "1LvV9bDnU9sW6ZGQseq2eophIazVCzOu7",
+      "1mPyqRxE2Swn4-TLyy4ZcekGlVhoAD1h4",
+      "1L17YtwBY9xyNe-JVpZ2Kqp0eydTbEcoS",
+      "1Ig87sZ15vS0qVup778tdw8vJv-LBbM4B",
+      "1Pp8jEXnGvc1OFKTJQt38y0Kq38UVoYij"
+    ],
+    "highlight_focus": {
+      "1Ugrq7wlnn6B9NHZ-oJ34abhHSS2Qa9Su": "center 30%",
+      "1TMhsd5znQbPg4Dj8U8_AD2KxbsyjAUrT": "center 30%",
+      "1yIyan1zbvP1lsK7rloNw9Fe4TR4QjdtM": "center 30%",
+      "14S0EI4OKn1WC-6vvoDB-k2yUUft-nBh8": "center 30%",
+      "1oFU8XShFK8wcxFZoUfBAz6Zh3kHtmeyt": "center 30%",
+      "1LvV9bDnU9sW6ZGQseq2eophIazVCzOu7": "center 30%",
+      "1mPyqRxE2Swn4-TLyy4ZcekGlVhoAD1h4": "center 30%",
+      "1L17YtwBY9xyNe-JVpZ2Kqp0eydTbEcoS": "center 30%",
+      "1Ig87sZ15vS0qVup778tdw8vJv-LBbM4B": "center 30%",
+      "1Pp8jEXnGvc1OFKTJQt38y0Kq38UVoYij": "center 30%"
+    }
   },
   {
     "serial": null,
