@@ -1,5 +1,48 @@
 [
   {
+    "serial": 141,
+    "slug": "rania-shaheer",
+    "couple_name": "Rania & Shaheer",
+    "event_date": "23–25 Oct 2026",
+    "event_type": "Mehndi, Barat & Walima",
+    "city": "Islamabad",
+    "drive_folder_id": "1tm-VM3yg8fNqiO349cw2hE3FeMRZuroI",
+    "hero_file_id": "18SarnsxKpDrjx9UeFo8aapm6_jeESROG",
+    "pin": "",
+    "package": "Basic & Intact (Mehndi) + Signature (Barat) + Signature (Walima)",
+    "albums": 6,
+    "selectionLimit": 480,
+    "album_limit": 480,
+    "album_needs_confirm": false,
+    "album_note": "6 albums across 3 events (2 per event: 1 couple-shoot album + 1 event album). Limit = 6 x 80 photos.",
+    "hero_position": "center 60%",
+    "hero_position_mobile": "center 35%",
+    "highlight_file_ids": [
+      "18SarnsxKpDrjx9UeFo8aapm6_jeESROG",
+      "1Uf7KCr3Bib5yYEfWbbJcVz2CsXYt0dr5",
+      "1DFaR6j6Ng604NRE_Y2e-JDwsrgvsct3W",
+      "1R4PIITJmVoEo9lFuiqPFaIvrxQkdDAT5",
+      "1Qjnjp6yLjDn8PfEzMgh91wcW6-DWiSlY",
+      "1gxJ55SROvyBV2U1iUTgF-RaT8Sql9kN0",
+      "1w1HX54k0Gn4Y9E1zwoi8VmVQeBaqk08_",
+      "1n1MOI8aGPb9AhqjEDTU_1LO7VuLCI8Jh",
+      "12lWwPtZokO1mPjmq5GFaqExr6c-_I0s7",
+      "1YSOYn-qtOyfAlP1sXVnYDSWnUmDAj-_j"
+    ],
+    "highlight_focus": {
+      "18SarnsxKpDrjx9UeFo8aapm6_jeESROG": "center 35%",
+      "1Uf7KCr3Bib5yYEfWbbJcVz2CsXYt0dr5": "center 62%",
+      "1DFaR6j6Ng604NRE_Y2e-JDwsrgvsct3W": "center 40%",
+      "1R4PIITJmVoEo9lFuiqPFaIvrxQkdDAT5": "center 32%",
+      "1Qjnjp6yLjDn8PfEzMgh91wcW6-DWiSlY": "center 30%",
+      "1gxJ55SROvyBV2U1iUTgF-RaT8Sql9kN0": "center 45%",
+      "1w1HX54k0Gn4Y9E1zwoi8VmVQeBaqk08_": "center 40%",
+      "1n1MOI8aGPb9AhqjEDTU_1LO7VuLCI8Jh": "center 35%",
+      "12lWwPtZokO1mPjmq5GFaqExr6c-_I0s7": "center 35%",
+      "1YSOYn-qtOyfAlP1sXVnYDSWnUmDAj-_j": "center 45%"
+    }
+  },
+  {
     "slug": "nafisa-wanis",
     "couple_name": "Nafisa & Wanis",
     "event_date": "6 Dec 2026",
