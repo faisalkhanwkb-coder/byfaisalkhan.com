@@ -1,5 +1,48 @@
 [
   {
+    "serial": 95,
+    "slug": "abdullah-fatima",
+    "couple_name": "Abdullah & Fatima",
+    "event_date": "3–4 January 2026",
+    "event_type": "Nikkah & Barat",
+    "city": "Islamabad",
+    "drive_folder_id": "1cC_nFZihVu5vf7El7d9LoywaA4-euoel",
+    "hero_file_id": "1UsW29wThh-KssUryQdfqmwXPMsUH6m7W",
+    "pin": "",
+    "package": "",
+    "albums": 0,
+    "selectionLimit": 0,
+    "album_limit": 0,
+    "album_needs_confirm": true,
+    "album_note": "Package/album count not on Events 2026 sheet. Confirm album count with BFK.",
+    "hero_position": "center 40%",
+    "hero_position_mobile": "center 40%",
+    "highlight_file_ids": [
+      "1UsW29wThh-KssUryQdfqmwXPMsUH6m7W",
+      "1jfZHtvMfRpzWQsVaw61ChlZXBWxtc31Y",
+      "1_bfJwkOuODVX2OXp9Rc_MDZOBDIaz6XR",
+      "1ibKyYIKI4n8c4w1vtErx34DojlKItlo1",
+      "18uHVytf0SGXGTkJs1c16uagteQ0QtNIX",
+      "1r_Zd4TSn6Ho6XdQ3dQ2N_SfqNQLnZRom",
+      "16FHlOLzZGa5yiAAafIxoDpMTT-qZ6VXx",
+      "1X-R5LC1A3YGAAiVY8FI6s5-ohS8JVAbS",
+      "1oVou3STygB7UH1eA4YIvoODORQgjUqMp",
+      "1Wi97eDXeEHnWFNUKDmBAsBkD8zftK5l2"
+    ],
+    "highlight_focus": {
+      "1UsW29wThh-KssUryQdfqmwXPMsUH6m7W": "center 35%",
+      "1jfZHtvMfRpzWQsVaw61ChlZXBWxtc31Y": "center 35%",
+      "1_bfJwkOuODVX2OXp9Rc_MDZOBDIaz6XR": "center 35%",
+      "1ibKyYIKI4n8c4w1vtErx34DojlKItlo1": "center 35%",
+      "18uHVytf0SGXGTkJs1c16uagteQ0QtNIX": "center 35%",
+      "1r_Zd4TSn6Ho6XdQ3dQ2N_SfqNQLnZRom": "center 35%",
+      "16FHlOLzZGa5yiAAafIxoDpMTT-qZ6VXx": "center 35%",
+      "1X-R5LC1A3YGAAiVY8FI6s5-ohS8JVAbS": "center 35%",
+      "1oVou3STygB7UH1eA4YIvoODORQgjUqMp": "center 35%",
+      "1Wi97eDXeEHnWFNUKDmBAsBkD8zftK5l2": "center 35%"
+    }
+  },
+  {
     "serial": 141,
     "slug": "rania-shaheer",
     "couple_name": "Rania & Shaheer",
